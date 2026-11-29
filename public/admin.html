@@ -432,7 +432,7 @@
               <option value="2026-09">2026년 09월 (정산 마감)</option>
             </select>
           </div>
-          <button type="button" class="btn-act" style="background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff;" onclick="copyPushPitchText()">📋 영업용 비교설명문 복사 (네이버·알리고 vs 웹푸시)</button>
+          <button type="button" class="btn-act" style="background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff;" onclick="copyPushPitchText()">📋 영업용 비교설명문 복사 (네이버·알리고 vs RCS 문자)</button>
           <button type="button" class="btn-act btn-emerald" onclick="exportSettlementExcel()">📥 정산 내역 엑셀 다운로드</button>
           <button type="button" class="btn-act btn-sky" onclick="reloadHqData()">🔄 새로고침</button>
         </div>
@@ -486,7 +486,7 @@
             <tr>
               <th style="min-width:180px;">소속 보험사 / 지점명 (팀)</th>
               <th style="min-width:130px;">지점 팀장 (연락처)</th>
-              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 푸시 건수</th>
+              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 RCS 건수</th>
               <th style="background:#f0fdf4; color:#166534; min-width:160px;"><span class="hdrMonthLabel">11월</span> 20원 RCS 문자 매출 (VAT포함)</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 견적 건수</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;">보험사 고시 CPA 단가</th>
@@ -715,7 +715,7 @@
       };
 
       allBranches.forEach((b, idx) => {
-        // 당월 팀원 푸시 발송 건수 (11월 기본 12,000~19,500건)
+        // 당월 팀원 RCS 발송 건수 (11월 기본 12,000~19,500건)
         const basePush = 12000 + (idx * 2500);
         const pushCount = Math.round(basePush * curM.ratio);
         const cumulativePush = Math.round(pushCount * 3.4);
@@ -823,7 +823,7 @@
 
       const memo = `[${b.company} ${b.branch} ${curM} 팀별 통합 정산 내역]
 • 팀장: ${b.managerName} (${b.managerPhone})
-• ${curM} 푸시 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
+• ${curM} RCS 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
 • ${curM} 자동차보험 견적: ${cpaCount.toLocaleString()}건 (건당 고시단가: ${cpaRate.toLocaleString()}원)
 • 본사 CPA 총순수익: ${cpaWon.toLocaleString()}원 (100% 본사 매출, 제휴사로부터 본사 계좌 입금)
 • 보험사 정산 상태: ${b.cpaPaid ? '입금완료' : '익월 10일 본사 입금예정'}`;

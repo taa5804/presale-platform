@@ -111,7 +111,7 @@
       <div class="top-btns">
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
         <button onclick="openPwModal()" style="background:#1e293b; color:#cbd5e1; border:1px solid #3b82f6; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
-        <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 푸시 충전</button>
+        <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 RCS 충전</button>
         <button onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
         <button onclick="doLogout()" style="background:#334155; color:#cbd5e1; border:none; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
       </div>
@@ -168,7 +168,7 @@
         <span>📢</span> 지점 전체 RCS 브랜드 문자 발송 센터 (문자함 영구보관)
       </div>
       <div class="panel-desc">
-        차량 출차 호출은 실시간 웹푸시로, 팀원 영업·만기 메시지는 사라지지 않는 RCS 브랜드 문자로 100% 도달합니다. (발송비: 건당 20원, VAT포함)
+        차량 출차 호출은 실시간 RCS 문자로, 팀원 영업·만기 메시지는 사라지지 않는 RCS 브랜드 문자로 100% 도달합니다. (발송비: 건당 20원, VAT포함)
       </div>
 
       <div class="filter-row">
@@ -188,7 +188,7 @@
 
       <div class="push-bottom-bar">
         <div class="cost-info">
-          발송 대상: <b id="targetCount">284</b>명 × 20원 = 차감 금액: <b id="costDisplay">4,260</b>원 (팀원 잔액에서 차감)
+          발송 대상: <b id="targetCount">284</b>명 × 20원 = 차감 금액: <b id="costDisplay">5,680</b>원 (팀원 잔액에서 차감)
         </div>
         <button class="btn-send-push" onclick="sendBroadcastPush()">
           🚀 전체 등록 차주에게 RCS 문자 즉시 발송
@@ -285,7 +285,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: 팀원 개별 푸시 잔액 충전 모달 (건당 20원 VAT포함 정확 계산) -->
+  <!-- Modal 2: 팀원 개별 RCS 잔액 충전 모달 (건당 20원 VAT포함 정확 계산) -->
   <div class="modal-wrap" id="chargeModal">
     <div class="modal-content" style="max-width:460px;">
       <h3 id="chargeModalTitle">⚡ 팀원 RCS 문자 발송 건수 충전</h3>
@@ -333,7 +333,7 @@
     </div>
   </div>
 
-  <!-- Modal 3: 팀원 담당 고객 전용 푸시 발송 모달 -->
+  <!-- Modal 3: 팀원 담당 고객 전용 RCS 발송 모달 -->
   <div class="modal-wrap" id="roomPushModal">
     <div class="modal-content">
       <h3 id="roomPushTitle">담당 고객 전용 RCS 문자 발송 (건당 20원 · VAT포함)</h3>
@@ -589,7 +589,7 @@
               <span class="db-num">${r.dbCount}명</span>
             </div>
             <div class="wallet-box">
-              <span class="db-label">팀원 개별 푸시 잔액</span>
+              <span class="db-label">팀원 개별 RCS 잔액</span>
               <span class="wallet-num">${r.balance.toLocaleString()}원 <small style="color:#64748b;">(${Math.floor(r.balance / 20)}건)</small></span>
             </div>
 
@@ -612,7 +612,7 @@
           <div class="room-btns">
             <button class="btn-reassign" onclick="openReassign(${r.roomNo})">담당자 변경</button>
             <button class="btn-charge-room" onclick="openChargeModal(${r.roomNo})">⚡ 충전</button>
-            <button class="btn-push-room" onclick="openRoomPush(${r.roomNo})">📢 푸시</button>
+            <button class="btn-push-room" onclick="openRoomPush(${r.roomNo})">📩 RCS</button>
             <button class="btn-view-db" onclick="viewDb(${r.roomNo})">고객명단</button>
           </div>
         </div>
@@ -707,11 +707,11 @@
       closeReassign();
     }
 
-    // 2. 개별 푸시 잔액 충전
+    // 2. 개별 RCS 잔액 충전
     function openChargeModal(roomNo) {
       activeChargingRoom = roomNo;
       const r = rooms.find(item => item.roomNo === roomNo);
-      document.getElementById('chargeModalTitle').textContent = `방 ${roomNo}번 (${r.name}) 푸시 잔액 충전`;
+      document.getElementById('chargeModalTitle').textContent = `방 ${roomNo}번 (${r.name}) RCS 잔액 충전`;
       document.getElementById('chargeModal').style.display = 'flex';
     }
 
@@ -803,7 +803,7 @@
       }
     }
 
-    // 3. 개별 방 푸시 발송
+    // 3. 개별 방 RCS 발송
         function applyRcsTpl(kind) {
       const r = rooms.find(item => item.roomNo === activePushRoom) || { name: '담당 FC', phone: '010-0000-0000' };
       const nm = r.name || '담당 FC';
@@ -859,7 +859,7 @@
         } catch(e) {}
       }
 
-      alert(`[푸시 발송 완료]
+      alert(`[RCS 발송 완료]
 • 발송 대상: 방 ${activePushRoom}번 (${r.name}) 담당 차주 ${r.dbCount}명
 • 차감 금액: ${cost.toLocaleString()}원
 • 남은 팀원 잔액: ${r.balance.toLocaleString()}원
