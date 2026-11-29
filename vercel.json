@@ -3,6 +3,30 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/sitemap.xml",
+      "destination": "/api/cd-sitemap?mode=index"
+    },
+    {
+      "source": "/sitemaps/cd-:name.xml",
+      "destination": "/api/cd-sitemap?name=:name"
+    },
+    {
+      "source": "/qr/:region/:city/:insurer",
+      "destination": "/api/cd-page?mode=city-insurer&region=:region&city=:city&insurer=:insurer"
+    },
+    {
+      "source": "/db/:region/:city/:kind",
+      "destination": "/api/cd-page?mode=city-kind&region=:region&city=:city&kind=:kind"
+    },
+    {
+      "source": "/dong/:region/:city/:place",
+      "destination": "/api/cd-page?mode=dong&region=:region&city=:city&place=:place"
+    },
+    {
+      "source": "/team/:insurer/:kind/:role",
+      "destination": "/api/cd-page?mode=team&insurer=:insurer&kind=:kind&role=:role"
+    },
+    {
       "source": "/print",
       "destination": "/samsung-qr-print"
     },
