@@ -214,7 +214,7 @@ ${linksHtml}
     <div>
       <a href="/">홈</a> · <a href="/qr-parking-plate">안심주차번호판 QR</a> · <a href="/insurance-promotional-gifts">보험사 판촉물 추천</a> ·
       <a href="/mart-qr-parking">마트 안심주차 QR</a> · <a href="/auto-insurance-db">자동차보험 DB</a> ·
-      <a href="/ga-branch-erp">GA 지점장 ERP</a> · <a href="/webpush-vs-lms">문자 vs 15원 웹푸시</a> · <a href="/b2b">지점 발주</a>
+      <a href="/ga-branch-erp">GA 지점장 ERP</a> · <a href="/webpush-vs-lms">문자 vs 20원 RCS 문자</a> · <a href="/b2b">지점 발주</a>
     </div>
     <div style="margin-top:10px; color:#94a3b8;">
       <strong>우리아파트CD 안심주차 QR 본사</strong> | 광주광역시 광산구 하남산단8번로 176 | 대표전화 <strong>062-952-4150</strong> | 총괄 직통 <strong>010-2286-4150</strong> | <a href="/sitemap.xml">Sitemap</a><br>
@@ -257,7 +257,7 @@ function handleCityInsurer(region, city, insurerSlug) {
       <div class="grid3" style="margin-top:18px;">
         <div class="box"><h3>① ${escHtml(ins.name)} 주력 연계 상품</h3><p><strong>${escHtml(ins.flagship)}</strong> 상담으로 직결되는 자차 보유 실거주 세대주를 정확하게 확보합니다.</p></div>
         <div class="box"><h3>② ${escHtml(cty)} 25명 팀원 방 배정</h3><p>1,000장(CAR-0001~1000)을 팀원 25명에게 40장씩(또는 10명×100장) 배정해 ${escHtml(cty)} 핵심 단지를 분담 개척합니다.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>③ 15원 직통 웹푸시 클로징</h3><p>확보된 약 ${numFmt(estDb)}명+ 차주에게 스팸 차단 없는 15원(VAT포함 16.5원) 푸시로 만기 비교·사고 자문을 연결합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>③ 15원 직통 웹푸시 클로징</h3><p>확보된 약 ${numFmt(estDb)}명+ 차주에게 스팸 차단 없는 20원(VAT포함) RCS 문자로 만기 비교·사고 자문을 연결합니다.</p></div>
       </div>
     </article>
 
@@ -269,7 +269,7 @@ function handleCityInsurer(region, city, insurerSlug) {
           <tbody>
             <tr><td><strong>외부 유료 DB 구매</strong></td><td class="bad">10건 약 70~100만 원</td><td class="bad">중복 판매·거부감 높음</td><td class="bad">통화 거절 시 폐기</td></tr>
             <tr><td><strong>물티슈·각티슈 판촉물</strong></td><td>1,000개 약 40~100만 원</td><td class="bad">0명 (연락처 수집 불가)</td><td class="bad">연락 수단 없음</td></tr>
-            <tr><td><strong>안심주차 QR 1,000장 패키지</strong></td><td class="good">초도 50만 원 (장당 500원)</td><td class="good">지점 단독 소유 · 엑셀 100% 제공</td><td class="good">이미지 포함 15원(VAT포함 16.5원) 웹푸시</td></tr>
+            <tr><td><strong>안심주차 QR 1,000장 패키지</strong></td><td class="good">초도 50만 원 (장당 500원)</td><td class="good">지점 단독 소유 · 엑셀 100% 제공</td><td class="good">이미지 포함 20원(VAT포함) RCS 브랜드 문자</td></tr>
           </tbody>
         </table>
       </div>
@@ -348,7 +348,7 @@ function handleCityKind(region, city, kindSlug) {
       <div class="grid3">
         <div class="box"><h3>STEP 1. ${escHtml(cty)} 단지 QR 배포</h3><p>지점 초도 1,000장(50만 원, 장당 500원)을 팀원별로 배정해 ${escHtml(cty)} 주요 아파트와 기존 고객에게 배포합니다.</p></div>
         <div class="box"><h3>STEP 2. 차주 10초 자발 등록</h3><p>앱 설치 없이 QR 스캔만으로 등록 완료 → 지점 전속 010 차주 DB 엑셀 100% 소유.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 15원 푸시로 ${escHtml(kind.name)} 클로징</h3><p>스팸 차단 없는 OS 직통 웹푸시(VAT포함 16.5원)로 ${escHtml(kind.name)} 비교견적·보장점검 상담을 연결합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 20원 RCS 문자로 ${escHtml(kind.name)} 클로징</h3><p>스팸 차단 없는 OS 직통 웹푸시(VAT포함 20원)로 ${escHtml(kind.name)} 비교견적·보장점검 상담을 연결합니다.</p></div>
       </div>
       <div class="cta-banner">
         <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(kind.name)} 자체 DB 공장 — 50만 원으로 오늘 시작</div>
@@ -359,7 +359,7 @@ function handleCityKind(region, city, kindSlug) {
 
   const faqs = [
     [`${loc}에서 ${kind.name} 외부 DB 구매와 안심주차 QR은 비용이 얼마나 차이나나요?`, `외부 유료 DB는 1건당 5~12만 원이며 중복 판매가 잦습니다. 안심주차 QR은 초도 50만 원에 1,000장을 배포해 평균 300~400명의 단독 차주 DB(1명당 약 1,400원)를 확보합니다.`],
-    [`${kind.name} 안내 메시지를 보낼 때 스팸 문자로 차단되지 않나요?`, `통신 3사 유료 문자망이 아니라 차주가 직접 알림 허용한 OS 직통 웹푸시(FCM/APNs)라 스팸함 차단 없이 건당 15원(VAT포함 16.5원)에 고화질 이미지와 함께 도달합니다.`],
+    [`${kind.name} 안내 메시지를 보낼 때 스팸 문자로 차단되지 않나요?`, `통신 3사 유료 문자망이 아니라 차주가 직접 알림 허용한 OS 직통 웹푸시(FCM/APNs)라 스팸함 차단 없이 건당 20원(VAT포함)에 고화질 이미지와 함께 도달합니다.`],
     [`${cty} 지역 원수사 지점과 GA 대리점 모두 도입할 수 있나요?`, `네. 삼성화재·DB손보·현대해상 등 원수사 지점과 프라임에셋·인카금융 등 모든 GA 지사에서 동일 조건으로 도입하실 수 있습니다.`],
   ];
 
@@ -415,7 +415,7 @@ function handleDong(region, city, place) {
       <div class="apt-tags">${aptChips}</div>
       <div class="grid3" style="margin-top:18px;">
         <div class="box"><h3>🚗 ${escHtml(plc)} 차주 개인정보 보호</h3><p>앞유리 010 번호 노출 없이 기본 카메라로 QR만 찍으면 차주 스마트폰 상단에 1초 만에 출차 알림이 울립니다.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#026430;"><h3>🛒 ${escHtml(plc)} 동네마트 단골 홍보</h3><p>계산대 증정으로 ${escHtml(plc)} 자차 단골 DB를 모으고, 주말 특가 전단 이미지를 건당 15원(VAT포함 16.5원)에 발송합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#026430;"><h3>🛒 ${escHtml(plc)} 동네마트 단골 홍보</h3><p>계산대 증정으로 ${escHtml(plc)} 자차 단골 DB를 모으고, 주말 특가 전단 이미지를 건당 20원(VAT포함)에 발송합니다.</p></div>
         <div class="box" style="background:#eff6ff; border-color:#0052A4;"><h3>🏢 ${escHtml(plc)} 보험 지점 개척</h3><p>${escHtml(plc)} 아파트 단지 배포로 합법 010 차주 DB를 수집하고 자동차·운전자·주택화재보험 상담으로 연결합니다.</p></div>
       </div>
     </article>`;
@@ -423,7 +423,7 @@ function handleDong(region, city, place) {
   const faqs = [
     [`${plc} 지역 마트나 보험 지점 상호를 넣어 1,000장 제작할 수 있나요?`, `네. 마트용 정품 초록색(#026430) "OO마트 안심주차" 양식과 보험사용 정품 청색(#0052A4) "OO화재 안심주차" 양식 모두 45×60mm UV 방수 카드로 제작해 드립니다.`],
     [`${plc} 아파트 차주가 QR을 등록하려면 앱을 설치해야 하나요?`, `앱 설치가 전혀 필요 없습니다. 스마트폰 기본 카메라로 QR 스캔 → 차량번호·휴대폰번호 입력 → [알림 허용] 3단계로 10초 만에 끝납니다.`],
-    [`마트 특가 전단이나 보험 만기 알림 발송 단가는 얼마인가요?`, `이미지 포함 건당 15원(VAT포함 16.5원) 단일가로, 기존 장문·이미지 문자(35~120원) 대비 최대 85% 비용을 절감할 수 있습니다.`],
+    [`마트 특가 전단이나 보험 만기 알림 발송 단가는 얼마인가요?`, `이미지 포함 건당 20원(VAT포함) 단일가로, 기존 장문·이미지 문자(35~120원) 대비 최대 85% 비용을 절감할 수 있습니다.`],
   ];
 
   const links = [
@@ -469,7 +469,7 @@ function handleTeam(insurerSlug, kindSlug, roleSlug) {
       <div class="grid3">
         <div class="box"><h3>🎯 ${escHtml(role.name)} 맞춤 ERP 기능</h3><p>${escHtml(role.focus)}</p></div>
         <div class="box"><h3>💳 초도 도입비 & 정산</h3><p>초도 1,000장 50만 원(장당 500원) · 25명 팀원 방 평생 무료 · 전자세금계산서 100% 발행.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>📢 15원 OS 직통 푸시</h3><p>문자 스팸 차단 없이 ${escHtml(kind.name)} 비교견적·상담 링크를 건당 15원(VAT포함 16.5원)에 즉시 발송합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>📢 20원 RCS 브랜드 문자(VAT포함)</h3><p>문자 스팸 차단 없이 ${escHtml(kind.name)} 비교견적·상담 링크를 건당 20원(VAT포함)에 즉시 발송합니다.</p></div>
       </div>
       <div class="cta-banner">
         <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(ins.name)} ${escHtml(role.name)} 전용 25개 방 ERP 즉시 개설</div>
