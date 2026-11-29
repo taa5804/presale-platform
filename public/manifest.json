@@ -1,11 +1,11 @@
 {
-  "name": "우리아파트CD 안심주차",
-  "short_name": "안심주차CD",
-  "start_url": "/c.html?view=owner",
+  "name": "안심보험 - 우리아파트CD 지점 ERP",
+  "short_name": "안심보험",
+  "description": "보험사·GA 지점장·영업팀장 전용 안심주차 QR 차주 DB & 20원 RCS 문자 ERP",
+  "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
-  "orientation": "portrait",
+  "background_color": "#090d16",
+  "theme_color": "#0052A4",
   "icons": [
     {
       "src": "/icon-192.png",

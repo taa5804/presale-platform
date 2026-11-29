@@ -307,6 +307,8 @@
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0052A4">
 </head>
 <body>
 
@@ -334,6 +336,7 @@
     <div class="top-meta">
       <span>📞 대표 직통: <b>010-2286-4150</b></span>
       <span>본사 유선: <b>062-952-4150</b></span>
+      <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:6px 12px; border-radius:8px; font-size:12.5px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
       <button class="btn-logout" onclick="doMasterLogout()">로그아웃</button>
     </div>
   </header>
@@ -1345,5 +1348,50 @@ ${memo}`);
     window.addEventListener('DOMContentLoaded', loadHqBankConfig);
 
   </script>
+
+  <!-- PWA 앱 설치 안내 모달 -->
+  <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:9999; align-items:center; justify-content:center; padding:18px;">
+    <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#fff; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+      <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.45);">
+      <div style="font-size:18px; font-weight:900; margin-bottom:8px;">📲 안심보험 앱 설치 안내</div>
+      <div id="pwaGuideBody" style="font-size:13.5px; color:#cbd5e1; line-height:1.65; margin-bottom:18px; text-align:left; background:#1e293b; padding:14px; border-radius:12px;"></div>
+      <button type="button" onclick="document.getElementById('pwaInstallModal').style.display='none'" style="width:100%; background:#0052A4; color:#fff; border:none; padding:12px; border-radius:10px; font-size:14.5px; font-weight:900; cursor:pointer;">확인</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      let deferredPrompt = null;
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function(){});
+        });
+      }
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      window.triggerPwaInstall = async function() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch(_) {}
+          deferredPrompt = null;
+          return;
+        }
+        const ua = navigator.userAgent || '';
+        const isIos = /iPhone|iPad|iPod/i.test(ua);
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+        const bodyEl = document.getElementById('pwaGuideBody');
+        if (isIos) {
+          bodyEl.innerHTML = '<b>아이폰(Safari) 설치 방법:</b><br>1. 화면 맨 아래 가운데 <b>[공유 버튼 □↑]</b> 터치<br>2. 메뉴를 올려 <b>[홈 화면에 추가]</b> 선택<br>3. 우측 상단 <b>[추가]</b> 누르면 바탕화면에 [안심보험] 앱이 설치됩니다!';
+        } else if (isMobile) {
+          bodyEl.innerHTML = '<b>안드로이드(갤럭시) 설치 방법:</b><br>1. 브라우저 우측 상단 <b>[점 3개 ⋮]</b> 터치<br>2. <b>[앱 설치]</b> 또는 <b>[홈 화면에 추가]</b> 선택<br>3. 바탕화면에 <b>[안심보험]</b> 앱 아이콘이 바로 생성됩니다!';
+        } else {
+          bodyEl.innerHTML = '<b>PC (크롬·엣지) 설치 방법:</b><br>1. 주소창 오른쪽 끝 <b>[앱 설치 아이콘 💻↓]</b> 클릭<br>2. 또는 우측 상단 <b>[⋮ 메뉴 → 저장 및 공유 → 페이지 앱으로 설치]</b> 클릭<br>3. PC 바탕화면에 <b>[안심보험]</b> 아이콘이 바로 생성됩니다!';
+        }
+        document.getElementById('pwaInstallModal').style.display = 'flex';
+      };
+    })();
+  </script>
+
 </body>
 </html>
