@@ -99,6 +99,9 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${escHtml(title)}</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
   <meta name="description" content="${escHtml(desc)}">
   <meta name="keywords" content="${escHtml(keywords)}">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
