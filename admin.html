@@ -752,7 +752,7 @@
           </td>
           <td style="font-weight:900; color:#166534; background:#f0fdf4;">
             <span style="font-size:15px;">${pushWon.toLocaleString()} 원</span>
-            <div style="font-size:11px; color:#475569; font-weight:normal; margin-top:2px;">공급가 ${Math.round(pushCount * 20 / 1.1).toLocaleString()} + VAT ${(Math.round(pushCount * 1.5)).toLocaleString()}</div>
+            <div style="font-size:11px; color:#475569; font-weight:normal; margin-top:2px;">공급가 ${Math.round(pushWon / 1.1).toLocaleString()} + VAT ${(pushWon - Math.round(pushWon / 1.1)).toLocaleString()}</div>
           </td>
           <td style="font-weight:900; color:#1e40af; background:#eff6ff;">
             <span style="font-size:15px;">${cpaCount.toLocaleString()}</span> <small style="font-size:12px;">건</small>
