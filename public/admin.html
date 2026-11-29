@@ -463,7 +463,7 @@
         <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:18px;">
           <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:4px;" id="cardPushTitle">⚡ [2026년 11월] 당월 20원 RCS 문자 충전 총매출 (VAT포함)</div>
           <div style="font-size:26px; font-weight:900; color:#15803d;" id="sumPushTotalWon">1,039,500 <span>원</span></div>
-          <div style="font-size:12px; color:#475569; margin-top:4px;" id="subPushCountText">📌 당월 팀원 발송 총 <b>63,000건</b> × 건당 20원(VAT포함) (공급가 15원 + VAT 1.5원)</div>
+          <div style="font-size:12px; color:#475569; margin-top:4px;" id="subPushCountText">📌 당월 팀원 발송 총 <b>63,000건</b> × 건당 20원(VAT포함)</div>
         </div>
 
         <div style="background:#eff6ff; border:1.5px solid #93c5fd; border-radius:12px; padding:18px;">
@@ -720,7 +720,7 @@
         const pushCount = Math.round(basePush * curM.ratio);
         const cumulativePush = Math.round(pushCount * 3.4);
         
-        // 1건당 20원(VAT포함) (공급가 15원 + VAT 1.5원) 정확 계산
+        // 1건당 20원(VAT포함) 정확 계산
         const pushWon = Math.round(pushCount * 20);
         totalPushCount += pushCount;
         totalPushWon += pushWon;
@@ -783,7 +783,7 @@
       if (sumPushEl) sumPushEl.innerHTML = totalPushWon.toLocaleString() + ' <span>원</span>';
 
       const subPushCountText = document.getElementById('subPushCountText');
-      if (subPushCountText) subPushCountText.innerHTML = `📌 [${curM.full}] 팀원 발송 총 <b>${totalPushCount.toLocaleString()}건</b> × 건당 20원(VAT포함) (공급가 15원 + VAT 1.5원)`;
+      if (subPushCountText) subPushCountText.innerHTML = `📌 [${curM.full}] 팀원 발송 총 <b>${totalPushCount.toLocaleString()}건</b> × 건당 20원(VAT포함)`;
 
       const sumCpaEl = document.getElementById('sumCpaTotalWon');
       if (sumCpaEl) sumCpaEl.innerHTML = totalCpaWon.toLocaleString() + ' <span>원</span>';

@@ -257,7 +257,7 @@ function handleCityInsurer(region, city, insurerSlug) {
       <div class="grid3" style="margin-top:18px;">
         <div class="box"><h3>① ${escHtml(ins.name)} 주력 연계 상품</h3><p><strong>${escHtml(ins.flagship)}</strong> 상담으로 직결되는 자차 보유 실거주 세대주를 정확하게 확보합니다.</p></div>
         <div class="box"><h3>② ${escHtml(cty)} 25명 팀원 방 배정</h3><p>1,000장(CAR-0001~1000)을 팀원 25명에게 40장씩(또는 10명×100장) 배정해 ${escHtml(cty)} 핵심 단지를 분담 개척합니다.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>③ 15원 직통 웹푸시 클로징</h3><p>확보된 약 ${numFmt(estDb)}명+ 차주에게 스팸 차단 없는 20원(VAT포함) RCS 문자로 만기 비교·사고 자문을 연결합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>③ 20원(VAT포함) RCS 브랜드 문자 클로징</h3><p>확보된 약 ${numFmt(estDb)}명+ 차주에게 스팸 차단 없는 20원(VAT포함) RCS 문자로 만기 비교·사고 자문을 연결합니다.</p></div>
       </div>
     </article>
 
@@ -348,7 +348,7 @@ function handleCityKind(region, city, kindSlug) {
       <div class="grid3">
         <div class="box"><h3>STEP 1. ${escHtml(cty)} 단지 QR 배포</h3><p>지점 초도 1,000장(50만 원, 장당 500원)을 팀원별로 배정해 ${escHtml(cty)} 주요 아파트와 기존 고객에게 배포합니다.</p></div>
         <div class="box"><h3>STEP 2. 차주 10초 자발 등록</h3><p>앱 설치 없이 QR 스캔만으로 등록 완료 → 지점 전속 010 차주 DB 엑셀 100% 소유.</p></div>
-        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 20원 RCS 문자로 ${escHtml(kind.name)} 클로징</h3><p>스팸 차단 없는 OS 직통 웹푸시(VAT포함 20원)로 ${escHtml(kind.name)} 비교견적·보장점검 상담을 연결합니다.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 20원 RCS 문자로 ${escHtml(kind.name)} 클로징</h3><p>스팸 차단 없는 OS RCS 브랜드 문자(VAT포함 20원)로 ${escHtml(kind.name)} 비교견적·보장점검 상담을 연결합니다.</p></div>
       </div>
       <div class="cta-banner">
         <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(kind.name)} 자체 DB 공장 — 50만 원으로 오늘 시작</div>
@@ -359,7 +359,7 @@ function handleCityKind(region, city, kindSlug) {
 
   const faqs = [
     [`${loc}에서 ${kind.name} 외부 DB 구매와 안심주차 QR은 비용이 얼마나 차이나나요?`, `외부 유료 DB는 1건당 5~12만 원이며 중복 판매가 잦습니다. 안심주차 QR은 초도 50만 원에 1,000장을 배포해 평균 300~400명의 단독 차주 DB(1명당 약 1,400원)를 확보합니다.`],
-    [`${kind.name} 안내 메시지를 보낼 때 스팸 문자로 차단되지 않나요?`, `통신 3사 유료 문자망이 아니라 차주가 직접 알림 허용한 OS 직통 웹푸시(FCM/APNs)라 스팸함 차단 없이 건당 20원(VAT포함)에 고화질 이미지와 함께 도달합니다.`],
+    [`${kind.name} 안내 메시지를 보낼 때 스팸 문자로 차단되지 않나요?`, `통신 3사 유료 문자망이 아니라 차주가 직접 알림 허용한 OS RCS 브랜드 문자(FCM/APNs)라 스팸함 차단 없이 건당 20원(VAT포함)에 고화질 이미지와 함께 도달합니다.`],
     [`${cty} 지역 원수사 지점과 GA 대리점 모두 도입할 수 있나요?`, `네. 삼성화재·DB손보·현대해상 등 원수사 지점과 프라임에셋·인카금융 등 모든 GA 지사에서 동일 조건으로 도입하실 수 있습니다.`],
   ];
 
@@ -398,7 +398,7 @@ function handleDong(region, city, place) {
   const siblingDongs = (CITY_DONGS.get(`${reg}|${cty}`) || []).filter(x => x[2] !== plc).slice(0, 8);
 
   const title = `${cty} ${plc} 안심주차번호판 QR · 아파트·마트·보험 판촉물 제작 | 우리아파트CD`;
-  const desc = `${loc} 아파트 ${numFmt(aptCnt)}개 단지(${numFmt(hh)}세대, 추정 차량 ${numFmt(park)}대)를 위한 010 노출 없는 안심주차번호판 QR. 보험 지점·동네마트 1,000장 맞춤 제작(장당 500원) 및 15원 행사·만기 웹푸시 지원.`;
+  const desc = `${loc} 아파트 ${numFmt(aptCnt)}개 단지(${numFmt(hh)}세대, 추정 차량 ${numFmt(park)}대)를 위한 010 노출 없는 안심주차번호판 QR. 보험 지점·동네마트 1,000장 맞춤 제작(장당 500원) 및 20원(VAT포함) 행사·만기 RCS 문자 지원.`;
   const keywords = `${plc} 안심주차번호판, ${cty} ${plc} QR 주차번호판, ${plc} 마트 판촉물, ${plc} 보험 판촉물, ${loc} 아파트 주차판`;
 
   const bodyHtml = `
