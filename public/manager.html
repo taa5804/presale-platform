@@ -285,7 +285,7 @@
     </div>
   </div>
 
-  <!-- Modal 2: 팀원 개별 푸시 잔액 충전 모달 (건당 15원 + VAT 1.5원 = 16.5원 정확 계산) -->
+  <!-- Modal 2: 팀원 개별 푸시 잔액 충전 모달 (건당 20원 VAT포함 정확 계산) -->
   <div class="modal-wrap" id="chargeModal">
     <div class="modal-content" style="max-width:460px;">
       <h3 id="chargeModalTitle">⚡ 팀원 RCS 문자 발송 건수 충전</h3>
@@ -774,7 +774,7 @@
       closeChargeModal();
     }
 
-    // Global Recharge (팀 전체 일괄 충전 - 16.5원 기준)
+    // Global Recharge (팀 전체 일괄 충전 - 20원 기준)
     function openGlobalRechargeModal() {
       syncHqBankDisplay();
       const cntStr = prompt('25개 방 각 팀원에게 일괄 충전할 RCS 문자 건수를 입력해 주세요 (건당 20원 VAT포함, 예: 1000):', '1000');

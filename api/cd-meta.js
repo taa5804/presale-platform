@@ -56,7 +56,7 @@ const KIND_BY_SLUG = Object.fromEntries(INSURANCE_KINDS.map(x => [x.slug, x]));
 
 const TEAM_ROLES = [
   { slug: "branch-manager", name: "지점장", badge: "지점 총괄", focus: "팀원 25명 DB 영구 보존·퇴사 시 1초 담당자 승계·신입 증원 리크루팅(1인 100장 지원)·지점 통합 세금계산서 정산" },
-  { slug: "team-leader", name: "영업팀장", badge: "팀장 관리", focus: "팀원 10~25명별 카드 일련번호 구간 배정·실시간 배포 대비 등록률 모니터링·팀 단위 16.5원 푸시 합산 자동 관리" },
+  { slug: "team-leader", name: "영업팀장", badge: "팀장 관리", focus: "팀원 10~25명별 카드 일련번호 구간 배정·실시간 배포 대비 등록률 모니터링·팀 단위 20원 RCS 합산 자동 관리" },
   { slug: "agent", name: "보험설계사(FC)", badge: "현장 개척", focus: "거절 스트레스 없는 무료 안심주차 QR 개척·본인 전용 방 자동 DB 축적·접촉사고 과실비율 자문으로 첫 상담 성사" },
 ];
 
