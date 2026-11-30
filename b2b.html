@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>안심주차 QR 카드 1,000장 지점·마트 B2B 발주 신청 (장당 500원) | 우리아파트CD</title>
-  <meta name="description" content="우리아파트CD 안심주차 QR 카드 & 보험사·GA B2B 도입 신청 페이지.">
+  <title>안심주차 QR 카드 1,000장 지점·마트 B2B 발주 신청 (장당 500원) | 우리아파트 안심보험</title>
+  <meta name="description" content="우리아파트 안심보험 안심주차 QR 카드 & 보험사·GA B2B 도입 신청 페이지.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://www.wooriaptcd.com/">
 
@@ -99,7 +99,7 @@
     <nav class="nav">
       <div class="logo">
         <img src="/icon-192.png" alt="안심보험" style="width:32px; height:32px; border-radius:8px; box-shadow:0 2px 8px rgba(0,82,164,0.45);">
-        <span class="logo-name">우리아파트CD 안심주차</span>
+        <span class="logo-name">우리아파트 안심보험 안심주차</span>
       </div>
       <div class="nav-links">
         <a href="/search" class="nav-btn" style="border-color:#38bdf8; color:#0284c7; font-weight:800;">🔍 보험사·GA 자동검색</a>
@@ -234,20 +234,11 @@
               <option value="100">10명 팀원에게 100장씩 집중 배정 (1회차: 0001~0100 / 2회차: 1001~1100)</option>
             </select>
           </div>
-          <div class="form-col-full" style="background:#090d16; padding:14px; border-radius:12px; border:1px solid #334155;">
-            <label class="form-label" style="color:#38bdf8; font-weight:800; margin-bottom:8px;">
-              🔢 QR 카드 고유 일련번호 지정 (지점 및 팀원 식별용)
-            </label>
-            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <span style="font-weight:800; color:#fff; font-size:15px;">시작번호: CAR-</span>
-              <input type="text" id="qrStartNum" class="form-input" style="width:110px; text-align:center; font-weight:800; color:#38bdf8;" value="0001" required>
-              <span style="font-weight:800; color:#fff; font-size:15px;">~ 끝번호: CAR-</span>
-              <input type="text" id="qrEndNum" class="form-input" style="width:110px; text-align:center; font-weight:800; color:#38bdf8;" value="1000" required>
-              <span id="qrAssignPreview" style="font-size:12.5px; color:#94a3b8; margin-left:6px;">(팀원당 40장: 방 1번 0001~0040번 인쇄)</span>
-            </div>
-            <div style="font-size:11.5px; color:#64748b; margin-top:6px;">
-              ※ 2회차 주문 시 자동으로 1001~2000번으로 설정되며, 지점 요청에 따라 일련번호를 자유롭게 지정하실 수 있습니다.
-            </div>
+          <input type="hidden" id="qrStartNum" value="0001">
+          <input type="hidden" id="qrEndNum" value="1000">
+          <span id="qrAssignPreview" style="display:none;"></span>
+          <div class="form-col-full" style="background:#0f172a; padding:12px 14px; border-radius:10px; border:1px dashed #334155; font-size:12.5px; color:#94a3b8; line-height:1.5;">
+            🔒 <b>카드 고유 일련번호는 중복 방지를 위해 본사 시스템에서 100% 자동 채번</b>되어 실물 카드로 인쇄·배송됩니다. (지점장 별도 번호 지정 불필요)
           </div>
           <div class="form-col-full">
             <label class="form-label">실물 카드 배송지 주소</label>
@@ -279,7 +270,7 @@
 
     <!-- Footer -->
     <footer class="footer">
-      <strong>우리아파트CD 안심주차 & 3대 보험 솔루션 본사</strong><br>
+      <strong>우리아파트 안심보험 안심주차 & 3대 보험 솔루션 본사</strong><br>
       주소: 광주광역시 광산구 하남산단8번로 176 | 대표전화: <strong>062-952-4150</strong> | 대표자 직통: <strong>010-2286-4150</strong><br>
       사업자등록번호: 등록 완료 | 통신판매업신고 완료 | 100% 전자세금계산서 발행<br>
       © wooriaptcd.com All rights reserved.
