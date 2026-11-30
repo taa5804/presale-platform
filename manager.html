@@ -1116,7 +1116,142 @@ ${finalLegalMsg}
         document.getElementById('pwaInstallModal').style.display = 'flex';
       };
     })();
-  </script>
+  
+    // [사업자등록증 첨부 및 세금계산서 모달 제어 로직]
+    let taxCertBase64 = '';
+
+    function openTaxCertModal() {
+      const m = document.getElementById('taxCertModal');
+      if (m) m.style.display = 'flex';
+      loadTaxCertDataToForm();
+    }
+
+    function closeTaxCertModal() {
+      const m = document.getElementById('taxCertModal');
+      if (m) m.style.display = 'none';
+    }
+
+    function handleTaxCertFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const fn = document.getElementById('taxCertFileName');
+      if (fn) fn.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        taxCertBase64 = e.target.result;
+        const previewBox = document.getElementById('taxCertPreviewBox');
+        const previewImg = document.getElementById('taxCertPreviewImg');
+        if (previewImg && previewBox) {
+          previewImg.src = taxCertBase64;
+          previewBox.style.display = 'block';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeTaxCertFile() {
+      taxCertBase64 = '';
+      const fin = document.getElementById('taxCertFileInput');
+      if (fin) fin.value = '';
+      const fn = document.getElementById('taxCertFileName');
+      if (fn) fn.textContent = '첨부된 파일 없음';
+      const previewBox = document.getElementById('taxCertPreviewBox');
+      if (previewBox) previewBox.style.display = 'none';
+    }
+
+    function saveTaxCertData() {
+      const bizNo = (document.getElementById('taxCertBizNo') ? document.getElementById('taxCertBizNo').value : '').trim();
+      const compName = (document.getElementById('taxCertCompName') ? document.getElementById('taxCertCompName').value : '').trim();
+      const ceoName = (document.getElementById('taxCertCeoName') ? document.getElementById('taxCertCeoName').value : '').trim();
+      const email = (document.getElementById('taxCertEmail') ? document.getElementById('taxCertEmail').value : '').trim();
+
+      if (!email) {
+        alert('전자세금계산서를 수신하실 이메일 주소를 입력해 주세요.');
+        const emEl = document.getElementById('taxCertEmail');
+        if (emEl) emEl.focus();
+        return;
+      }
+
+      const data = {
+        bizNo: bizNo,
+        compName: compName,
+        ceoName: ceoName,
+        email: email,
+        certImg: taxCertBase64,
+        updatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('wooriaptcd_branch_tax_cert', JSON.stringify(data));
+      updateTaxCertBanner(data);
+      closeTaxCertModal();
+      alert('지점 사업자등록증 및 세금계산서 발행 정보가 정상 등록되었습니다!\n\n본사에서 입금 확인 시 해당 이메일로 전자세금계산서가 자동 발행됩니다.');
+    }
+
+    function loadTaxCertDataToForm() {
+      const raw = localStorage.getItem('wooriaptcd_branch_tax_cert');
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        if (d.bizNo && document.getElementById('taxCertBizNo')) document.getElementById('taxCertBizNo').value = d.bizNo;
+        if (d.compName && document.getElementById('taxCertCompName')) document.getElementById('taxCertCompName').value = d.compName;
+        if (d.ceoName && document.getElementById('taxCertCeoName')) document.getElementById('taxCertCeoName').value = d.ceoName;
+        if (d.email && document.getElementById('taxCertEmail')) document.getElementById('taxCertEmail').value = d.email;
+        if (d.certImg) {
+          taxCertBase64 = d.certImg;
+          const previewBox = document.getElementById('taxCertPreviewBox');
+          const previewImg = document.getElementById('taxCertPreviewImg');
+          if (previewImg && previewBox) {
+            previewImg.src = d.certImg;
+            previewBox.style.display = 'block';
+          }
+          const fn = document.getElementById('taxCertFileName');
+          if (fn) fn.textContent = '등록된 사업자등록증 이미지 있음';
+        }
+      } catch(e) {}
+    }
+
+    function updateTaxCertBanner(data) {
+      const badge = document.getElementById('taxCertBadge');
+      const text = document.getElementById('taxCertStatusText');
+      const btnText = document.getElementById('btnTaxCertText');
+
+      if (data && (data.bizNo || data.email || data.certImg)) {
+        if (badge) {
+          badge.textContent = '등록완료';
+          badge.style.background = '#16a34a';
+        }
+        if (text) {
+          text.innerHTML = `등록된 계산서 이메일: <b>${data.email || '미입력'}</b> ${data.bizNo ? `(사업자번호: ${data.bizNo})` : ''} — 본사 자동 발행 연동`;
+        }
+        if (btnText) {
+          btnText.textContent = '사업자등록증 수정/확인';
+        }
+      } else {
+        if (badge) {
+          badge.textContent = '미등록';
+          badge.style.background = '#dc2626';
+        }
+        if (text) {
+          text.textContent = '세금계산서(부가세 10%)가 필요하신 지점은 사업자등록증 사진과 이메일을 등록해 주세요. (1회 등록 시 매회 자동 발행)';
+        }
+        if (btnText) {
+          btnText.textContent = '사업자등록증 첨부/관리';
+        }
+      }
+    }
+
+    function initTaxCertBanner() {
+      const raw = localStorage.getItem('wooriaptcd_branch_tax_cert');
+      if (raw) {
+        try {
+          updateTaxCertBanner(JSON.parse(raw));
+        } catch(e) {}
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initTaxCertBanner);
+</script>
 
 </body>
 </html>
