@@ -305,20 +305,11 @@
               <option value="3000">3,000장 패키지 (2,500,000원)</option>
             </select>
           </div>
-          <div>
-            <label class="form-label">팀원 1인당 배정 방식</label>
-            <select class="form-select" id="oAssignType" onchange="handleAssignChange()">
-              <option value="40" selected>25명 팀원에게 40장씩 균등 배정 (1회차: 0001~0040 / 2회차: 1001~1040)</option>
-              <option value="50">20명 팀원에게 50장씩 균등 배정 (1회차: 0001~0050 / 2회차: 1001~1050)</option>
-              <option value="100">10명 팀원에게 100장씩 집중 배정 (1회차: 0001~0100 / 2회차: 1001~1100)</option>
-            </select>
-          </div>
+          <input type="hidden" id="oAssignType" value="40">
           <input type="hidden" id="qrStartNum" value="0001">
           <input type="hidden" id="qrEndNum" value="1000">
           <span id="qrAssignPreview" style="display:none;"></span>
-          <div class="form-col-full" style="background:#0f172a; padding:12px 14px; border-radius:10px; border:1px dashed #334155; font-size:12.5px; color:#94a3b8; line-height:1.5;">
-            🔒 <b>카드 고유 일련번호는 중복 방지를 위해 본사 시스템에서 100% 자동 채번</b>되어 실물 카드로 인쇄·배송됩니다. (지점장 별도 번호 지정 불필요)
-          </div>
+          
           <div class="form-col-full">
             <label class="form-label">실물 카드 배송지 주소</label>
             <input type="text" class="form-input" id="oAddress" placeholder="지점 또는 수령하실 상세 주소를 입력해 주세요" required>
