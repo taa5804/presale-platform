@@ -20,78 +20,81 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
-    body { background: #090d16; color: #f8fafc; line-height: 1.6; }
+    body { background: #f8fafc; color: #1e293b; line-height: 1.6; }
     .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 80px; }
 
     /* Top Nav */
-    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #1e293b; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid #e2e8f0; }
     .logo { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-    .logo-badge { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
-    .logo-name { font-size: 19px; font-weight: 900; color: #fff; white-space: nowrap; }
+    .logo-badge { background: #0052A4; color: #fff; font-size: 12px; font-weight: 800; padding: 4px 8px; border-radius: 6px; }
+    .logo-name { font-size: 19px; font-weight: 900; color: #0f172a; white-space: nowrap; }
     .nav-links { display: flex; gap: 8px; align-items: center; }
-    .nav-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; }
-    .nav-btn:hover { border-color: #3b82f6; color: #fff; }
-    .nav-btn-primary { background: #2563eb; color: #fff; border-color: #3b82f6; }
-    .nav-btn-primary:hover { background: #1d4ed8; }
+    .nav-btn { background: #ffffff; color: #334155; border: 1.5px solid #cbd5e1; padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; text-decoration: none; cursor: pointer; transition: all 0.15s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.03); }
+    .nav-btn:hover { border-color: #0052A4; color: #0052A4; background: #f1f5f9; }
+    .nav-btn-primary { background: #0052A4; color: #fff; border-color: #00448a; }
+    .nav-btn-primary:hover { background: #003d7a; color: #fff; }
 
     /* Hero */
     .hero { text-align: center; padding: 50px 10px 40px; }
-    .hero-tag { display: inline-block; background: #1e3a8a; color: #93c5fd; font-size: 13.5px; font-weight: 800; padding: 7px 18px; border-radius: 20px; border: 1px solid #3b82f6; margin-bottom: 20px; }
-    .hero-h1 { font-size: 38px; font-weight: 900; color: #fff; line-height: 1.35; margin-bottom: 18px; letter-spacing: -1px; }
-    .hero-h1 span { color: #38bdf8; }
-    .hero-p { font-size: 16px; color: #94a3b8; max-width: 720px; margin: 0 auto 30px; word-break: keep-all; line-height: 1.7; }
+    .hero-tag { display: inline-block; background: #e0f2fe; color: #0052A4; font-size: 13.5px; font-weight: 800; padding: 7px 18px; border-radius: 20px; border: 1px solid #bae6fd; margin-bottom: 20px; }
+    .hero-h1 { font-size: 38px; font-weight: 900; color: #0f172a; line-height: 1.35; margin-bottom: 18px; letter-spacing: -1px; }
+    .hero-h1 span { color: #0052A4; }
+    .hero-p { font-size: 16px; color: #475569; max-width: 720px; margin: 0 auto 30px; word-break: keep-all; line-height: 1.7; }
+    .hero-p b { color: #0f172a; }
     
     .demo-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
-    .btn-demo-main { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; padding: 16px 30px; border-radius: 12px; font-size: 16px; font-weight: 900; text-decoration: none; box-shadow: 0 4px 16px rgba(37,99,235,0.4); }
-    .btn-demo-main:hover { background: #1d4ed8; }
-    .btn-demo-sub { background: #131b2e; color: #cbd5e1; border: 1.5px solid #334155; padding: 16px 24px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; }
-    .btn-demo-sub:hover { border-color: #38bdf8; color: #fff; }
+    .btn-demo-main { background: linear-gradient(135deg, #0052A4, #0284c7); color: #fff; padding: 16px 30px; border-radius: 12px; font-size: 16px; font-weight: 900; text-decoration: none; box-shadow: 0 4px 16px rgba(0,82,164,0.3); }
+    .btn-demo-main:hover { background: #00448a; }
+    .btn-demo-sub { background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 16px 24px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+    .btn-demo-sub:hover { border-color: #0052A4; color: #0052A4; background: #f8fafc; }
 
     /* 4 Big Features */
-    .section-box { background: #131b2e; border: 1px solid #1e293b; border-radius: 20px; padding: 36px 24px; margin-bottom: 30px; }
-    .sec-h2 { font-size: 24px; font-weight: 900; color: #fff; margin-bottom: 8px; text-align: center; }
-    .sec-desc { font-size: 14px; color: #94a3b8; text-align: center; margin-bottom: 30px; }
+    .section-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 24px; margin-bottom: 30px; box-shadow: 0 4px 20px rgba(15,23,42,0.04); }
+    .sec-h2 { font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 8px; text-align: center; }
+    .sec-desc { font-size: 14px; color: #64748b; text-align: center; margin-bottom: 30px; }
     
     .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
-    .feature-item { background: #090d16; border: 1px solid #1e293b; border-radius: 14px; padding: 22px; }
+    .feature-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; }
     .feat-icon { font-size: 30px; margin-bottom: 12px; }
-    .feat-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 8px; }
-    .feat-p { font-size: 13.5px; color: #94a3b8; line-height: 1.6; }
+    .feat-title { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
+    .feat-p { font-size: 13.5px; color: #475569; line-height: 1.6; }
 
-    /* Pricing Box - Dignified Blue / Slate */
-    .pricing-card { background: linear-gradient(135deg, #131b2e 0%, #0d1527 100%); border: 1.5px solid #2563eb; border-radius: 24px; padding: 42px 24px; text-align: center; margin-bottom: 30px; box-shadow: 0 12px 35px -10px rgba(37,99,235,0.25); position: relative; overflow: hidden; }
+    /* Pricing Box - Premium Financial Light Blue / White */
+    .pricing-card { background: linear-gradient(180deg, #ffffff 0%, #f0f7ff 100%); border: 2px solid #0052A4; border-radius: 24px; padding: 42px 24px; text-align: center; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,82,164,0.1); position: relative; overflow: hidden; }
     
-    .price-promo-tag { display: inline-block; background: #1e3a8a; color: #93c5fd; border: 1px solid #3b82f6; font-size: 14px; font-weight: 800; padding: 7px 20px; border-radius: 20px; margin-bottom: 14px; letter-spacing: -0.5px; }
+    .price-promo-tag { display: inline-block; background: #e0f2fe; color: #0052A4; border: 1px solid #bae6fd; font-size: 14px; font-weight: 800; padding: 7px 20px; border-radius: 20px; margin-bottom: 14px; letter-spacing: -0.5px; }
     .price-sub { font-size: 15px; color: #94a3b8; text-decoration: line-through; margin-bottom: 6px; }
-    .price-main { font-size: 46px; font-weight: 900; color: #38bdf8; margin-bottom: 12px; }
-    .price-main span { font-size: 22px; color: #cbd5e1; font-weight: 700; margin-left: 6px; }
-    .price-highlight { display: inline-block; background: #064e3b; color: #34d399; font-size: 14px; font-weight: 800; padding: 7px 18px; border-radius: 20px; margin-bottom: 24px; border: 1px solid #059669; }
-    .price-details { text-align: left; max-width: 580px; margin: 0 auto 24px; font-size: 14.5px; color: #cbd5e1; line-height: 1.8; }
+    .price-main { font-size: 46px; font-weight: 900; color: #0052A4; margin-bottom: 12px; }
+    .price-main span { font-size: 20px; color: #334155; font-weight: 700; margin-left: 6px; }
+    .price-highlight { display: inline-block; background: #ecfdf5; color: #047857; font-size: 14px; font-weight: 800; padding: 7px 18px; border-radius: 20px; margin-bottom: 24px; border: 1px solid #a7f3d0; }
+    .price-details { text-align: left; max-width: 580px; margin: 0 auto 24px; font-size: 14.5px; color: #334155; line-height: 1.8; }
     .price-details li { margin-bottom: 8px; }
-    .price-note { font-size: 12.5px; color: #94a3b8; margin-top: 10px; }
+    .price-details b { color: #0f172a; }
+    .price-note { font-size: 12.5px; color: #64748b; margin-top: 10px; }
 
     /* Order Form */
-    .order-box { background: #131b2e; border: 1px solid #1e293b; border-radius: 20px; padding: 36px 24px; }
+    .order-box { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 36px 24px; box-shadow: 0 4px 20px rgba(15,23,42,0.04); }
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
     .form-col-full { grid-column: 1 / -1; }
-    .form-label { display: block; font-size: 13px; font-weight: 700; color: #cbd5e1; margin-bottom: 6px; }
-    .form-input, .form-select { width: 100%; background: #090d16; border: 1.5px solid #334155; border-radius: 10px; padding: 12px; color: #fff; font-size: 14px; outline: none; }
-    .form-input:focus, .form-select:focus { border-color: #3b82f6; }
-    .btn-submit-order { width: 100%; background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 16px rgba(37,99,235,0.4); }
-    .btn-submit-order:hover { background: #1d4ed8; }
+    .form-label { display: block; font-size: 13.5px; font-weight: 800; color: #1e293b; margin-bottom: 6px; }
+    .form-input, .form-select { width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px; color: #0f172a; font-size: 14.5px; font-weight: 600; outline: none; transition: border-color 0.15s, box-shadow 0.15s; }
+    .form-input:focus, .form-select:focus { border-color: #0052A4; background: #ffffff; box-shadow: 0 0 0 3px rgba(0,82,164,0.12); }
+    .btn-submit-order { width: 100%; background: linear-gradient(135deg, #0052A4, #0284c7); color: #fff; border: none; padding: 18px; border-radius: 12px; font-size: 18px; font-weight: 900; cursor: pointer; margin-top: 20px; box-shadow: 0 4px 16px rgba(0,82,164,0.3); }
+    .btn-submit-order:hover { background: #00448a; }
 
     /* Login Modal */
-    .modal-wrap { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
-    .modal-content { background: #131b2e; border: 1px solid #334155; border-radius: 18px; padding: 24px; width: 100%; max-width: 400px; color: #fff; }
-    .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; color: #fff; }
-    .modal-desc { font-size: 12.5px; color: #94a3b8; margin-bottom: 16px; }
+    .modal-wrap { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; width: 100%; max-width: 400px; color: #0f172a; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; color: #0f172a; }
+    .modal-desc { font-size: 12.5px; color: #64748b; margin-bottom: 16px; }
     .modal-btn-row { display: flex; gap: 8px; margin-top: 14px; }
-    .btn-m-login { flex: 1; background: #2563eb; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-m-cancel { background: #1e293b; color: #94a3b8; padding: 13px 18px; border-radius: 10px; border: 1px solid #334155; cursor: pointer; }
+    .btn-m-login { flex: 1; background: #0052A4; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-m-login:hover { background: #00448a; }
+    .btn-m-cancel { background: #f1f5f9; color: #475569; padding: 13px 18px; border-radius: 10px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
 
     /* Footer */
-    .footer { text-align: center; margin-top: 50px; font-size: 12px; color: #64748b; line-height: 1.7; border-top: 1px solid #1e293b; padding-top: 24px; }
-    .footer strong { color: #94a3b8; }
+    .footer { text-align: center; margin-top: 50px; font-size: 12.5px; color: #64748b; line-height: 1.7; border-top: 1px solid #e2e8f0; padding-top: 24px; }
+    .footer strong { color: #1e293b; }
   
     /* Mobile Responsive Top Nav - 3 Columns Grid (No Cutting Off!) */
     @media (max-width: 768px) {
@@ -161,7 +164,6 @@
         grid-template-columns: 1fr !important;
       }
     }
-
   </style>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <!-- Vercel Web Analytics -->
@@ -178,7 +180,7 @@
     <nav class="nav">
       <div class="logo">
         <img src="/icon-192.png" alt="안심보험" style="width:32px; height:32px; border-radius:8px; box-shadow:0 2px 8px rgba(0,82,164,0.45);">
-        <span class="logo-name" style="font-size:20px; font-weight:900; color:#fff; white-space:nowrap; letter-spacing:-0.5px;">우리아파트 안심보험</span>
+        <span class="logo-name" style="font-size:20px; font-weight:900; color:#0f172a; white-space:nowrap; letter-spacing:-0.5px;">우리아파트 안심보험</span>
       </div>
       <div class="nav-links">
         <a href="/search" class="nav-btn" style="border-color:#38bdf8; color:#0284c7; font-weight:800;">🔍 보험사·GA 자동검색</a>
@@ -314,19 +316,19 @@
             <label class="form-label">실물 카드 배송지 주소</label>
             <input type="text" class="form-input" id="oAddress" placeholder="지점 또는 수령하실 상세 주소를 입력해 주세요" required>
           </div>
-          <div class="form-col-full" id="b2bPaymentMethodBox" style="background:#0f172a; padding:16px; border-radius:12px; border:1.5px solid #059669;">
-            <label class="form-label" style="color:#34d399; font-weight:900; margin-bottom:8px;">
+          <div class="form-col-full" id="b2bPaymentMethodBox" style="background:#f0fdf4; padding:18px; border-radius:14px; border:1.5px solid #10b981;">
+            <label class="form-label" style="color:#047857; font-weight:900; margin-bottom:10px; font-size:14px;">
               💳 지점 도입 결제 방식 선택 (초도 1,000장 + 25개 방 ERP 무료 개설)
             </label>
-            <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:10px;">
-              <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:800; font-size:14px; cursor:pointer;">
+            <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:12px;">
+              <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:800; font-size:14px; cursor:pointer;">
                 <input type="radio" name="b2bPayMethod" value="card" checked> 💳 신용·체크카드 즉시 결제 (24시간 1초 자동 개설)
               </label>
-              <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:800; font-size:14px; cursor:pointer;">
+              <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:800; font-size:14px; cursor:pointer;">
                 <input type="radio" name="b2bPayMethod" value="bank"> 🏦 무통장 계좌이체 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
               </label>
             </div>
-            <div style="font-size:12px; color:#cbd5e1; background:#1e293b; padding:10px 12px; border-radius:8px; line-height:1.55;">
+            <div style="font-size:12.5px; color:#334155; background:#ffffff; border:1px solid #bbf7d0; padding:12px 14px; border-radius:10px; line-height:1.6;">
               • <b>입금 확인 및 충전 운영시간:</b> 평일 오전 09:00 ~ 오후 18:00 (운영시간 내 입금 시 즉시 확인·개통)<br>
               • <b>세금계산서 발행:</b> 지점 ERP 관리실(/manager) 입장 후 상단 [사업자등록증 등록]에 사진만 올리시면 본사에서 100% 발행해 드립니다.
             </div>
@@ -348,8 +350,8 @@
         <a href="/auto-insurance-db" class="nav-btn">📥 자동차보험 만기 DB 확보</a>
         <a href="/car-privacy-guide" class="nav-btn">🛡️ 차량 전화번호 노출·스미싱 예방</a>
       </div>
-      <div style="border-top:1px solid #1e293b; padding-top:18px;">
-        <div style="text-align:center; font-size:13.5px; font-weight:800; color:#94a3b8; margin-bottom:12px;">주요 원수사 · 대형 GA 지점별 전용 판촉물 솔루션</div>
+      <div style="border-top:1px solid #e2e8f0; padding-top:18px;">
+        <div style="text-align:center; font-size:13.5px; font-weight:800; color:#475569; margin-bottom:12px;">주요 원수사 · 대형 GA 지점별 전용 판촉물 솔루션</div>
         <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
           <a href="/insure-samsung" class="nav-btn">삼성화재</a>
           <a href="/insure-db" class="nav-btn">DB손해보험</a>
@@ -369,8 +371,8 @@
           <a href="/search" class="nav-btn nav-btn-primary">30대 보험사·GA 전체 보기 →</a>
         </div>
       </div>
-      <div style="border-top:1px solid #1e293b; padding-top:16px; margin-top:16px;">
-        <div style="text-align:center; font-size:13.5px; font-weight:800; color:#94a3b8; margin-bottom:10px;">전국 주요 지역·보험종류·직급별 안심주차 QR 그물망 바로가기 (13,964개 지역 데이터)</div>
+      <div style="border-top:1px solid #e2e8f0; padding-top:16px; margin-top:16px;">
+        <div style="text-align:center; font-size:13.5px; font-weight:800; color:#475569; margin-bottom:10px;">전국 주요 지역·보험종류·직급별 안심주차 QR 그물망 바로가기 (13,964개 지역 데이터)</div>
         <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
           <a href="/qr/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C/%EA%B0%95%EB%82%A8%EA%B5%AC/samsung" class="nav-btn">서울 강남구 삼성화재</a>
           <a href="/qr/%EA%B2%BD%EA%B8%B0%EB%8F%84/%ED%99%94%EC%84%B1%EC%8B%9C/db" class="nav-btn">경기 화성시 DB손보</a>
@@ -587,11 +589,11 @@
   </script>
 
   <!-- PWA 앱 설치 안내 모달 -->
-  <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:9999; align-items:center; justify-content:center; padding:18px;">
-    <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#fff; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-      <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.45);">
-      <div style="font-size:18px; font-weight:900; margin-bottom:8px;">📲 안심보험 앱 설치 안내</div>
-      <div id="pwaGuideBody" style="font-size:13.5px; color:#cbd5e1; line-height:1.65; margin-bottom:18px; text-align:left; background:#1e293b; padding:14px; border-radius:12px;"></div>
+  <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:18px;">
+    <div style="background:#ffffff; border:1.5px solid #0052A4; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#0f172a; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.15);">
+      <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.3);">
+      <div style="font-size:18px; font-weight:900; margin-bottom:8px; color:#0f172a;">📲 안심보험 앱 설치 안내</div>
+      <div id="pwaGuideBody" style="font-size:13.5px; color:#334155; line-height:1.65; margin-bottom:18px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:12px;"></div>
       <button type="button" onclick="document.getElementById('pwaInstallModal').style.display='none'" style="width:100%; background:#0052A4; color:#fff; border:none; padding:12px; border-radius:10px; font-size:14.5px; font-weight:900; cursor:pointer;">확인</button>
     </div>
   </div>
