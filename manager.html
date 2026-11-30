@@ -7,94 +7,95 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
-    body { background: #090d16; color: #f1f5f9; min-height: 100vh; padding: 20px 16px 60px; }
+    body { background: #f8fafc; color: #1e293b; min-height: 100vh; padding: 20px 16px 60px; line-height: 1.6; }
     .wrap { max-width: 1080px; margin: 0 auto; }
 
     /* Header */
-    .top-header { display: flex; justify-content: space-between; align-items: center; background: #131b2e; padding: 18px 24px; border-radius: 16px; border: 1px solid #1e293b; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; }
+    .top-header { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 18px 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
     .team-badge-box { display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .org-tag { background: #2563eb; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 8px; }
-    .team-title { font-size: 20px; font-weight: 900; color: #fff; }
+    .org-tag { background: #0052A4; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 8px; }
+    .team-title { font-size: 20px; font-weight: 900; color: #0f172a; }
     .top-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     /* Top Stats Grid */
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
-    .stat-card { background: #131b2e; border: 1px solid #1e293b; border-radius: 14px; padding: 20px; }
-    .stat-label { font-size: 13px; color: #94a3b8; font-weight: 600; margin-bottom: 8px; }
-    .stat-value { font-size: 26px; font-weight: 900; color: #fff; }
+    .stat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
+    .stat-label { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 900; color: #0f172a; }
     .stat-value span { font-size: 15px; font-weight: 600; color: #64748b; margin-left: 4px; }
-    .stat-sub { font-size: 12px; color: #38bdf8; margin-top: 6px; font-weight: 600; }
+    .stat-sub { font-size: 12.5px; color: #0052A4; margin-top: 6px; font-weight: 700; }
 
     /* Push Broadcast Section */
-    .push-panel { background: #131b2e; border: 1.5px solid #2563eb; border-radius: 18px; padding: 24px; margin-bottom: 30px; box-shadow: 0 10px 30px -10px rgba(37,99,235,0.2); }
-    .panel-title { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
-    .panel-desc { font-size: 13px; color: #94a3b8; margin-bottom: 20px; }
+    .push-panel { background: #ffffff; border: 1.5px solid #0052A4; border-radius: 18px; padding: 24px; margin-bottom: 30px; box-shadow: 0 8px 25px rgba(0,82,164,0.08); }
+    .panel-title { font-size: 18px; font-weight: 900; color: #0f172a; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .panel-desc { font-size: 13px; color: #64748b; margin-bottom: 20px; }
     
     .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .filter-btn { background: #090d16; border: 1px solid #334155; color: #cbd5e1; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .filter-btn.active { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+    .filter-btn { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .filter-btn.active { background: #0052A4; border-color: #00448a; color: #fff; }
 
     .tpl-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
-    .tpl-btn { background: #1e293b; border: 1px solid #334155; color: #94a3b8; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
-    .tpl-btn:hover { border-color: #38bdf8; color: #fff; }
+    .tpl-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tpl-btn:hover { border-color: #0052A4; color: #0052A4; background: #ffffff; }
 
-    .push-textarea { width: 100%; height: 90px; background: #090d16; border: 1.5px solid #334155; border-radius: 12px; padding: 14px; color: #fff; font-size: 14px; resize: none; margin-bottom: 12px; outline: none; }
-    .push-textarea:focus { border-color: #3b82f6; }
+    .push-textarea { width: 100%; height: 90px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; color: #0f172a; font-size: 14.5px; resize: none; margin-bottom: 12px; outline: none; }
+    .push-textarea:focus { border-color: #0052A4; background: #ffffff; box-shadow: 0 0 0 3px rgba(0,82,164,0.12); }
     
     .push-bottom-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
-    .cost-info { font-size: 13px; color: #cbd5e1; }
-    .cost-info b { color: #38bdf8; }
-    .btn-send-push { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(37,99,235,0.4); }
+    .cost-info { font-size: 13px; color: #334155; }
+    .cost-info b { color: #0052A4; }
+    .btn-send-push { background: linear-gradient(135deg, #0052A4, #0284c7); color: #fff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(0,82,164,0.3); }
 
     /* 25 Rooms Section */
     .rooms-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
-    .rooms-title { font-size: 18px; font-weight: 900; color: #fff; }
-    .rooms-sub { font-size: 13px; color: #94a3b8; }
+    .rooms-title { font-size: 18px; font-weight: 900; color: #0f172a; }
+    .rooms-sub { font-size: 13px; color: #64748b; }
 
     .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
-    .room-card { background: #131b2e; border: 1px solid #1e293b; border-radius: 14px; padding: 18px; transition: border-color 0.15s; display: flex; flex-direction: column; justify-content: space-between; }
-    .room-card:hover { border-color: #3b82f6; }
+    .room-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; transition: border-color 0.15s; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
+    .room-card:hover { border-color: #0052A4; box-shadow: 0 6px 18px rgba(0,82,164,0.1); }
     .room-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
-    .room-badge { background: #1e293b; color: #38bdf8; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 6px; border: 1px solid #334155; }
-    .room-cards-range { font-size: 11.5px; color: #94a3b8; text-align: right; line-height: 1.5; }
+    .room-badge { background: #f0f7ff; color: #0052A4; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 6px; border: 1px solid #bae6fd; }
+    .room-cards-range { font-size: 11.5px; color: #64748b; text-align: right; line-height: 1.5; }
     
-    .agent-name { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 2px; }
-    .agent-phone { font-size: 13.5px; color: #38bdf8; font-weight: 700; margin-bottom: 10px; }
+    .agent-name { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .agent-phone { font-size: 13.5px; color: #0052A4; font-weight: 700; margin-bottom: 10px; }
     
-    .db-count-box { background: #090d16; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
-    .db-label { font-size: 12px; color: #94a3b8; }
-    .db-num { font-size: 15px; font-weight: 900; color: #34d399; }
-    .wallet-box { background: #0d1527; border: 1px solid #1e293b; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .wallet-num { font-size: 14px; font-weight: 800; color: #60a5fa; }
+    .db-count-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .db-label { font-size: 12px; color: #64748b; }
+    .db-num { font-size: 15px; font-weight: 900; color: #059669; }
+    .wallet-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .wallet-num { font-size: 14px; font-weight: 800; color: #047857; }
 
     /* QR Registration Row inside Room Card */
-    .qr-register-box { background: #090d16; border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
-    .qr-reg-title { font-size: 11.5px; font-weight: 700; color: #38bdf8; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .qr-register-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    .qr-reg-title { font-size: 11.5px; font-weight: 700; color: #0052A4; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
     .qr-reg-inputs { display: flex; align-items: center; gap: 6px; }
-    .qr-num-input { width: 75px; background: #131b2e; border: 1px solid #475569; border-radius: 6px; color: #fff; font-size: 12px; font-weight: 800; padding: 6px 8px; text-align: center; outline: none; }
-    .qr-num-input:focus { border-color: #3b82f6; }
-    .btn-qr-reg { flex: 1; background: #2563eb; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
-    .btn-qr-reg:hover { background: #1d4ed8; }
+    .qr-num-input { width: 75px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; color: #0f172a; font-size: 12px; font-weight: 800; padding: 6px 8px; text-align: center; outline: none; }
+    .qr-num-input:focus { border-color: #0052A4; }
+    .btn-qr-reg { flex: 1; background: #0052A4; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-qr-reg:hover { background: #00448a; }
 
     .room-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
-    .btn-reassign { flex: 1; background: #1e293b; border: 1px solid #334155; color: #cbd5e1; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
-    .btn-reassign:hover { border-color: #38bdf8; color: #fff; }
-    .btn-charge-room { background: #064e3b; border: 1px solid #059669; color: #34d399; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-reassign { flex: 1; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #334155; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+    .btn-reassign:hover { border-color: #0052A4; color: #0052A4; background: #ffffff; }
+    .btn-charge-room { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
     .btn-charge-room:hover { background: #059669; color: #fff; }
-    .btn-push-room { background: #1e3a8a; border: 1px solid #2563eb; color: #93c5fd; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
-    .btn-push-room:hover { background: #2563eb; color: #fff; }
-    .btn-view-db { background: #090d16; border: 1px solid #334155; color: #94a3b8; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-push-room { background: #f0f9ff; border: 1px solid #bae6fd; color: #0284c7; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-push-room:hover { background: #0052A4; color: #fff; }
+    .btn-view-db { background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-view-db:hover { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
 
     /* Modals */
-    .modal-wrap { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
-    .modal-content { background: #131b2e; border: 1px solid #334155; border-radius: 18px; padding: 24px; width: 100%; max-width: 440px; color: #fff; }
-    .modal-content h3 { font-size: 18px; margin-bottom: 12px; color: #fff; }
-    .modal-input { width: 100%; background: #090d16; border: 1.5px solid #475569; border-radius: 10px; padding: 12px; color: #fff; font-size: 15px; margin-bottom: 12px; outline: none; }
-    .modal-input:focus { border-color: #3b82f6; }
+    .modal-wrap { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; width: 100%; max-width: 440px; color: #0f172a; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .modal-content h3 { font-size: 18px; margin-bottom: 12px; color: #0f172a; font-weight: 900; }
+    .modal-input { width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px; color: #0f172a; font-size: 14.5px; margin-bottom: 12px; outline: none; }
+    .modal-input:focus { border-color: #0052A4; background: #ffffff; }
     .modal-btn-row { display: flex; gap: 8px; margin-top: 14px; }
-    .btn-m-save { flex: 1; background: #2563eb; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
-    .btn-m-save:hover { background: #1d4ed8; }
-    .btn-m-cancel { background: #1e293b; color: #94a3b8; padding: 13px 18px; border-radius: 10px; border: 1px solid #334155; cursor: pointer; }
+    .btn-m-save { flex: 1; background: #0052A4; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-m-save:hover { background: #00448a; }
+    .btn-m-cancel { background: #f1f5f9; color: #475569; padding: 13px 18px; border-radius: 10px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
   </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -112,11 +113,11 @@
       </div>
       <div class="top-btns">
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
-        <button onclick="openPwModal()" style="background:#1e293b; color:#cbd5e1; border:1px solid #3b82f6; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
+        <button onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
         <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 RCS 충전</button>
         <button onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
         <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
-        <button onclick="doLogout()" style="background:#334155; color:#cbd5e1; border:none; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
+        <button onclick="doLogout()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
       </div>
     </div>
 
@@ -171,7 +172,7 @@
         <span>📢</span> 지점 전체 RCS 브랜드 문자 발송 센터 (문자함 영구보관)
       </div>
       <div class="panel-desc">
-        차량 출차 호출은 무료 웹푸시(0원)로, 팀원 영업·만기 메시지는 문자함 영구보관 RCS 브랜드 문자로 100% 도달합니다. (발송비: 건당 20원, VAT포함)<div style="margin-top:10px;padding:9px 12px;background:#0f172a;border:1px solid #0284c7;border-radius:10px;font-size:12px;color:#7dd3fc;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (080 수신거부 번호 즉시 자동 제외)</div>
+        차량 출차 호출은 무료 웹푸시(0원)로, 팀원 영업·만기 메시지는 문자함 영구보관 RCS 브랜드 문자로 100% 도달합니다. (발송비: 건당 20원, VAT포함)<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (080 수신거부 번호 즉시 자동 제외)</div>
       </div>
 
       <div class="filter-row">
@@ -187,7 +188,7 @@
         <button class="tpl-btn" onclick="applyTpl(3)">[템플릿 3: 💰 미청구 숨은 보험금 찾기 & 보장 다이어트]</button>
       </div>
 
-      <div style="background:#0f172a;border:1px solid #334155;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#facc15;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span style="font-size:11px;color:#94a3b8;">법정 광고표기 자동삽입</span></div><textarea class="push-textarea" id="pushMsg" style="border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">고객님 차량의 자동차보험 만기가 다가왔습니다. 보험개발원 자동조회로 1분 만에 다이렉트 최저가를 계산해 보세요!</textarea><div style="background:#0f172a;border:1px solid #334155;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#34d399;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">080 거부 시 자동 발송제외</span></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span style="font-size:11px;color:#94a3b8;">법정 광고표기 자동삽입</span></div><textarea class="push-textarea" id="pushMsg" style="border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">고객님 차량의 자동차보험 만기가 다가왔습니다. 보험개발원 자동조회로 1분 만에 다이렉트 최저가를 계산해 보세요!</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">080 거부 시 자동 발송제외</span></div>
 
       <div class="push-bottom-bar">
         <div class="cost-info">
@@ -246,7 +247,7 @@
         기존 1회차 소진 후, <b>2회차(1001번~)</b> 카드를 추가 발급하여 팀원 25개 방에 누적 배정합니다.
       </p>
 
-      <div style="background:#090d16; padding:14px; border-radius:12px; border:1px solid #334155; margin-bottom:14px;">
+      <div style="background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:14px;">
         <div style="font-size:13px; color:#cbd5e1; margin-bottom:6px;">
           <b>1회차 기존 보유:</b> CAR-0001 ~ CAR-1000 (1,000장 완판/배정 완료)
         </div>
@@ -258,7 +259,7 @@
         </div>
       </div>
 
-      <div style="font-size:14px; font-weight:800; color:#fff; margin-bottom:14px; background:#1e293b; padding:12px; border-radius:10px;">
+      <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:14px; background:#f1f5f9; border:1px solid #e2e8f0; padding:12px; border-radius:10px;">
         결제 금액: <span style="color:#38bdf8; font-size:18px;">1,000,000원</span> <small style="color:#94a3b8;">(장당 1,000원 정규 도매가 / 세금계산서 발행)</small>
       </div>
 
@@ -298,21 +299,21 @@
       </p>
       
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
-        <button type="button" onclick="setChargePkg(1000, 20000)" style="padding:11px 8px; background:#1e293b; border:1.5px solid #38bdf8; color:#fff; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+        <button type="button" onclick="setChargePkg(1000, 20000)" style="padding:11px 8px; background:#eff6ff; border:1.5px solid #0052A4; color:#0052A4; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
           1,000건 충전<br><span style="color:#facc15; font-size:14.5px;">20,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
         </button>
-        <button type="button" onclick="setChargePkg(2000, 40000)" style="padding:11px 8px; background:#1e293b; border:1.5px solid #334155; color:#fff; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+        <button type="button" onclick="setChargePkg(2000, 40000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
           2,000건 충전<br><span style="color:#facc15; font-size:14.5px;">40,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
         </button>
-        <button type="button" onclick="setChargePkg(3000, 60000)" style="padding:11px 8px; background:#1e293b; border:1.5px solid #334155; color:#fff; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+        <button type="button" onclick="setChargePkg(3000, 60000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
           3,000건 충전<br><span style="color:#facc15; font-size:14.5px;">60,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
         </button>
-        <button type="button" onclick="setChargePkg(5000, 100000)" style="padding:11px 8px; background:#1e293b; border:1.5px solid #334155; color:#fff; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+        <button type="button" onclick="setChargePkg(5000, 100000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
           5,000건 충전<br><span style="color:#facc15; font-size:14.5px;">100,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
         </button>
       </div>
 
-      <div style="background:#0f172a; border:1px solid #334155; border-radius:10px; padding:12px; margin-bottom:12px; font-size:12.5px;">
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:12px; font-size:12.5px; color:#0f172a;">
         <div style="font-weight:800; color:#38bdf8; margin-bottom:6px;">💳 결제 방식 선택</div>
         <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:700; margin-bottom:6px; cursor:pointer;">
           <input type="radio" name="chargePayType" value="card" checked> 신용·체크카드 즉시 결제 (24시간 1초 자동충전)
@@ -320,7 +321,7 @@
         <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:700; cursor:pointer;">
           <input type="radio" name="chargePayType" value="bank"> 무통장 입금 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
         </label>
-        <div id="hqBankInfoBox" style="margin-top:8px; padding:8px 10px; background:#1e293b; border-radius:8px; color:#cbd5e1; font-size:11.5px; line-height:1.5;">
+        <div id="hqBankInfoBox" style="margin-top:8px; padding:8px 10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; color:#334155; font-size:11.5px; line-height:1.5;">
           • 입금계좌: <b id="dynHqBankText" style="color:#facc15;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
           • 평일 09:00~18:00 입금 즉시 자동 확인 및 충전 (시간 외 입금 시 익일 09시 반영)
         </div>
@@ -343,14 +344,14 @@
       <p id="roomPushDesc" style="font-size:12px; color:#94a3b8; margin-bottom:14px;"></p>
       
             <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-        <button type="button" onclick="applyRcsTpl('welcome')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e293b; color:#38bdf8; border:1px solid #334155; border-radius:7px; cursor:pointer;">① 등록인사</button>
-        <button type="button" onclick="applyRcsTpl('accident')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e293b; color:#34d399; border:1px solid #334155; border-radius:7px; cursor:pointer;">② 과실자문</button>
-        <button type="button" onclick="applyRcsTpl('weather')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e293b; color:#fbbf24; border:1px solid #334155; border-radius:7px; cursor:pointer;">③ 안전팁</button>
-        <button type="button" onclick="applyRcsTpl('holiday')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e293b; color:#f472b6; border:1px solid #334155; border-radius:7px; cursor:pointer;">④ 명절특약</button>
-        <button type="button" onclick="applyRcsTpl('fire')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e293b; color:#a78bfa; border:1px solid #334155; border-radius:7px; cursor:pointer;">⑤ 누수·화재</button>
+        <button type="button" onclick="applyRcsTpl('welcome')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#0284c7; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">① 등록인사</button>
+        <button type="button" onclick="applyRcsTpl('accident')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#059669; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">② 과실자문</button>
+        <button type="button" onclick="applyRcsTpl('weather')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#d97706; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">③ 안전팁</button>
+        <button type="button" onclick="applyRcsTpl('holiday')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#db2777; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">④ 명절특약</button>
+        <button type="button" onclick="applyRcsTpl('fire')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#7c3aed; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">⑤ 누수·화재</button>
         <button type="button" onclick="applyRcsTpl('expiry')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e3a8a; color:#fde047; border:1px solid #3b82f6; border-radius:7px; cursor:pointer;">⑥ 만기30일전</button>
       </div>
-      <div style="background:#0f172a;border:1px solid #334155;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#facc15;font-weight:800;">🔒 자동 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></div><textarea class="push-textarea" id="roomPushMsg" style="height:96px;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">고객님의 안심주차 서비스 이용에 감사드립니다. 주차 접촉사고·문콕 과실비율 무료 상담이 필요하시면 언제든 연락주세요!</textarea><div style="background:#0f172a;border:1px solid #334155;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#34d399;font-weight:800;">🔒 자동 고정 꼬리말: <b>무료수신거부 080-952-4150</b> (삭제 불가)</div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;">🔒 자동 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></div><textarea class="push-textarea" id="roomPushMsg" style="height:96px;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">고객님의 안심주차 서비스 이용에 감사드립니다. 주차 접촉사고·문콕 과실비율 무료 상담이 필요하시면 언제든 연락주세요!</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;">🔒 자동 고정 꼬리말: <b>무료수신거부 080-952-4150</b> (삭제 불가)</div>
       
       <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
         차감 예정: <b id="roomPushCost" style="color:#38bdf8;">0원</b> (내 잔액: <span id="myRoomBalance">0원</span>)
@@ -1076,10 +1077,10 @@ ${finalLegalMsg}
 
   <!-- PWA 앱 설치 안내 모달 -->
   <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:9999; align-items:center; justify-content:center; padding:18px;">
-    <div style="background:#0f172a; border:1.5px solid #38bdf8; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#fff; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+    <div style="background:#ffffff; border:1.5px solid #0052A4; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#0f172a; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.15);">
       <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.45);">
       <div style="font-size:18px; font-weight:900; margin-bottom:8px;">📲 안심보험 앱 설치 안내</div>
-      <div id="pwaGuideBody" style="font-size:13.5px; color:#cbd5e1; line-height:1.65; margin-bottom:18px; text-align:left; background:#1e293b; padding:14px; border-radius:12px;"></div>
+      <div id="pwaGuideBody" style="font-size:13.5px; color:#334155; line-height:1.65; margin-bottom:18px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:12px;"></div>
       <button type="button" onclick="document.getElementById('pwaInstallModal').style.display='none'" style="width:100%; background:#0052A4; color:#fff; border:none; padding:12px; border-radius:10px; font-size:14.5px; font-weight:900; cursor:pointer;">확인</button>
     </div>
   </div>
