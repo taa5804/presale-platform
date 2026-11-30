@@ -321,7 +321,7 @@
           <input type="radio" name="chargePayType" value="bank"> 무통장 입금 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
         </label>
         <div id="hqBankInfoBox" style="margin-top:8px; padding:8px 10px; background:#1e293b; border-radius:8px; color:#cbd5e1; font-size:11.5px; line-height:1.5;">
-          • 입금계좌: <b id="dynHqBankText" style="color:#facc15;">대표이사 지정 계좌 (본사 설정 연동)</b><br>
+          • 입금계좌: <b id="dynHqBankText" style="color:#facc15;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
           • 평일 09:00~18:00 입금 즉시 자동 확인 및 충전 (시간 외 입금 시 익일 09시 반영)
         </div>
       </div>
@@ -735,7 +735,19 @@
     }
 
     function syncHqBankDisplay() {
-      const cfg = JSON.parse(localStorage.getItem('wooriaptcd_hq_bank_config') || '{"mode":"personal","bank":"농협은행","acct":"302-XXXX-XXXX-XX","holder":"장수용 (대표이사)","hours":"평일 오전 09:00 ~ 오후 18:00"}');
+      let raw = localStorage.getItem('wooriaptcd_hq_bank_config');
+      let cfg = null;
+      try { cfg = JSON.parse(raw); } catch(e) {}
+      if (!cfg || cfg.acct === '302-XXXX-XXXX-XX' || (cfg.holder && cfg.holder.includes('장수용')) || !cfg.acct) {
+        cfg = {
+          mode: 'personal',
+          bank: '농협은행',
+          acct: '199-02-289684',
+          holder: '송해석',
+          hours: '평일 오전 09:00 ~ 오후 18:00'
+        };
+        localStorage.setItem('wooriaptcd_hq_bank_config', JSON.stringify(cfg));
+      }
       const el = document.getElementById('dynHqBankText');
       if (el) {
         el.textContent = `${cfg.bank} ${cfg.acct} (예금주: ${cfg.holder})`;
