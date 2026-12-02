@@ -816,6 +816,23 @@
       }
 
       localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allBranches));
+      // 서버에 접수된 실시간 전국 B2B 발주 건 자동 병합
+      fetch('/api/b2b-order').then(r => r.json()).then(data => {
+        if (data && data.ok && Array.isArray(data.orders) && data.orders.length > 0) {
+          let added = 0;
+          data.orders.forEach(o => {
+            if (!allBranches.some(b => b.id === o.id)) {
+              allBranches.unshift(o);
+              added++;
+            }
+          });
+          if (added > 0) {
+            localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allBranches));
+            if (typeof renderOrderTable === 'function') renderOrderTable();
+            if (typeof updateTopStats === 'function') updateTopStats();
+          }
+        }
+      }).catch(function(){});
       renderSettlementTable();
     }
 
