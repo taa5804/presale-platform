@@ -485,6 +485,12 @@
           taxStatus: 'none'
         });
         localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allB));
+        // 실시간 본사 서버 접수 및 대표님(010-2286-4150) LMS 알림 발송
+        fetch('/api/b2b-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(allB[0])
+        }).catch(function(){});
       } catch(err) {}
 
       // Direct entry to manager ERP without delay or fake alerts!
