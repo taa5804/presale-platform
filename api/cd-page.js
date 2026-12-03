@@ -56,6 +56,7 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
     {
       "@context": "https://schema.org",
       "@type": "Product",
+      image: `${SITE_ORIGIN}/icon-512.png`,
       name: title.replace(/\s*\|\s*우리아파트CD$/, ""),
       description: desc,
       brand: { "@type": "Brand", name: "우리아파트CD" },
@@ -111,6 +112,7 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
   <meta property="og:description" content="${escHtml(desc)}">
   <meta property="og:url" content="${escHtml(canonical)}">
   <meta property="og:site_name" content="우리아파트CD 안심주차">
+  <meta property="og:image" content="${SITE_ORIGIN}/icon-512.png">
   <script type="application/ld+json">${JSON.stringify(ldItems)}</script>
   <style>
     * { box-sizing: border-box; }
@@ -532,7 +534,7 @@ module.exports = (req, res) => {
 
     res.statusCode = 200;
     res.setHeader("Content-Type", "text/html; charset=utf-8");
-    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
+    res.setHeader("Cache-Control", "public, max-age=0, s-maxage=604800, stale-while-revalidate=2592000");
     res.end(htmlOut);
   } catch (err) {
     res.statusCode = 500;

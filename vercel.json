@@ -3,6 +3,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/presale-sitemap.xml",
+      "destination": "/api/gone"
+    },
+    {
+      "source": "/rss.xml",
+      "destination": "/api/cd-sitemap?mode=rss"
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/api/cd-sitemap?mode=index"
     },
@@ -85,6 +93,41 @@
     {
       "source": "/compare",
       "destination": "/compare"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/robots.txt",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*).html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ],
+  "crons": [
+    {
+      "path": "/api/cd-sitemap?cron=indexnow&batch=1",
+      "schedule": "0 0 * * *"
     }
   ]
 }

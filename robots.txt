@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /hq
+Disallow: /manager
+Disallow: /print
 
 User-agent: Yeti
 Allow: /
@@ -14,3 +18,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://www.wooriaptcd.com/sitemap.xml
+Sitemap: https://www.wooriaptcd.com/sitemaps/cd-core.xml
