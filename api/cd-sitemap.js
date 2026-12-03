@@ -80,17 +80,30 @@ function buildRssXml() {
       desc: `${ins.name} 지점장·영업팀장을 위한 안심주차 QR 판촉물 및 합법 차주 DB 확보 솔루션.`
     });
   }
-  const pubDate = new Date().toUTCString();
-  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0">\n<channel>\n';
-  xml += `  <title>우리아파트 안심보험 · 안심주차번호판 QR 솔루션</title>\n`;
+  const nowMs = Date.now();
+  const fmtRfc822 = (ms) => new Date(ms).toUTCString();
+  const buildDate = fmtRfc822(nowMs);
+  let xml = '<?xml version="1.0" encoding="UTF-8"?>\n';
+  xml += '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n';
+  xml += '<channel>\n';
+  xml += `  <title>우리아파트 안심보험 - 안심주차번호판 QR 솔루션</title>\n`;
   xml += `  <link>${SITE_ORIGIN}/</link>\n`;
-  xml += `  <description>010 노출 없는 안심주차번호판 QR, 보험사·GA·마트 판촉물 및 합법 차주 DB 솔루션</description>\n`;
+  xml += `  <atom:link href="${SITE_ORIGIN}/rss.xml" rel="self" type="application/rss+xml" />\n`;
+  xml += `  <description>010 전화번호 노출 없는 안심주차번호판 QR, 보험사 GA 마트 판촉물 및 합법 차주 DB 솔루션</description>\n`;
   xml += `  <language>ko</language>\n`;
-  xml += `  <lastBuildDate>${pubDate}</lastBuildDate>\n`;
-  for (const it of rssItems) {
+  xml += `  <pubDate>${buildDate}</pubDate>\n`;
+  xml += `  <lastBuildDate>${buildDate}</lastBuildDate>\n`;
+  rssItems.forEach((it, idx) => {
     const link = `${SITE_ORIGIN}${it.path}`;
-    xml += `  <item>\n    <title>${escXml(it.title)}</title>\n    <link>${escXml(link)}</link>\n    <guid>${escXml(link)}</guid>\n    <description>${escXml(it.desc)}</description>\n    <pubDate>${pubDate}</pubDate>\n  </item>\n`;
-  }
+    const itemDate = fmtRfc822(nowMs - idx * 3600 * 1000);
+    xml += `  <item>\n`;
+    xml += `    <title>${escXml(it.title)}</title>\n`;
+    xml += `    <link>${escXml(link)}</link>\n`;
+    xml += `    <guid isPermaLink="true">${escXml(link)}</guid>\n`;
+    xml += `    <description><![CDATA[${it.desc}]]></description>\n`;
+    xml += `    <pubDate>${itemDate}</pubDate>\n`;
+    xml += `  </item>\n`;
+  });
   xml += '</channel>\n</rss>\n';
   return xml;
 }
@@ -170,7 +183,7 @@ module.exports = async (req, res) => {
 
     if (q.mode === "rss") {
       res.statusCode = 200;
-      res.setHeader("Content-Type", "application/rss+xml; charset=utf-8");
+      res.setHeader("Content-Type", "text/xml; charset=utf-8");
       res.setHeader("Cache-Control", "public, max-age=0, s-maxage=3600, stale-while-revalidate=86400");
       res.end(buildRssXml());
       return;
