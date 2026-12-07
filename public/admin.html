@@ -992,6 +992,33 @@ ${memo}`);
     let allBranches = [];
     let currentTrackingId = null;
 
+    async function syncLiveSupabaseOrders() {
+      const SB_URL = 'https://dcysjuxyjqtvkihdsjvv.supabase.co';
+      const SB_KEY = 'sb_publishable_RZBX7u1v8MLBCfEJT0-eRg_jPcIulG2';
+      try {
+        const res = await fetch(`${SB_URL}/rest/v1/store_products_live?store_id=eq.wooriaptcd_hq&category=eq.b2b_order&order=uploaded_at.desc&limit=100`, {
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY }
+        });
+        if (!res.ok) return;
+        const rows = await res.json();
+        let added = 0;
+        for (const row of rows) {
+          try {
+            const obj = JSON.parse(row.description || '{}');
+            if (obj && obj.id && !allBranches.some(b => b.id === obj.id)) {
+              allBranches.unshift(obj);
+              added++;
+            }
+          } catch (_) {}
+        }
+        if (added > 0) {
+          localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allBranches));
+          if (typeof renderAll === 'function') renderAll();
+          else if (typeof renderDashboard === 'function') renderDashboard();
+        }
+      } catch (e) { console.error('Supabase orders sync err:', e); }
+    }
+
     function initAdminData() {
       const stored = localStorage.getItem('wooriaptcd_hq_all_branches');
       if (stored) {
@@ -1000,6 +1027,7 @@ ${memo}`);
         allBranches = DEFAULT_BRANCHES;
         localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allBranches));
       }
+      syncLiveSupabaseOrders();
 
       // Check if user has uploaded a new tax cert in manager.html
       const newTax = localStorage.getItem('wooriaptcd_tax_cert');

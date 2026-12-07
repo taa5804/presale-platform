@@ -481,7 +481,7 @@
       preview.textContent = `(팀원당 ${assign}장 배정: 방 1번 ${String(start).padStart(4,'0')}~${String(endFirst).padStart(4,'0')}번 인쇄)`;
     }
 
-    function handleOrder(e) {
+    async function handleOrder(e) {
       e.preventDefault();
       const comp = document.getElementById('oCompany').value.trim();
       const branch = document.getElementById('oBranch').value.trim();
@@ -537,37 +537,77 @@
       localStorage.setItem('wooriaptcd_erp_rooms_v2', JSON.stringify(newRooms));
       localStorage.setItem('wooriaptcd_logged_in', phone);
 
-      // 본사 총괄 관리자(admin.html) 전국 지점 발주 및 정산 장부에 실시간 자동 등록!
+      // 본사 총괄 관리자(admin.html) 실시간 DB(Supabase) 저장 + 대표님 실시간 LMS 알림 발송!
+      const qtyLabel = qty === '200' ? '200장 (20만)' : (qty === '500' ? '500장 (45만)' : (qty === '2000' ? '2,000장 (160만)' : (qty === '3000' ? '3,000장 (240만)' : '1,000장 (80만)')));
+      const walletAmt = qty === '200' ? 200000 : (qty === '500' ? 450000 : (qty === '2000' ? 1600000 : (qty === '3000' ? 2400000 : 800000)));
+      const cpaMap = {'삼성화재':18000, '현대해상':16000, 'DB손해보험':15000, 'KB손해보험':17000, '메리츠화재':16000};
+      const orderObj = {
+        id: 'b_' + Date.now(),
+        company: comp,
+        branch: branch,
+        team: team,
+        managerName: name,
+        managerPhone: phone,
+        qty: qtyLabel,
+        qrRange: `CAR-${startNum} ~ CAR-${endNum}`,
+        address: addr,
+        orderDate: new Date().toISOString().slice(0,16).replace('T',' '),
+        status: '발주접수(출고대기)',
+        courier: 'CJ대한통운',
+        trackingNo: '',
+        cards: parseInt(qty, 10) || 1000,
+        db: 0,
+        wallet: walletAmt,
+        pushCount: 0,
+        cpaCount: 0,
+        cpaRate: cpaMap[comp] || 16000,
+        cpaPaid: false,
+        taxStatus: 'none'
+      };
       try {
         const allB = JSON.parse(localStorage.getItem('wooriaptcd_hq_all_branches') || '[]');
-        const cpaMap = {'삼성화재':18000, '현대해상':16000, 'DB손해보험':15000, 'KB손해보험':17000, '메리츠화재':16000};
-        allB.unshift({
-          id: 'b_' + Date.now(),
-          company: comp,
-          branch: branch,
-          team: team,
-          managerName: name,
-          managerPhone: phone,
-          qty: qty === '200' ? '200장 (20만)' : (qty === '500' ? '500장 (45만)' : (qty === '2000' ? '2,000장 (160만)' : (qty === '3000' ? '3,000장 (240만)' : '1,000장 (80만)'))),
-          qrRange: `CAR-${startNum} ~ CAR-${endNum}`,
-          address: addr,
-          orderDate: new Date().toISOString().slice(0,16).replace('T',' '),
-          status: '발주접수(출고대기)',
-          courier: 'CJ대한통운',
-          trackingNo: '',
-          cards: parseInt(qty, 10) || 1000,
-          db: 0,
-          wallet: qty === '200' ? 200000 : (qty === '500' ? 450000 : (qty === '2000' ? 1600000 : (qty === '3000' ? 2400000 : 800000))),
-          pushCount: 1000,
-          cpaCount: 0,
-          cpaRate: cpaMap[comp] || 16000,
-          cpaPaid: false,
-          taxStatus: 'none'
-        });
+        allB.unshift(orderObj);
         localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allB));
       } catch(err) {}
 
-      // Direct entry to manager ERP without delay or fake alerts!
+      // 1) Supabase 실DB 저장 (본사 관리자에서 전 세계 어느 PC에서나 즉시 조회)
+      const SB_URL = 'https://dcysjuxyjqtvkihdsjvv.supabase.co';
+      const SB_KEY = 'sb_publishable_RZBX7u1v8MLBCfEJT0-eRg_jPcIulG2';
+      const payMethod = (document.querySelector('input[name="b2bPayMethod"]:checked') || {}).value || 'card';
+      try {
+        await fetch(`${SB_URL}/rest/v1/store_products_live`, {
+          method: 'POST',
+          headers: { apikey: SB_KEY, Authorization: 'Bearer ' + SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify([{
+            store_id: 'wooriaptcd_hq',
+            category: 'b2b_order',
+            product_no: Math.floor(Date.now() / 1000) % 100000000,
+            product_name: `[${comp}] ${branch} ${team} (${name})`,
+            description: JSON.stringify({ ...orderObj, payMethod }),
+            price: String(walletAmt),
+            uploaded_at: new Date().toISOString()
+          }])
+        });
+      } catch(err) { console.error('Supabase order save err:', err); }
+
+      // 2) 대표님(010-2286-4150) 실시간 LMS 알림 + 신청자 접수 확인 LMS 발송
+      try {
+        const ceoMsg = `[안심보험 신규 발주 접수]\n■ 소속: ${comp} ${branch} ${team}\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel} / ${walletAmt.toLocaleString()}원\n■ 결제: ${payMethod === 'bank' ? '무통장입금' : '카드결제'}\n■ 배송지: ${addr}\n▶ 본사관리자: https://wooriaptcd.com/admin\n※ 무료수신거부 080-952-4150`;
+        await fetch('https://www.wooriapt.app/api/send-sms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ phone: '01022864150', type: 'LMS', subject: '[안심보험 신규 발주]', content: ceoMsg })
+        });
+        if (/^010\d{8}$/.test(rawPhone)) {
+          const userMsg = `[우리아파트 안심보험 발주 접수]\n${name}님, ${qtyLabel} 발주 및 전용 ERP 개설이 접수되었습니다.\n■ 입금/문의: 062-952-4150\n▶ ERP 바로가기: https://wooriaptcd.com/manager\n※ 무료수신거부 080-952-4150`;
+          await fetch('https://www.wooriapt.app/api/send-sms', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ phone: rawPhone, type: 'LMS', subject: '[안심보험 발주 접수 안내]', content: userMsg })
+          });
+        }
+      } catch(err) { console.error('LMS notify err:', err); }
+
       window.location.href = '/manager';
     }
 

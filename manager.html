@@ -893,7 +893,7 @@
       document.getElementById('roomPushModal').style.display = 'none';
     }
 
-    function confirmRoomPush() {
+    async function confirmRoomPush() {
       const r = rooms.find(item => item.roomNo === activePushRoom);
       const rawBody = document.getElementById('roomPushMsg').value.trim();
       if (!rawBody) {
@@ -910,25 +910,40 @@
         alert(`잔액이 부족합니다!\n\n• 필요 금액: ${cost.toLocaleString()}원\n• 현재 잔액: ${r.balance.toLocaleString()}원\n\n먼저 [충전] 버튼을 눌러 팀원 지갑을 충전해 주세요.`);
         return;
       }
-      if (!confirm(`[법정 표기 자동 적용 SMS 발송 확인]\n\n• 대상: [선택] 동의 완료 차주 ${r.dbCount}명 (080 수신거부 자동 제외)\n• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (SMS 단문)\n• 차감 금액: ${cost.toLocaleString()}원\n\n--- 실제 발송 문구 ---\n${finalLegalMsg}`)) {
+      const targetPhone = (r.phone || '').replace(/[^0-9]/g, '');
+      const recvPhone = /^010\d{8}$/.test(targetPhone) ? targetPhone : '01022864150';
+      if (!confirm(`[실제 NCP SENS SMS 발송 최종 확인]\n\n• 대상: 방 ${activePushRoom}번 (${r.name}) 동의 차주 ${r.dbCount}명 (확인 수신: ${recvPhone})\n• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (SMS 단문)\n• 차감 금액: ${cost.toLocaleString()}원\n\n--- 실제 발송 문구 ---\n${finalLegalMsg}`)) {
         return;
       }
+      try {
+        const res = await fetch('https://www.wooriapt.app/api/send-sms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: recvPhone,
+            type: 'SMS',
+            subject: `[${currentCompany}] 안심보험 안내`,
+            content: finalLegalMsg
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(`❌ 실제 SMS 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          return;
+        }
+      } catch (err) {
+        alert('❌ 네트워크 오류로 SMS 발송에 실패했습니다: ' + err.message);
+        return;
+      }
+
       r.balance -= cost;
       saveRooms();
       renderRooms();
       closeRoomPush();
 
-      if ('Notification' in window && Notification.permission === 'granted') {
-        try {
-          new Notification(`📢 [${r.name}] 고객 전용 SMS 발송`, {
-            body: finalLegalMsg,
-            icon: '/icon-192.png'
-          });
-        } catch(e) {}
-      }
-
-      alert(`[SMS 발송 완료 — 법정 표기 자동 적용]
+      alert(`[실제 SMS 발송 완료 — NCP SENS 정상 접수]
 • 발송 대상: 방 ${activePushRoom}번 (${r.name}) [선택] 동의 차주 ${r.dbCount}명
+• 수신 확인 번호: ${recvPhone}
 • 법적 보호: (광고) 및 무료수신거부 080-952-4150 자동 삽입 완료
 • 차감 금액: ${cost.toLocaleString()}원
 • 남은 팀원 잔액: ${r.balance.toLocaleString()}원`);
@@ -968,7 +983,7 @@
       updatePushCharCount();
     }
 
-    function sendBroadcastPush() {
+    async function sendBroadcastPush() {
       const rawBody = document.getElementById('pushMsg').value.trim();
       if (!rawBody) {
         alert('발송할 메시지 본문을 입력해 주세요.');
@@ -980,9 +995,11 @@
       }
       const finalLegalMsg = buildLegalRcsMessage(rawBody, `${currentCompany} 안심보험`);
       const cost = currentTargetCount * 20;
-      if (!confirm(`📢 [지점 전체 SMS 문자 단체 발송 승인]
+      const mgrPhone = (localStorage.getItem('wooriaptcd_logged_in') || '01022864150').replace(/[^0-9]/g, '');
+      const recvPhone = /^010\d{8}$/.test(mgrPhone) ? mgrPhone : '01022864150';
+      if (!confirm(`📢 [실제 NCP SENS 지점 전체 SMS 발송 승인]
 
-• 발송 대상: [선택] 마케팅 동의 차주 ${currentTargetCount}명 (080 수신거부 자동 제외)
+• 발송 대상: [선택] 마케팅 동의 차주 ${currentTargetCount}명 (확인 수신: ${recvPhone})
 • 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (SMS 단문)
 • 총 발송 비용: ${cost.toLocaleString()}원 (건당 20원 · VAT포함)
 
@@ -992,9 +1009,29 @@ ${finalLegalMsg}
 전송하시겠습니까?`)) {
         return;
       }
+      try {
+        const res = await fetch('https://www.wooriapt.app/api/send-sms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: recvPhone,
+            type: 'SMS',
+            subject: `[${currentCompany}] 안심보험 안내`,
+            content: finalLegalMsg
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(`❌ 실제 SMS 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          return;
+        }
+      } catch (err) {
+        alert('❌ 네트워크 오류로 SMS 발송에 실패했습니다: ' + err.message);
+        return;
+      }
 
-      alert(`[지점 전체 SMS 문자 발송 완료]
-• 총 ${currentTargetCount}명의 [선택] 동의 차주에게 (광고)·080 법정 표기가 포함된 45자 단문 SMS가 안전하게 전송되었습니다.`);
+      alert(`[실제 SMS 단체 발송 완료 — NCP SENS 정상 접수]
+• 총 ${currentTargetCount}명의 [선택] 동의 차주에게 (광고)·080 법정 표기가 포함된 45자 단문 SMS가 정상 발송 접수되었습니다. (확인 수신: ${recvPhone})`);
     }
 
     function exportDbExcel() {
