@@ -356,7 +356,7 @@
       <div class="stat-card">
         <div class="stat-card-title">총 인쇄·출고 안심주차 카드</div>
         <div class="stat-card-val" id="hqTotalCards">11,000 <span>장</span></div>
-        <div class="stat-card-sub">초도 1,000장 지원 + 2회차 정규 출고 포함</div>
+        <div class="stat-card-sub">200 · 500 · 1,000장 수량별 정찰제 출고 포함</div>
       </div>
       <div class="stat-card">
         <div class="stat-card-title">전국 등록 차주 고객 DB</div>
@@ -373,7 +373,7 @@
     <!-- Tabs Menu -->
     <div class="tab-wrap">
       <button class="tab-btn active" id="tabBtn1" onclick="switchTab('orders')">📦 전국 지점 발주 &amp; 배송 관리</button>
-      <button class="tab-btn" id="tabBtnSettlement" onclick="switchTab('settlement')">💰 팀별 통합 정산 (20원 RCS 문자 &amp; 14,000~18,000원 CPA)</button>
+      <button class="tab-btn" id="tabBtnSettlement" onclick="switchTab('settlement')">💰 팀별 통합 정산 (20원 SMS 문자 &amp; 14,000~18,000원 CPA)</button>
       <button class="tab-btn" id="tabBtn2" onclick="switchTab('tax')">📄 세금계산서 발행 창구 (사업자등록증 확인)</button>
       <button class="tab-btn" id="tabBtn3" onclick="switchTab('monitoring')">👥 전국 지점 ERP 모니터링 (팀별 합산)</button>
       <button class="tab-btn" id="tabBtn4" onclick="switchTab('stats')">📊 전국 통합 실적 통계</button>
@@ -425,7 +425,7 @@
             <span>전국 지점/팀별 통합 정산 장부 (오직 팀 단위 합산 관리)</span>
           </h2>
           <div style="font-size:13px; color:#64748b; margin-top:5px; line-height:1.5;">
-            💡 팀원 개개인을 볼 필요 없이, <b>지점/팀별 합산 실적</b>으로 <b>[20원 RCS 문자 매출(VAT포함)]</b>과 <b>[보험사 고시 14,000~18,000원 자동차보험 견적 CPA 본사 순수익]</b>을 월별로 한눈에 관리합니다.
+            💡 팀원 개개인을 볼 필요 없이, <b>지점/팀별 합산 실적</b>으로 <b>[20원 SMS 문자 매출(45자 단문·VAT포함)]</b>과 <b>[보험사 고시 14,000~18,000원 자동차보험 견적 CPA 본사 순수익]</b>을 월별로 한눈에 관리합니다.
           </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -437,7 +437,7 @@
               <option value="2026-09">2026년 09월 (정산 마감)</option>
             </select>
           </div>
-          <button type="button" class="btn-act" style="background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff;" onclick="copyPushPitchText()">📋 영업용 비교설명문 복사 (네이버·알리고 vs RCS 문자)</button>
+          <button type="button" class="btn-act" style="background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff;" onclick="copyPushPitchText()">📋 영업용 비교설명문 복사 (타사 문자 vs 20원 SMS 문자)</button>
           <button type="button" class="btn-act btn-emerald" onclick="exportSettlementExcel()">📥 정산 내역 엑셀 다운로드</button>
           <button type="button" class="btn-act btn-sky" onclick="reloadHqData()">🔄 새로고침</button>
         </div>
@@ -453,7 +453,7 @@
             <span style="font-size:12.5px; color:#38bdf8; font-weight:800;">| 🕘 무통장 운영시간: 평일 오전 09:00 ~ 오후 18:00 (💳 카드결제 24시간 자동)</span>
           </div>
           <div style="font-size:12.5px; color:#cbd5e1; margin-top:6px;" id="hqCurrentBankDetail">
-            현재 전체 사이트(지점 발주 & 팀원 20원 RCS 충전) 적용 계좌: <b>대표이사 개인 통장</b> (추후 세금 정산 완료 시 우측 버튼으로 1초 만에 법인 통장으로 일괄 전환)
+            현재 전체 사이트(지점 발주 & 팀원 20원 SMS 충전) 적용 계좌: <b>대표이사 개인 통장</b> (추후 세금 정산 완료 시 우측 버튼으로 1초 만에 법인 통장으로 일괄 전환)
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -466,7 +466,7 @@
       <!-- 정산 요약 카드 3종 (매월 건수 및 본사 수익 직관적 표시) -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:16px; margin-bottom:20px;">
         <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:18px;">
-          <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:4px;" id="cardPushTitle">⚡ [2026년 11월] 당월 20원 RCS 문자 충전 총매출 (VAT포함)</div>
+          <div style="font-size:13px; font-weight:800; color:#166534; margin-bottom:4px;" id="cardPushTitle">⚡ [2026년 11월] 당월 20원 SMS 문자 충전 총매출 (VAT포함)</div>
           <div style="font-size:26px; font-weight:900; color:#15803d;" id="sumPushTotalWon">1,039,500 <span>원</span></div>
           <div style="font-size:12px; color:#475569; margin-top:4px;" id="subPushCountText">📌 당월 팀원 발송 총 <b>63,000건</b> × 건당 20원(VAT포함)</div>
         </div>
@@ -491,8 +491,8 @@
             <tr>
               <th style="min-width:180px;">소속 보험사 / 지점명 (팀)</th>
               <th style="min-width:130px;">지점 팀장 (연락처)</th>
-              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 RCS 건수</th>
-              <th style="background:#f0fdf4; color:#166534; min-width:160px;"><span class="hdrMonthLabel">11월</span> 20원 RCS 문자 매출 (VAT포함)</th>
+              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 SMS 건수</th>
+              <th style="background:#f0fdf4; color:#166534; min-width:160px;"><span class="hdrMonthLabel">11월</span> 20원 SMS 문자 매출 (VAT포함)</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 견적 건수</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;">보험사 고시 CPA 단가</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:150px;"><span class="hdrMonthLabel">11월</span> 본사 CPA 순수익</th>
@@ -699,7 +699,7 @@
       // Update header labels
       document.querySelectorAll('.hdrMonthLabel').forEach(el => el.textContent = curM.label);
       const pushTitle = document.getElementById('cardPushTitle');
-      if (pushTitle) pushTitle.textContent = `⚡ [${curM.full}] 당월 20원 RCS 문자 충전 총매출 (VAT포함)`;
+      if (pushTitle) pushTitle.textContent = `⚡ [${curM.full}] 당월 20원 SMS 문자 충전 총매출 (VAT포함)`;
       const cpaTitle = document.getElementById('cardCpaTitle');
       if (cpaTitle) cpaTitle.textContent = `🚗 [${curM.full}] 자동차보험 견적 CPA 본사 총순수익 (100% 본사 매출)`;
 
@@ -828,7 +828,7 @@
 
       const memo = `[${b.company} ${b.branch} ${curM} 팀별 통합 정산 내역]
 • 팀장: ${b.managerName} (${b.managerPhone})
-• ${curM} RCS 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
+• ${curM} SMS 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
 • ${curM} 자동차보험 견적: ${cpaCount.toLocaleString()}건 (건당 고시단가: ${cpaRate.toLocaleString()}원)
 • 본사 CPA 총순수익: ${cpaWon.toLocaleString()}원 (100% 본사 매출, 제휴사로부터 본사 계좌 입금)
 • 보험사 정산 상태: ${b.cpaPaid ? '입금완료' : '익월 10일 본사 입금예정'}`;
@@ -845,7 +845,7 @@ ${memo}`);
     }
 
     function exportSettlementExcel() {
-      alert('📥 [정산 내역 다운로드 완료]\n\n전국 지점/팀별 20원 RCS 문자 매출 및 14,000~18,000원 CPA 정산 총괄 엑셀 파일이 정상 준비되었습니다.');
+      alert('📥 [정산 내역 다운로드 완료]\n\n전국 지점/팀별 20원 SMS 문자 매출 및 14,000~18,000원 CPA 정산 총괄 엑셀 파일이 정상 준비되었습니다.');
     }
 
     // Master Authentication
@@ -1277,21 +1277,21 @@ ${memo}`);
     checkAuth();
   
     function copyPushPitchText() {
-      const pitch = `[📊 네이버클라우드 · 알리고 vs 우리아파트 안심보험 RCS 브랜드 문자 핵심 비교]
+      const pitch = `[📊 타사 문자업체 vs 우리아파트 안심보험 20원 SMS 문자 핵심 비교]
 
-지점장님·팀장님! 기존에 쓰시던 문자업체(네이버클라우드, 알리고)와 저희 [우리아파트 안심보험 RCS 브랜드 문자]는 차원이 다릅니다.
+지점장님·팀장님! 기존 문자업체(네이버클라우드, 알리고)와 저희 [우리아파트 안심보험 20원 SMS 문자]는 차원이 다릅니다.
 
 1️⃣ 발송 비용 70~85% 즉시 절감
 • 네이버클라우드 / 알리고: 장문(LMS) 30~40원, 명함 이미지(MMS) 100~120원
-• 우리 RCS 브랜드 문자: 글자수 제한 없음 + 설계사 명함/비교견적 링크 포함 무조건 [건당 20원 (VAT포함)] 단일가!
+• 우리 20원 SMS 문자: 복잡한 RCS 심사 없이 즉시 발송 + 45자 단문 규격으로 무조건 [건당 20원 (VAT포함)] 단일가!
 
 2️⃣ 통신사 스팸함 차단 0% (100% 차주 화면 도달)
 • 일반 문자(알리고 등): '보험, 만기, 설계사' 단어만 들어가도 스마트폰 스팸함으로 직행해 차주가 아예 못 봅니다. (카카오 알림톡은 영업성 발송 자체가 금지되어 반려됨)
-• 우리 RCS 브랜드 문자: 고객이 자기 차 앞유리 [자동차 QR]을 직접 찍고 개통한 직통 알림이라 스팸 차단 없이 차주 휴대폰 화면 맨 위에 100% 즉시 뜹니다!
+• 우리 20원 SMS 문자: 앱 설치 여부와 상관없이 고객 기본 문자함에 100% 도착·영구 보관됩니다!
 
 3️⃣ 복잡한 통신사 서류 심사 없음 (25명 팀원 방 즉시 개설)
 • 네이버클라우드 / 알리고: 팀원 25명의 통신서비스 이용증명원, 위임장, 발신번호 사전등록 등 서류 절차가 매우 복잡합니다.
-• 우리 RCS 브랜드 문자: 통신사 서류 심사 일절 없이, 지점 초도 발주(1,000장 / 50만원) 즉시 팀장님과 25명 팀원 전용 ERP 방이 그 자리에서 열립니다.
+• 우리 20원 SMS 문자: 복잡한 RCS 서류 심사 없이, 정찰제 발주(200장 20만 / 500장 45만 / 1,000장 80만) 즉시 전용 ERP가 그 자리에서 열립니다.
 
 4️⃣ 자동차·운전자·화재 3대 보험 자동 타겟팅 & 팀별 합산 정산
 • 고객은 자동차 QR만 찍으면 팀원 방에 차주 DB(차량번호·만기월)가 자동 등록됩니다.
@@ -1301,7 +1301,7 @@ ${memo}`);
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pitch).then(() => {
-          alert('✅ [네이버클라우드·알리고 vs 우리 RCS 브랜드 문자 영업 비교 설명문]이 복사되었습니다!\n\n카톡이나 문자에 바로 붙여넣기(Ctrl+V) 하시면 됩니다.');
+          alert('✅ [타사 문자업체 vs 우리 20원 SMS 문자 영업 비교 설명문]이 복사되었습니다!\n\n카톡이나 문자에 바로 붙여넣기(Ctrl+V) 하시면 됩니다.');
         });
       } else {
         prompt('아래 내용을 복사(Ctrl+C)하세요:', pitch);
