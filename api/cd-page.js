@@ -112,7 +112,6 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
   <meta property="og:description" content="${escHtml(desc)}">
   <meta property="og:url" content="${escHtml(canonical)}">
   <meta property="og:site_name" content="우리아파트CD 안심주차">
-  <meta property="og:image" content="${SITE_ORIGIN}/icon-512.png">
   <script type="application/ld+json">${JSON.stringify(ldItems)}</script>
   <style>
     * { box-sizing: border-box; }
@@ -167,6 +166,12 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
   </style>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
+
+  <meta property="og:image" content="https://wooriaptcd.com/og-thumbnail.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wooriaptcd.com/og-thumbnail.png">
 </head>
 <body>
   <nav class="nav-bar">
