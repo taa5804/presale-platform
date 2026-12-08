@@ -146,22 +146,22 @@
     <div class="stats-grid">
       <div class="stat-card">
         <div class="stat-label">총 보유 안심주차 카드</div>
-        <div class="stat-value" id="totalCardsDisplay">1,000 <span>장</span></div>
-        <div class="stat-sub" id="totalCardsSub">25개 방 배정 완료</div>
+        <div class="stat-value" id="totalCardsDisplay">0 <span>장</span></div>
+        <div class="stat-sub" id="totalCardsSub">25개 방 총 0장 배정 완료</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">등록 완료 차주 고객 (DB)</div>
-        <div class="stat-value" id="totalDbDisplay">284 <span>명</span></div>
-        <div class="stat-sub">등록률 28.4% (실시간 누적 중)</div>
+        <div class="stat-value" id="totalDbDisplay">0 <span>명</span></div>
+        <div class="stat-sub" id="totalDbSub">등록률 0.0% (실시간 누적 중)</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">팀원 SMS 충전 잔액 합계 (20원/건·45자 단문)</div>
-        <div class="stat-value" id="totalWalletDisplay">125,000 <span>원</span></div>
+        <div class="stat-value" id="totalWalletDisplay">0 <span>원</span></div>
         <div class="stat-sub">25개 방 팀원들이 개별 충전하여 사용</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">운전자·상해보험 상담 접수</div>
-        <div class="stat-value" id="totalCounselDisplay">48 <span>건</span></div>
+        <div class="stat-value" id="totalCounselDisplay">0 <span>건</span></div>
         <div class="stat-sub">주차사고 보상 케어 & 보장분석</div>
       </div>
     </div>
@@ -176,10 +176,10 @@
       </div>
 
       <div class="filter-row">
-        <button class="filter-btn active" onclick="setFilter(this, 284)">전체 등록 차주 (284명)</button>
-        <button class="filter-btn" onclick="setFilter(this, 26)">이번 달(11월) 만기 고객 (26명)</button>
-        <button class="filter-btn" onclick="setFilter(this, 31)">다음 달(12월) 만기 고객 (31명)</button>
-        <button class="filter-btn" onclick="setFilter(this, 48)">보상케어/상담 신청 차주 (48명)</button>
+        <button class="filter-btn active" id="filterAllBtn" onclick="setFilter(this, getTotalDbCount())">전체 등록 차주 (0명)</button>
+        <button class="filter-btn" id="filterCurMonthBtn" onclick="setFilter(this, 0)">이번 달 만기 고객 (0명)</button>
+        <button class="filter-btn" id="filterNextMonthBtn" onclick="setFilter(this, 0)">다음 달 만기 고객 (0명)</button>
+        <button class="filter-btn" id="filterCounselBtn" onclick="setFilter(this, 0)">보상케어/상담 신청 차주 (0명)</button>
       </div>
 
       <div class="tpl-row">
@@ -204,7 +204,10 @@
     <div class="rooms-header">
       <div>
         <h2 class="rooms-title">👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)</h2>
-        <div class="rooms-sub">각 방마다 실물 QR 카드 번호(예: 1~100, 1001~1100)를 직접 입력하여 등록하고 누적 관리합니다.</div>
+        <div class="rooms-sub">각 방마다 담당 설계사와 실물 QR 카드 번호(예: 1~100, 1001~1100)를 직접 입력하여 등록하고 누적 관리합니다.</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" onclick="resetAllRooms()" style="background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔄 팀원 전체 초기화</button>
       </div>
     </div>
 
@@ -368,7 +371,7 @@
     const STORAGE_KEY = "wooriaptcd_erp_rooms_v2";
     const SETTINGS_KEY = "wooriaptcd_erp_settings_v2";
 
-    let currentTargetCount = 284;
+    let currentTargetCount = 0;
     let activeEditingRoom = 1;
     let activeChargingRoom = 1;
     let activePushRoom = 1;
@@ -448,9 +451,29 @@
       window.location.href = '/';
     }
 
-    // 25 Rooms Data Initialize / Load from localStorage
-    const sampleNames = ['김민준', '이서연', '박도윤', '정예은', '최지호', '강수빈', '조은우', '윤하은', '임시우', '한서아', '오하준', '서아린', '신우진', '황채원', '안준서', '송지안', '류민서', '홍시우', '고은채', '문도현', '양소율', '손예준', '배하윤', '백시후', '허유주'];
-    
+    // 25 Rooms Data Initialize / Load from localStorage (실운영 기본값: 미배정 빈 상태)
+    const legacySampleNames = ['김민준', '이서연', '박도윤', '정예은', '최지호', '강수빈', '조은우', '윤하은', '임시우', '한서아', '오하준', '서아린', '신우진', '황채원', '안준서', '송지안', '류민서', '홍시우', '고은채', '문도현', '양소율', '손예준', '배하윤', '백시후', '허유주'];
+
+    function createEmptyRooms() {
+      const list = [];
+      for (let i = 1; i <= 25; i++) {
+        list.push({
+          roomNo: i,
+          name: '미배정',
+          phone: '',
+          ranges: [],
+          dbCount: 0,
+          balance: 0
+        });
+      }
+      return list;
+    }
+
+    function isUntouchedSampleData(list) {
+      if (!Array.isArray(list) || list.length !== 25) return false;
+      return list.every((r, idx) => r && r.name === (legacySampleNames[idx] + ' FC'));
+    }
+
     let rooms = [];
     const savedRooms = localStorage.getItem(STORAGE_KEY);
     if (savedRooms) {
@@ -461,33 +484,15 @@
       }
     }
 
-    if (!rooms || rooms.length !== 25) {
-      rooms = [];
-      for (let i = 1; i <= 25; i++) {
-        const startCard = (i - 1) * 40 + 1;
-        const endCard = i * 40;
-        const randomDb = Math.floor(Math.random() * 8) + 8;
-        const randomWallet = (Math.floor(Math.random() * 5) + 3) * 1000;
-        rooms.push({
-          roomNo: i,
-          name: sampleNames[i - 1] + ' FC',
-          phone: '010-' + String(Math.floor(Math.random() * 9000) + 1000) + '-' + String(Math.floor(Math.random() * 9000) + 1000),
-          ranges: [
-            { batch: 1, start: startCard, end: endCard, count: 40 }
-          ],
-          dbCount: randomDb,
-          balance: randomWallet
-        });
-      }
+    if (!rooms || rooms.length !== 25 || isUntouchedSampleData(rooms)) {
+      rooms = createEmptyRooms();
       saveRooms();
     } else {
-      // Ensure ranges array exists on all rooms
-      rooms.forEach((r, idx) => {
-        if (!r.ranges || r.ranges.length === 0) {
-          const s = (idx * 40) + 1;
-          const e = (idx + 1) * 40;
-          r.ranges = [{ batch: 1, start: s, end: e, count: 40 }];
-        }
+      // Ensure ranges array exists without forcing dummy 40 cards
+      rooms.forEach((r) => {
+        if (!Array.isArray(r.ranges)) r.ranges = [];
+        if (typeof r.dbCount !== 'number') r.dbCount = 0;
+        if (typeof r.balance !== 'number') r.balance = 0;
       });
       saveRooms();
     }
@@ -497,23 +502,69 @@
       updateTopTotals();
     }
 
+    function getTotalDbCount() {
+      return rooms.reduce((acc, cur) => acc + (cur.dbCount || 0), 0);
+    }
+
+    function resetAllRooms() {
+      if (!confirm('팀원 25개 방의 기존/샘플 데이터(담당자명, 연락처, 배정 QR, DB, SMS 잔액)를 모두 초기화하시겠습니까?\n\n• 모든 방이 [미배정 / 0장 / 0명 / 0원] 상태로 깨끗하게 비워집니다.')) {
+        return;
+      }
+      rooms = createEmptyRooms();
+      saveRooms();
+      renderRooms();
+      alert('✅ 팀원 25개 방이 모두 초기화되었습니다.\n이제 각 방의 [담당자 변경]과 [QR등록]으로 실제 팀원을 등록해 주세요.');
+    }
+
+    function resetSingleRoom(roomNo) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r) return;
+      if (!confirm(`방 ${roomNo}번 (${r.name}) 데이터를 초기화하시겠습니까?\n\n• 담당자: 미배정 / 연락처: 공란 / QR: 0장 / DB: 0명 / 잔액: 0원`)) {
+        return;
+      }
+      r.name = '미배정';
+      r.phone = '';
+      r.ranges = [];
+      r.dbCount = 0;
+      r.balance = 0;
+      saveRooms();
+      renderRooms();
+    }
+
     function updateTopTotals() {
-      const totalDb = rooms.reduce((acc, cur) => acc + (cur.dbCount || 0), 0);
+      const totalDb = getTotalDbCount();
       const totalBalance = rooms.reduce((acc, cur) => acc + (cur.balance || 0), 0);
       
       let totalCards = 0;
       rooms.forEach(r => {
-        if (r.ranges && r.ranges.length > 0) {
+        if (Array.isArray(r.ranges) && r.ranges.length > 0) {
           totalCards += r.ranges.reduce((sum, rg) => sum + (rg.count || 0), 0);
-        } else {
-          totalCards += 40;
         }
       });
 
+      const rate = totalCards > 0 ? ((totalDb / totalCards) * 100).toFixed(1) : '0.0';
+      const assignedRooms = rooms.filter(r => r.name && r.name !== '미배정').length;
+
       document.getElementById('totalCardsDisplay').innerHTML = totalCards.toLocaleString() + ' <span>장</span>';
-      document.getElementById('totalCardsSub').textContent = `25개 방 총 ${totalCards.toLocaleString()}장 배정 완료`;
+      document.getElementById('totalCardsSub').textContent = `배정 팀원 ${assignedRooms}/25명 · 총 ${totalCards.toLocaleString()}장`;
       document.getElementById('totalDbDisplay').innerHTML = totalDb + ' <span>명</span>';
+      const dbSubEl = document.getElementById('totalDbSub');
+      if (dbSubEl) dbSubEl.textContent = `등록률 ${rate}% (실시간 누적 중)`;
       document.getElementById('totalWalletDisplay').innerHTML = totalBalance.toLocaleString() + ' <span>원</span>';
+      const counselEl = document.getElementById('totalCounselDisplay');
+      if (counselEl) counselEl.innerHTML = '0 <span>건</span>';
+
+      const allBtn = document.getElementById('filterAllBtn');
+      if (allBtn) {
+        allBtn.textContent = `전체 등록 차주 (${totalDb}명)`;
+        if (allBtn.classList.contains('active')) {
+          currentTargetCount = totalDb;
+          const tc = document.getElementById('targetCount');
+          const cd = document.getElementById('costDisplay');
+          if (tc) tc.textContent = totalDb;
+          if (cd) cd.textContent = (totalDb * 20).toLocaleString();
+        }
+      }
     }
 
     // Direct QR Code Registration Function for each Room
@@ -577,6 +628,14 @@
 
         const totalRoomCards = (r.ranges || []).reduce((acc, c) => acc + (c.count || 0), 0);
 
+        const isUnassigned = !r.name || r.name === '미배정';
+        const nameHtml = isUnassigned
+          ? `<div class="agent-name" style="color:#94a3b8;">미배정 <span style="font-size:12px; font-weight:600;">(담당자 등록 필요)</span></div>`
+          : `<div class="agent-name">${r.name}</div>`;
+        const phoneHtml = r.phone
+          ? `<div class="agent-phone">📞 ${r.phone}</div>`
+          : `<div class="agent-phone" style="color:#94a3b8;">📞 연락처 미등록</div>`;
+
         return `
         <div class="room-card">
           <div>
@@ -587,8 +646,8 @@
                 <div style="font-size:11px; color:#64748b; margin-top:2px;">(총 ${totalRoomCards}장 보유)</div>
               </div>
             </div>
-            <div class="agent-name">${r.name}</div>
-            <div class="agent-phone">📞 ${r.phone}</div>
+            ${nameHtml}
+            ${phoneHtml}
             
             <div class="db-count-box">
               <span class="db-label">보유 차주 고객 DB</span>
@@ -616,10 +675,11 @@
           </div>
 
           <div class="room-btns">
-            <button class="btn-reassign" onclick="openReassign(${r.roomNo})">담당자 변경</button>
+            <button class="btn-reassign" onclick="openReassign(${r.roomNo})">${isUnassigned ? '담당자 등록' : '담당자 변경'}</button>
             <button class="btn-charge-room" onclick="openChargeModal(${r.roomNo})">⚡ 충전</button>
             <button class="btn-push-room" onclick="openRoomPush(${r.roomNo})">📩 SMS</button>
             <button class="btn-view-db" onclick="viewDb(${r.roomNo})">고객명단</button>
+            <button type="button" onclick="resetSingleRoom(${r.roomNo})" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:8px 8px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;" title="이 방 초기화">초기화</button>
           </div>
         </div>
       `;
@@ -675,11 +735,11 @@
     function openReassign(roomNo) {
       activeEditingRoom = roomNo;
       const r = rooms.find(item => item.roomNo === roomNo);
-      document.getElementById('modalRoomTitle').textContent = `방 ${roomNo}번 담당 설계사 변경 승인`;
-      document.getElementById('mAgentName').value = r.name;
-      document.getElementById('mAgentPhone').value = r.phone;
+      document.getElementById('modalRoomTitle').textContent = `방 ${roomNo}번 담당 설계사 ${(!r.name || r.name === '미배정') ? '등록' : '변경 승인'}`;
+      document.getElementById('mAgentName').value = (r.name && r.name !== '미배정') ? r.name : '';
+      document.getElementById('mAgentPhone').value = r.phone || '';
       document.getElementById('reassignModal').style.display = 'flex';
-      phoneInput.focus();
+      document.getElementById('mAgentName').focus();
     }
 
     function closeReassign() {
