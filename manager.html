@@ -317,15 +317,12 @@
       </div>
 
       <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:12px; font-size:12.5px; color:#0f172a;">
-        <div style="font-weight:800; color:#38bdf8; margin-bottom:6px;">💳 결제 방식 선택</div>
-        <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:700; margin-bottom:6px; cursor:pointer;">
-          <input type="radio" name="chargePayType" value="card" checked> 신용·체크카드 즉시 결제 (24시간 1초 자동충전)
-        </label>
-        <label style="display:flex; align-items:center; gap:8px; color:#fff; font-weight:700; cursor:pointer;">
-          <input type="radio" name="chargePayType" value="bank"> 무통장 입금 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
+        <div style="font-weight:800; color:#0052A4; margin-bottom:6px;">🏦 결제 방식 (무통장 계좌이체)</div>
+        <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; cursor:pointer;">
+          <input type="radio" name="chargePayType" value="bank" checked> 무통장 입금 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
         </label>
         <div id="hqBankInfoBox" style="margin-top:8px; padding:8px 10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; color:#334155; font-size:11.5px; line-height:1.5;">
-          • 입금계좌: <b id="dynHqBankText" style="color:#facc15;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
+          • 입금계좌: <b id="dynHqBankText" style="color:#0052A4;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
           • 평일 09:00~18:00 입금 즉시 자동 확인 및 충전 (시간 외 입금 시 익일 09시 반영)
         </div>
       </div>

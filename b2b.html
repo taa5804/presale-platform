@@ -336,14 +336,11 @@
           </div>
           <div class="form-col-full" id="b2bPaymentMethodBox" style="background:#f0fdf4; padding:18px; border-radius:14px; border:1.5px solid #10b981;">
             <label class="form-label" style="color:#047857; font-weight:900; margin-bottom:10px; font-size:14px;">
-              💳 도입 결제 방식 선택 (200 · 500 · 1,000장 정찰제 + 전용 ERP 무료 개설)
+              🏦 도입 결제 방식 (200 · 500 · 1,000장 정찰제 + 전용 ERP 무료 개설)
             </label>
             <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:12px;">
               <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:800; font-size:14px; cursor:pointer;">
-                <input type="radio" name="b2bPayMethod" value="card" checked> 💳 신용·체크카드 즉시 결제 (24시간 1초 자동 개설)
-              </label>
-              <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:800; font-size:14px; cursor:pointer;">
-                <input type="radio" name="b2bPayMethod" value="bank"> 🏦 무통장 계좌이체 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
+                <input type="radio" name="b2bPayMethod" value="bank" checked> 🏦 무통장 계좌이체 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
               </label>
             </div>
             <div style="font-size:12.5px; color:#334155; background:#ffffff; border:1px solid #bbf7d0; padding:12px 14px; border-radius:10px; line-height:1.6;">
@@ -520,7 +517,7 @@
       // 1) Supabase 실DB 저장 (본사 관리자에서 전 세계 어느 PC에서나 즉시 조회)
       const SB_URL = 'https://dcysjuxyjqtvkihdsjvv.supabase.co';
       const SB_KEY = 'sb_publishable_RZBX7u1v8MLBCfEJT0-eRg_jPcIulG2';
-      const payMethod = (document.querySelector('input[name="b2bPayMethod"]:checked') || {}).value || 'card';
+      const payMethod = (document.querySelector('input[name="b2bPayMethod"]:checked') || {}).value || 'bank';
       try {
         await fetch(`${SB_URL}/rest/v1/store_products_live`, {
           method: 'POST',
