@@ -684,26 +684,83 @@
       document.getElementById('loginModal').style.display = 'none';
     }
 
-    function doLogin() {
+    async function doLogin() {
       const phone = document.getElementById('loginPhone').value.trim();
       const pw = document.getElementById('loginPw').value.trim();
       if (!phone) {
         alert('휴대폰 번호를 입력해 주세요.');
+        document.getElementById('loginPhone').focus();
         return;
       }
       const raw = phone.replace(/[^0-9]/g, '');
-      const defaultPw = raw.slice(-4);
-
-      const savedSettings = JSON.parse(localStorage.getItem('wooriaptcd_erp_settings_v2') || '{}');
-      const correctPw = savedSettings.adminPw || defaultPw;
-
-      const isMasterKey = (pw === '4150' || pw === '01022864150' || pw === '010-2286-4150' || raw === '01022864150');
-      if (!isMasterKey && pw && pw !== correctPw && pw !== defaultPw) {
-        alert('비밀번호가 일치하지 않습니다. (초기 비밀번호: 휴대폰 뒷 4자리)');
+      if (raw.length < 4) {
+        alert('올바른 휴대폰 번호를 입력해 주세요.');
+        document.getElementById('loginPhone').focus();
+        return;
+      }
+      if (!pw) {
+        alert('비밀번호를 입력해 주세요. (초기 비밀번호: 휴대폰 뒷 4자리)');
+        document.getElementById('loginPw').focus();
         return;
       }
 
+      const defaultPw = raw.slice(-4);
+      const savedSettings = JSON.parse(localStorage.getItem('wooriaptcd_erp_settings_v2') || '{}');
+      const correctPw = savedSettings.adminPw || defaultPw;
+      const isMasterKey = (pw === '4150' || pw === '01022864150' || pw === '010-2286-4150' || raw === '01022864150');
+
+      if (!isMasterKey && pw !== correctPw && pw !== defaultPw) {
+        alert('비밀번호가 일치하지 않습니다. (초기 비밀번호: 휴대폰 뒷 4자리)');
+        document.getElementById('loginPw').focus();
+        return;
+      }
+
+      let role = isMasterKey ? 'master' : 'none';
+      let roomNo = 0;
+
+      if (!isMasterKey) {
+        try {
+          const res = await fetch('/api/rooms-sync', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ action: 'lookup', phone: phone })
+          });
+          const d = await res.json();
+          if (d && d.ok) {
+            role = d.role || 'none';
+            roomNo = d.roomNo || 0;
+          }
+        } catch (e) {}
+
+        // Local fallback check
+        if (role === 'none') {
+          if (savedSettings.managerPhone && String(savedSettings.managerPhone).replace(/[^0-9]/g, '') === raw) {
+            role = 'manager';
+          } else {
+            try {
+              const localRooms = JSON.parse(localStorage.getItem('wooriaptcd_erp_rooms_v2') || '[]');
+              const found = localRooms.find(r => String(r.phone || '').replace(/[^0-9]/g, '') === raw && r.name && r.name !== '미배정');
+              if (found) {
+                role = 'agent';
+                roomNo = found.roomNo;
+              }
+            } catch (e) {}
+          }
+        }
+
+        if (role === 'none') {
+          alert('등록된 지점장 또는 팀원 휴대폰 번호가 아닙니다.\n지점 도입 신청 또는 지점장님의 방 등록 후 로그인해 주세요.');
+          return;
+        }
+      }
+
       localStorage.setItem('wooriaptcd_logged_in', phone);
+      localStorage.setItem('wooriaptcd_erp_role', role);
+      if (role === 'agent' && roomNo > 0) {
+        localStorage.setItem('wooriaptcd_erp_room', String(roomNo));
+      } else {
+        localStorage.removeItem('wooriaptcd_erp_room');
+      }
       window.location.href = '/manager';
     }
   </script>
