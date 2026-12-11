@@ -454,29 +454,61 @@
     function getInsurerTemplates(comp, nm) {
       const cat = detectInsurerCategory(comp);
       const tag = (nm || "담당FC").replace(/\s+/g, "");
+      const c = String(comp || "");
+
+      // 원수사별 실제 주력 상품·브랜드 매핑 (없는 상품은 절대 포함하지 않음)
+      const BRAND_CFG = {
+        "삼성화재": { auto: "삼성화재 애니카 자동차보험", drv: "삼성 착!한운전자", health: "삼성화재 마이헬스·실손", fire: "삼성화재 아파트 누수·화재" },
+        "DB손해보험": { auto: "DB손보 프로미카 자동차보험", drv: "DB 참좋은운전자상해", health: "DB 아이러브건강·실손", fire: "DB 프로미 가정화재·배상" },
+        "동부화재": { auto: "DB손보 프로미카 자동차보험", drv: "DB 참좋은운전자상해", health: "DB 아이러브건강·실손", fire: "DB 프로미 가정화재·배상" },
+        "현대해상": { auto: "현대해상 하이카 자동차보험", drv: "현대해상 운전자상해", health: "현대해상 굿앤굿 건강·실손", fire: "현대해상 퍼펙트 화재배상" },
+        "KB손해보험": { auto: "KB 매직카 자동차보험", drv: "KB 운전자상해보험", health: "KB 금쪽같은 건강·실손", fire: "KB 주택화재·일상배상" },
+        "메리츠화재": { auto: "메리츠 다이렉트·운전자", drv: "메리츠 운전자상해", health: "메리츠 알파Plus 건강·실손", fire: "메리츠 화재·펫보험" },
+        "한화손해보험": { auto: "한화 차도리 자동차·운전자", drv: "한화 차도리 운전자", health: "한화 시그니처 건강·여성", fire: "한화 아파트 누수·화재" },
+        "롯데손해보험": { auto: "롯데 자동차·운전자", drv: "롯데 let:way 운전자", health: "롯데 let:care 건강·실손", fire: "롯데 화재·일상배상" },
+        "흥국화재": { auto: "흥국 자동차·운전자", drv: "흥국 이유있는 운전자", health: "흥국 맘편한 건강·실손", fire: "흥국 화재·배상책임" },
+        "NH농협손해보험": { auto: "NH 헤아림 자동차·운전자", drv: "NH 운전자상해보험", health: "NH 헤아림 건강·실손", fire: "NH 가정화재·배상" },
+        "캐롯손해보험": { auto: "캐롯 퍼마일 탄만큼 차보험", drv: "캐롯 운전자보험", health: "캐롯 상해·레저보험", fire: "캐롯 주택화재보험" },
+        "하나손해보험": { auto: "하나 에듀카 자동차보험", drv: "하나 원데이·운전자", health: "하나 건강·실손보험", fire: "하나 화재·배상보험" },
+        "삼성생명": { whole: "삼성생명 종신·상속플랜", cancer: "삼성생명 암·3대질병", pension: "삼성생명 연금·노후준비", care: "삼성생명 치매·간병" },
+        "한화생명": { whole: "한화생명 종신·상속플랜", cancer: "한화생명 시그니처 암·건강", pension: "한화생명 연금·세액공제", care: "한화생명 치매·간병" },
+        "교보생명": { whole: "교보생명 종신·가족보장", cancer: "교보생명 암·3대질병", pension: "교보생명 연금·노후준비", care: "교보생명 치매·간병" },
+        "신한라이프": { whole: "신한라이프 종신·상속", cancer: "신한라이프 놀라운 암·건강", pension: "신한라이프 연금·저축", care: "신한라이프 치매·간병" },
+        "NH농협생명": { whole: "NH농협생명 종신·상속", cancer: "NH농협생명 암·3대질병", pension: "NH농협생명 연금·노후", care: "NH농협생명 치매·간병" },
+        "미래에셋생명": { whole: "미래에셋 종신·상속플랜", cancer: "미래에셋 암·건강보험", pension: "미래에셋 변액·연금노후", care: "미래에셋 치매·간병" }
+      };
+
+      const matchedKey = Object.keys(BRAND_CFG).find(k => c.indexOf(k) !== -1);
+      const b = matchedKey ? BRAND_CFG[matchedKey] : null;
+
       if (cat === "life") {
+        const w = (b && b.whole) || `${c || "생명보험"} 종신·상속 맞춤상담`;
+        const ca = (b && b.cancer) || `${c || "생명보험"} 암·3대질병 점검`;
+        const pe = (b && b.pension) || `${c || "생명보험"} 비과세 연금·노후`;
+        const cr = (b && b.care) || `${c || "생명보험"} 치매·간병 1분비교`;
         return {
           cat,
-          catLabel: "생명보험 (종신·암/건강·연금·치매)",
+          catLabel: `${c || "생명보험"} (종신·암/건강·연금·치매 전용)`,
           top: [
-            { label: "[템플릿 1: 💙 무료 보장분석 & 보험료 다이어트]", text: `내 보험료 줄이는 1분 무료 보장분석 ${tag}` },
-            { label: "[템플릿 2: 🩺 암·뇌·심장 3대질병 진단비 점검]", text: `암·뇌·심장 3대질병 진단비 무료점검 ${tag}` },
-            { label: "[템플릿 3: 💰 비과세 연금·종신 상속 세테크 상담]", text: `비과세 연금·상속 세테크 맞춤상담 ${tag}` }
+            { label: `[템플릿 1: 💙 ${w}]`, text: `${w} 무료점검 ${tag}` },
+            { label: `[템플릿 2: 🩺 ${ca}]`, text: `${ca} 1분 무료점검 ${tag}` },
+            { label: `[템플릿 3: 💰 ${pe}]`, text: `${pe} 세테크 상담 ${tag}` }
           ],
           room: [
-            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 감사! 무료 보장분석·건강상담 ${tag}` },
-            { key: "analysis", label: "② 보장분석", color: "#059669", text: `내 보험료 줄이는 1분 무료 보장분석 ${tag}` },
-            { key: "cancer", label: "③ 암·3대질병", color: "#db2777", text: `암·뇌·심장 3대질병 진단비 무료점검 ${tag}` },
-            { key: "whole", label: "④ 종신·상속", color: "#7c3aed", text: `가족 지키는 종신·상속 세테크 맞춤상담 ${tag}` },
-            { key: "pension", label: "⑤ 연금·노후", color: "#d97706", text: `세액공제·비과세 연금 노후준비 무료상담 ${tag}` },
-            { key: "dementia", label: "⑥ 치매·간병", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `부모님·본인 치매·간병보험 1분 비교 ${tag}` }
+            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 감사! ${w} ${tag}` },
+            { key: "analysis", label: "② 보장분석", color: "#059669", text: `${c || "생명보험"} 내 보험료 1분 보장분석 ${tag}` },
+            { key: "cancer", label: "③ 암·3대질병", color: "#db2777", text: `${ca} 무료진단 ${tag}` },
+            { key: "whole", label: "④ 종신·상속", color: "#7c3aed", text: `${w} 맞춤상담 ${tag}` },
+            { key: "pension", label: "⑤ 연금·노후", color: "#d97706", text: `${pe} 무료상담 ${tag}` },
+            { key: "dementia", label: "⑥ 치매·간병", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `${cr} 무료점검 ${tag}` }
           ]
         };
       }
+
       if (cat === "ga") {
         return {
           cat,
-          catLabel: "대형 GA (생·손보 전 상품 비교)",
+          catLabel: `${c || "대형 GA"} (생·손보 전 상품 비교 설계)`,
           top: [
             { label: "[템플릿 1: 🚗 자동차보험 만기 10개사 최저가 비교]", text: `자동차보험 만기! 전 보험사 최저가 비교 ${tag}` },
             { label: "[템플릿 2: 💙 전 보험사 통합 무료 보장분석·리모델링]", text: `전 보험사 통합 무료 보장분석·리모델링 ${tag}` },
@@ -487,26 +519,32 @@
             { key: "expiry", label: "② 자동차만기", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `자동차보험 만기! 10개사 최저가 비교 ${tag}` },
             { key: "analysis", label: "③ 보장분석", color: "#059669", text: `전 보험사 통합 무료 보장분석·리모델링 ${tag}` },
             { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` },
-            { key: "cancer", label: "⑤ 암·건강", color: "#7c3aed", text: `암·실손·3대질병 가성비 비교견적 ${tag}` },
-            { key: "pension", label: "⑥ 연금·절세", color: "#d97706", text: `비과세 연금·법인 절세 플랜 무료상담 ${tag}` }
+            { key: "cancer", label: "⑤ 암·건강", color: "#7c3aed", text: `전 보험사 암·3대질병 가성비 비교견적 ${tag}` },
+            { key: "pension", label: "⑥ 연금·절세", color: "#d97706", text: `비과세 연금·상속 전 보험사 맞춤상담 ${tag}` }
           ]
         };
       }
+
+      // 손해보험사 (원수사별 실제 상품·브랜드 반영)
+      const au = (b && b.auto) || `${c || "손해보험"} 자동차보험 만기`;
+      const dr = (b && b.drv) || `${c || "손해보험"} 운전자상해`;
+      const he = (b && b.health) || `${c || "손해보험"} 건강·실손`;
+      const fi = (b && b.fire) || `${c || "손해보험"} 아파트 누수·화재`;
       return {
-        cat: "nonlife",
-        catLabel: "손해보험 (자동차·운전자·명절특약·누수화재)",
+        cat,
+        catLabel: `${c || "손해보험"} (자동차·운전자·명절특약·실손·화재 전용)`,
         top: [
-          { label: "[템플릿 1: 🚗 자동차보험 만기 전 보험사 최저가 비교]", text: `자동차보험 만기! 1분 만에 최저가 비교견적 ${tag}` },
-          { label: "[템플릿 2: 🗓️ 명절·연휴 가족 임시운전자 특약 안내]", text: `명절·연휴 가족 임시운전자 특약 미리 가입 ${tag}` },
-          { label: "[템플릿 3: 🛡️ 주차 접촉사고·문콕 & 누수배상 점검]", text: `접촉사고·문콕 보상 & 누수배상 1분 점검 ${tag}` }
+          { label: `[템플릿 1: 🚗 ${au} 만기 비교·할인]`, text: `${au} 만기 할인점검 ${tag}` },
+          { label: `[템플릿 2: 🛡️ ${dr} · 접촉사고 케어]`, text: `${dr} 사고보상 무료상담 ${tag}` },
+          { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약]", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` }
         ],
         room: [
-          { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 등록 완료! 자동차·운전자 상담 ${tag}` },
-          { key: "accident", label: "② 비교견적", color: "#059669", text: `자동차보험 만기 전 보험사 최저가 비교견적 ${tag}` },
-          { key: "care", label: "③ 접촉사고", color: "#d97706", text: `주차 문콕·접촉사고 보상 1:1 상담 ${tag}` },
+          { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 감사! ${au}·${dr} ${tag}` },
+          { key: "accident", label: "② 만기·할인", color: "#059669", text: `${au} 만기 특별할인 ${tag}` },
+          { key: "care", label: "③ 운전자·사고", color: "#d97706", text: `${dr} 문콕·접촉사고 상담 ${tag}` },
           { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` },
-          { key: "fire", label: "⑤ 누수·화재", color: "#7c3aed", text: `아파트 누수·화재 배상 1분 무료점검 ${tag}` },
-          { key: "expiry", label: "⑥ 만기30일전", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `자동차보험 만기 30일전! 특별할인 비교 ${tag}` }
+          { key: "fire", label: "⑤ 누수·화재", color: "#7c3aed", text: `${fi} 1분 무료점검 ${tag}` },
+          { key: "expiry", label: "⑥ 건강·실손", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `${he} 1분 보장분석 ${tag}` }
         ]
       };
     }
