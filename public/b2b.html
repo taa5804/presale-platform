@@ -671,11 +671,6 @@
 
     // Login Modal Handlers
     function openLoginModal() {
-      const loggedIn = localStorage.getItem('wooriaptcd_logged_in');
-      if (loggedIn) {
-        window.location.href = '/manager';
-        return;
-      }
       document.getElementById('loginModal').style.display = 'flex';
       document.getElementById('loginPhone').focus();
     }
