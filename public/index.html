@@ -184,6 +184,27 @@
     .comp-chip { background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b; padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.12s; font-family: inherit; }
     .comp-chip:hover { border-color: #0052A4; color: #0052A4; background: #eff6ff; }
     .comp-chip.selected { background: #0052A4; border-color: #0052A4; color: #fff; box-shadow: 0 3px 10px rgba(0,82,164,0.28); }
+  
+    /* Compact Pricing & Prominent Insurer Selection */
+    .pricing-card { padding: 20px 18px !important; margin-top: 22px; margin-bottom: 20px !important; border-width: 1.5px !important; border-radius: 16px !important; }
+    .price-promo-tag { font-size: 12px !important; padding: 4px 12px !important; margin-bottom: 8px !important; }
+    .price-sub { font-size: 13px !important; margin-bottom: 4px !important; }
+    .price-main { font-size: 24px !important; margin-bottom: 10px !important; }
+    .price-main span { font-size: 14px !important; }
+    .price-highlight { font-size: 12.5px !important; padding: 5px 12px !important; margin-bottom: 12px !important; }
+    .price-details { font-size: 13px !important; line-height: 1.6 !important; margin-bottom: 10px !important; }
+    .price-details li { margin-bottom: 4px !important; }
+
+    #stepCompanyBox { padding: 24px 20px !important; border: 2px solid #0052A4 !important; background: #ffffff !important; }
+    #stepCompanyBox .step-badge { font-size: 17px !important; }
+    #stepCompanyBox .step-num { font-size: 12.5px !important; padding: 4px 12px !important; }
+    .comp-group-box { border-radius: 12px; padding: 14px; margin-top: 12px; }
+    .comp-group-box.nonlife { background: #f8fafc; border: 1px solid #cbd5e1; }
+    .comp-group-box.life { background: #f0fdf4; border: 1px solid #bbf7d0; }
+    .comp-group-box.ga { background: #fffbeb; border: 1px solid #fde68a; }
+    .comp-group-label { font-size: 14.5px !important; font-weight: 900; margin: 0 0 10px !important; }
+    .comp-chip-grid { gap: 8px !important; }
+    .comp-chip { padding: 11px 16px !important; font-size: 14.5px !important; border-radius: 10px !important; }
   </style>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <!-- Vercel Web Analytics -->
@@ -264,59 +285,6 @@
           <div class="feat-title">20원 SMS 문자 (45자 단문 · 문자함 100% 도달)</div>
           <p class="feat-p">복잡한 RCS 심사·등록 없이 즉시 발송! 앱 설치 여부와 상관없이 고객 기본 문자함에 100% 도착·영구 보관되는 건당 20원(VAT포함) 45자 단문 SMS 발송 엔진을 제공합니다.</p>
         </div>
-      </div>
-    </section>
-
-    <!-- Pricing Section -->
-    <section class="pricing-card">
-      <div class="price-promo-tag">
-        회차 차등 없는 투명한 수량별 정찰제 (200 · 500 · 1,000장)
-      </div>
-      
-      <div class="price-sub">
-        시중 정가: 장당 2,500원 | 수량이 클수록 단가 할인 + 지점 ERP 권한 자동 업그레이드
-      </div>
-      
-      <div class="price-main">
-        200장 20만 · 500장 45만 · 1,000장 80만 <span>(VAT 별도)</span>
-      </div>
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:18px 0; text-align:left;">
-        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px;">
-          <div style="font-size:12px; font-weight:800; color:#475569;">스타터 (개인 설계사)</div>
-          <div style="font-size:20px; font-weight:900; color:#0f172a; margin:4px 0;">200장 · 20만 원</div>
-          <div style="font-size:12.5px; color:#0052A4; font-weight:800; margin-bottom:8px;">장당 1,000원</div>
-          <div style="font-size:12px; color:#475569; line-height:1.55;">• 기성품 즉시 출고<br>• 개인 전용 ERP(1인)<br>• 20원 SMS(45자) 발송 엔진</div>
-        </div>
-        <div style="background:#f8fafc; border:1.5px solid #38bdf8; border-radius:14px; padding:16px;">
-          <div style="font-size:12px; font-weight:800; color:#0284c7;">팀 패키지 (소규모 팀)</div>
-          <div style="font-size:20px; font-weight:900; color:#0f172a; margin:4px 0;">500장 · 45만 원</div>
-          <div style="font-size:12.5px; color:#0284c7; font-weight:800; margin-bottom:8px;">장당 900원 (5명 기준 1인 9만 원)</div>
-          <div style="font-size:12px; color:#475569; line-height:1.55;">• 팀장+팀원 5인 연동 ERP<br>• 차주 010 DB 엑셀 제공<br>• 20원 SMS(45자) 발송 엔진</div>
-        </div>
-        <div style="background:#eff6ff; border:2px solid #0052A4; border-radius:14px; padding:16px;">
-          <div style="font-size:12px; font-weight:900; color:#0052A4;">★ 지점 패키지 (지점장 주력)</div>
-          <div style="font-size:20px; font-weight:900; color:#0052A4; margin:4px 0;">1,000장 · 80만 원</div>
-          <div style="font-size:12.5px; color:#059669; font-weight:900; margin-bottom:8px;">장당 800원 (10명 기준 1인 8만 원)</div>
-          <div style="font-size:12px; color:#1e293b; line-height:1.55;">• <b>뒷면 지점 로고 맞춤 인쇄 무료</b><br>• <b>25인 통합 ERP + 퇴사자 DB 회수·승계</b><br>• 20원 SMS(45자) 발송 엔진</div>
-        </div>
-      </div>
-      
-      <div class="price-highlight">
-        ✨ 10명 지점 공동발주 시 1인당 단 8만 원(100장)으로 010 실고객 DB 확보 + 25인 통합 ERP 평생 무료!
-      </div>
-      
-      <ul class="price-details">
-        <li>🎁 <b>[핵심 혜택] 등록 차주 010 고객 모집 DB 100% 엑셀 다운로드 제공</b> (지점 전속 소유)</li>
-        <li>✅ <b>45×60mm 특수 방수 UV 코팅 실물 카드</b> (QR 및 고유번호 인쇄 · 1,000장 이상 뒷면 맞춤 인쇄 무료)</li>
-        <li>✅ <b>팀장 및 최대 25명 팀원 전용 관리자 ERP 시스템</b> 평생 무료 제공 (퇴사자 DB 회수·승계)</li>
-        <li>✅ <b>복잡한 RCS 심사 없이 즉시 쓰는 건당 20원 SMS 문자 발송 엔진</b> (45자 단문 · 문자함 100% 도달)</li>
-        <li>✅ <b>주차 접촉사고 보상 케어 & 운전자·상해보험 전담 상담 연동</b></li>
-        <li>✅ <b>세금계산서 100% 발행 지원</b> (지점 운영비/판촉비 전액 처리 가능)</li>
-      </ul>
-      
-      <div class="price-note">
-        ※ 1회차·재주문 구분 없는 투명한 수량별 정찰제입니다. (200장 20만 / 500장 45만 / 1,000장 80만 · VAT 별도 / SMS 문자 발송비는 필요 시 20원 기준 별도 충전)
       </div>
     </section>
 
@@ -455,6 +423,61 @@
           지점 전용 25개 방 ERP 즉시 발급 신청
         </button>
       </form>
+    </section>
+
+
+
+    <!-- Pricing Section -->
+    <section class="pricing-card">
+      <div class="price-promo-tag">
+        회차 차등 없는 투명한 수량별 정찰제 (200 · 500 · 1,000장)
+      </div>
+      
+      <div class="price-sub">
+        시중 정가: 장당 2,500원 | 수량이 클수록 단가 할인 + 지점 ERP 권한 자동 업그레이드
+      </div>
+      
+      <div class="price-main">
+        200장 20만 · 500장 45만 · 1,000장 80만 <span>(VAT 별도)</span>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin:18px 0; text-align:left;">
+        <div style="background:#ffffff; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px;">
+          <div style="font-size:12px; font-weight:800; color:#475569;">스타터 (개인 설계사)</div>
+          <div style="font-size:20px; font-weight:900; color:#0f172a; margin:4px 0;">200장 · 20만 원</div>
+          <div style="font-size:12.5px; color:#0052A4; font-weight:800; margin-bottom:8px;">장당 1,000원</div>
+          <div style="font-size:12px; color:#475569; line-height:1.55;">• 기성품 즉시 출고<br>• 개인 전용 ERP(1인)<br>• 20원 SMS(45자) 발송 엔진</div>
+        </div>
+        <div style="background:#f8fafc; border:1.5px solid #38bdf8; border-radius:14px; padding:16px;">
+          <div style="font-size:12px; font-weight:800; color:#0284c7;">팀 패키지 (소규모 팀)</div>
+          <div style="font-size:20px; font-weight:900; color:#0f172a; margin:4px 0;">500장 · 45만 원</div>
+          <div style="font-size:12.5px; color:#0284c7; font-weight:800; margin-bottom:8px;">장당 900원 (5명 기준 1인 9만 원)</div>
+          <div style="font-size:12px; color:#475569; line-height:1.55;">• 팀장+팀원 5인 연동 ERP<br>• 차주 010 DB 엑셀 제공<br>• 20원 SMS(45자) 발송 엔진</div>
+        </div>
+        <div style="background:#eff6ff; border:2px solid #0052A4; border-radius:14px; padding:16px;">
+          <div style="font-size:12px; font-weight:900; color:#0052A4;">★ 지점 패키지 (지점장 주력)</div>
+          <div style="font-size:20px; font-weight:900; color:#0052A4; margin:4px 0;">1,000장 · 80만 원</div>
+          <div style="font-size:12.5px; color:#059669; font-weight:900; margin-bottom:8px;">장당 800원 (10명 기준 1인 8만 원)</div>
+          <div style="font-size:12px; color:#1e293b; line-height:1.55;">• <b>뒷면 지점 로고 맞춤 인쇄 무료</b><br>• <b>25인 통합 ERP + 퇴사자 DB 회수·승계</b><br>• 20원 SMS(45자) 발송 엔진</div>
+        </div>
+      </div>
+      
+      <div class="price-highlight">
+        ✨ 10명 지점 공동발주 시 1인당 단 8만 원(100장)으로 010 실고객 DB 확보 + 25인 통합 ERP 평생 무료!
+      </div>
+      
+      <ul class="price-details">
+        <li>🎁 <b>[핵심 혜택] 등록 차주 010 고객 모집 DB 100% 엑셀 다운로드 제공</b> (지점 전속 소유)</li>
+        <li>✅ <b>45×60mm 특수 방수 UV 코팅 실물 카드</b> (QR 및 고유번호 인쇄 · 1,000장 이상 뒷면 맞춤 인쇄 무료)</li>
+        <li>✅ <b>팀장 및 최대 25명 팀원 전용 관리자 ERP 시스템</b> 평생 무료 제공 (퇴사자 DB 회수·승계)</li>
+        <li>✅ <b>복잡한 RCS 심사 없이 즉시 쓰는 건당 20원 SMS 문자 발송 엔진</b> (45자 단문 · 문자함 100% 도달)</li>
+        <li>✅ <b>주차 접촉사고 보상 케어 & 운전자·상해보험 전담 상담 연동</b></li>
+        <li>✅ <b>세금계산서 100% 발행 지원</b> (지점 운영비/판촉비 전액 처리 가능)</li>
+      </ul>
+      
+      <div class="price-note">
+        ※ 1회차·재주문 구분 없는 투명한 수량별 정찰제입니다. (200장 20만 / 500장 45만 / 1,000장 80만 · VAT 별도 / SMS 문자 발송비는 필요 시 20원 기준 별도 충전)
+      </div>
     </section>
 
     <!-- SEO Guide & Insurer Hub Section -->
