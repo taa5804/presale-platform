@@ -182,11 +182,7 @@
         <button class="filter-btn" id="filterCounselBtn" onclick="setFilter(this, 0)">보상케어/상담 신청 차주 (0명)</button>
       </div>
 
-      <div class="tpl-row">
-        <button class="tpl-btn" onclick="applyTpl(1)">[템플릿 1: 🚗 현대해상 하이카 다이렉트 1분 계산 직행]</button>
-        <button class="tpl-btn" onclick="applyTpl(2)">[템플릿 2: 🛡️ 동절기 안전운전 & 접촉사고 1:1 보상 케어 상담]</button>
-        <button class="tpl-btn" onclick="applyTpl(3)">[템플릿 3: 💰 미청구 숨은 보험금 찾기 & 보장 다이어트]</button>
-      </div>
+      <div class="tpl-row" id="topTplRow"></div>
 
       <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">43 / 45자 (SMS)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="45" oninput="updatePushCharCount()" style="border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">SMS 단문 45자 제한</span></div>
 
@@ -343,14 +339,7 @@
       <h3 id="roomPushTitle">담당 고객 전용 SMS 문자 발송 (45자 단문 · 건당 20원)</h3>
       <p id="roomPushDesc" style="font-size:12px; color:#94a3b8; margin-bottom:14px;"></p>
       
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;">
-        <button type="button" onclick="applyRcsTpl('welcome')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#0284c7; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">① 등록인사</button>
-        <button type="button" onclick="applyRcsTpl('accident')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#059669; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">② 비교견적</button>
-        <button type="button" onclick="applyRcsTpl('weather')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#d97706; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">③ 안전팁</button>
-        <button type="button" onclick="applyRcsTpl('holiday')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#db2777; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">④ 명절특약</button>
-        <button type="button" onclick="applyRcsTpl('fire')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#f8fafc; color:#7c3aed; border:1px solid #cbd5e1; border-radius:7px; cursor:pointer;">⑤ 누수·화재</button>
-        <button type="button" onclick="applyRcsTpl('expiry')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:#1e3a8a; color:#fde047; border:1px solid #3b82f6; border-radius:7px; cursor:pointer;">⑥ 만기30일전</button>
-      </div>
+            <div id="roomTplRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
       <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">40 / 45자 (SMS)</span></div><textarea class="push-textarea" id="roomPushMsg" maxlength="45" oninput="updateRoomCharCount()" style="height:84px;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 45자 제한</span></div>
       
       <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
@@ -360,6 +349,69 @@
       <div class="modal-btn-row">
         <button class="btn-m-save" onclick="confirmRoomPush()">📢 내 고객에게 즉시 발송</button>
         <button class="btn-m-cancel" onclick="closeRoomPush()">취소</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 4: 소속 보험사·GA 및 취급 품목 선택 모달 -->
+  <div class="modal-wrap" id="companySelectModal">
+    <div class="modal-content">
+      <h3>🏢 소속 보험사 · GA 선택 (취급 품목 자동 맞춤)</h3>
+      <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">
+        선택한 보험사 유형(손해보험 · 생명보험 · GA)에 맞춰 <b>발송 SMS 템플릿과 취급 품목</b>이 자동으로 바뀝니다.
+      </p>
+      <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:#cbd5e1; margin-bottom:5px;">보험사 / GA 선택</label>
+        <select id="erpCompanySelect" onchange="onErpCompanySelectChange(this.value)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; font-weight:700;">
+          <optgroup label="🛡️ 손해보험사 (자동차·운전자·명절특약·누수화재)">
+            <option value="삼성화재">삼성화재</option>
+            <option value="DB손해보험">DB손해보험</option>
+            <option value="현대해상">현대해상</option>
+            <option value="KB손해보험">KB손해보험</option>
+            <option value="메리츠화재">메리츠화재</option>
+            <option value="한화손해보험">한화손해보험</option>
+            <option value="롯데손해보험">롯데손해보험</option>
+            <option value="흥국화재">흥국화재</option>
+            <option value="MG손해보험">MG손해보험</option>
+            <option value="캐롯손해보험">캐롯손해보험</option>
+          </optgroup>
+          <optgroup label="💙 생명보험사 (보장분석·암/건강·종신/상속·연금·치매)">
+            <option value="삼성생명">삼성생명</option>
+            <option value="한화생명">한화생명</option>
+            <option value="교보생명">교보생명</option>
+            <option value="신한라이프">신한라이프</option>
+            <option value="NH농협생명">NH농협생명</option>
+            <option value="미래에셋생명">미래에셋생명</option>
+            <option value="동양생명">동양생명</option>
+            <option value="흥국생명">흥국생명</option>
+            <option value="KB라이프생명">KB라이프생명</option>
+            <option value="DB생명">DB생명</option>
+          </optgroup>
+          <optgroup label="🏢 대형 GA (생·손보 전 상품 비교)">
+            <option value="어센틱금융그룹">어센틱금융그룹</option>
+            <option value="프라임에셋">프라임에셋</option>
+            <option value="인카금융서비스">인카금융서비스</option>
+            <option value="지에이코리아">지에이코리아</option>
+            <option value="글로벌금융판매">글로벌금융판매</option>
+            <option value="에이플러스에셋">에이플러스에셋</option>
+            <option value="토스인슈어런스">토스인슈어런스</option>
+            <option value="피플라이프">피플라이프</option>
+            <option value="리치앤코">리치앤코</option>
+          </optgroup>
+          <option value="__CUSTOM__">기타 (직접 입력)</option>
+        </select>
+      </div>
+      <div id="erpCustomCompanyWrap" style="display:none; margin-bottom:10px;">
+        <input id="erpCustomCompanyInput" type="text" placeholder="보험사 또는 GA명을 입력하세요" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:#cbd5e1; margin-bottom:5px;">지점 · 팀명</label>
+        <input id="erpTeamTitleInput" type="text" placeholder="예: 삼성생명 강남지점 1팀 관리자 ERP" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; box-sizing:border-box;">
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-m-save" onclick="saveCompanySettings()">✅ 저장 및 품목 적용</button>
+        <button type="button" class="btn-m-cancel" onclick="closeCompanyModal()">취소</button>
       </div>
     </div>
   </div>
@@ -375,25 +427,158 @@
 
     // Load Settings
     const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-    const currentCompany = savedSettings.company || "현대해상";
-    const currentTeam = savedSettings.teamTitle || "현대해상-광산지점-2팀 관리자 ERP";
-    document.getElementById("companyTag").textContent = currentCompany;
-    document.getElementById("teamTitle").textContent = currentTeam;
-    const _tlp = document.getElementById("topLockedPrefix");
-    if (_tlp) _tlp.textContent = `(광고) [${currentCompany} 안심보험]`;
+    const urlCompany = new URLSearchParams(location.search).get("company");
+    let currentCompany = urlCompany || savedSettings.company || "현대해상";
+    let currentTeam = savedSettings.teamTitle || (currentCompany + " 지점·팀 관리자 ERP");
+
+    function detectInsurerCategory(comp) {
+      const c = String(comp || "");
+      if (/생명|라이프|푸본|메트라이프|라이나|동양|흥국생명|교보|한화생명|삼성생명|NH농협생명|미래에셋/i.test(c)) return "life";
+      if (/어센틱|프라임|인카|지에이|GA|글로벌금융|에이플러스|토스인슈|피플|리치|KFG|엠금융|유퍼스트|메가/i.test(c)) return "ga";
+      return "nonlife";
+    }
+
+    function getInsurerTemplates(comp, nm) {
+      const cat = detectInsurerCategory(comp);
+      const tag = (nm || "담당FC").replace(/\s+/g, "");
+      if (cat === "life") {
+        return {
+          cat,
+          catLabel: "생명보험 (종신·암/건강·연금·치매)",
+          top: [
+            { label: "[템플릿 1: 💙 무료 보장분석 & 보험료 다이어트]", text: `내 보험료 줄이는 1분 무료 보장분석 ${tag}` },
+            { label: "[템플릿 2: 🩺 암·뇌·심장 3대질병 진단비 점검]", text: `암·뇌·심장 3대질병 진단비 무료점검 ${tag}` },
+            { label: "[템플릿 3: 💰 비과세 연금·종신 상속 세테크 상담]", text: `비과세 연금·상속 세테크 맞춤상담 ${tag}` }
+          ],
+          room: [
+            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 감사! 무료 보장분석·건강상담 ${tag}` },
+            { key: "analysis", label: "② 보장분석", color: "#059669", text: `내 보험료 줄이는 1분 무료 보장분석 ${tag}` },
+            { key: "cancer", label: "③ 암·3대질병", color: "#db2777", text: `암·뇌·심장 3대질병 진단비 무료점검 ${tag}` },
+            { key: "whole", label: "④ 종신·상속", color: "#7c3aed", text: `가족 지키는 종신·상속 세테크 맞춤상담 ${tag}` },
+            { key: "pension", label: "⑤ 연금·노후", color: "#d97706", text: `세액공제·비과세 연금 노후준비 무료상담 ${tag}` },
+            { key: "dementia", label: "⑥ 치매·간병", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `부모님·본인 치매·간병보험 1분 비교 ${tag}` }
+          ]
+        };
+      }
+      if (cat === "ga") {
+        return {
+          cat,
+          catLabel: "대형 GA (생·손보 전 상품 비교)",
+          top: [
+            { label: "[템플릿 1: 🚗 자동차보험 만기 10개사 최저가 비교]", text: `자동차보험 만기! 전 보험사 최저가 비교 ${tag}` },
+            { label: "[템플릿 2: 💙 전 보험사 통합 무료 보장분석·리모델링]", text: `전 보험사 통합 무료 보장분석·리모델링 ${tag}` },
+            { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약 점검]", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` }
+          ],
+          room: [
+            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 감사! 전 보험사 맞춤 보장상담 ${tag}` },
+            { key: "expiry", label: "② 자동차만기", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `자동차보험 만기! 10개사 최저가 비교 ${tag}` },
+            { key: "analysis", label: "③ 보장분석", color: "#059669", text: `전 보험사 통합 무료 보장분석·리모델링 ${tag}` },
+            { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` },
+            { key: "cancer", label: "⑤ 암·건강", color: "#7c3aed", text: `암·실손·3대질병 가성비 비교견적 ${tag}` },
+            { key: "pension", label: "⑥ 연금·절세", color: "#d97706", text: `비과세 연금·법인 절세 플랜 무료상담 ${tag}` }
+          ]
+        };
+      }
+      return {
+        cat: "nonlife",
+        catLabel: "손해보험 (자동차·운전자·명절특약·누수화재)",
+        top: [
+          { label: "[템플릿 1: 🚗 자동차보험 만기 전 보험사 최저가 비교]", text: `자동차보험 만기! 1분 만에 최저가 비교견적 ${tag}` },
+          { label: "[템플릿 2: 🗓️ 명절·연휴 가족 임시운전자 특약 안내]", text: `명절·연휴 가족 임시운전자 특약 미리 가입 ${tag}` },
+          { label: "[템플릿 3: 🛡️ 주차 접촉사고·문콕 & 누수배상 점검]", text: `접촉사고·문콕 보상 & 누수배상 1분 점검 ${tag}` }
+        ],
+        room: [
+          { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 등록 완료! 자동차·운전자 상담 ${tag}` },
+          { key: "accident", label: "② 비교견적", color: "#059669", text: `자동차보험 만기 전 보험사 최저가 비교견적 ${tag}` },
+          { key: "care", label: "③ 접촉사고", color: "#d97706", text: `주차 문콕·접촉사고 보상 1:1 상담 ${tag}` },
+          { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `명절·연휴 가족 임시운전자 특약 미리 점검 ${tag}` },
+          { key: "fire", label: "⑤ 누수·화재", color: "#7c3aed", text: `아파트 누수·화재 배상 1분 무료점검 ${tag}` },
+          { key: "expiry", label: "⑥ 만기30일전", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `자동차보험 만기 30일전! 특별할인 비교 ${tag}` }
+        ]
+      };
+    }
+
+    function renderCompanyAndTemplates() {
+      const info = getInsurerTemplates(currentCompany, "담당FC");
+      document.getElementById("companyTag").textContent = currentCompany + " · " + info.catLabel;
+      document.getElementById("teamTitle").textContent = currentTeam;
+      const _tlp = document.getElementById("topLockedPrefix");
+      if (_tlp) _tlp.textContent = `(광고) [${currentCompany} 안심보험]`;
+
+      const topRow = document.getElementById("topTplRow");
+      if (topRow) {
+        topRow.innerHTML = info.top.map(function(t, idx) {
+          return `<button class="tpl-btn" onclick="applyTpl(${idx + 1})">${t.label}</button>`;
+        }).join("");
+      }
+      const topTextarea = document.getElementById("pushMsg");
+      if (topTextarea && info.top[0]) {
+        topTextarea.value = info.top[0].text.slice(0, 45);
+        if (typeof updatePushCharCount === "function") updatePushCharCount();
+      }
+    }
+
+    function renderRoomTplButtons(nm) {
+      const info = getInsurerTemplates(currentCompany, nm);
+      const row = document.getElementById("roomTplRow");
+      if (!row) return;
+      row.innerHTML = info.room.map(function(it) {
+        const bg = it.bg || "#f8fafc";
+        const fg = it.fg || it.color || "#0f172a";
+        const bd = it.bg ? "#3b82f6" : "#cbd5e1";
+        return `<button type="button" onclick="applyRcsTpl('${it.key}')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:${bg}; color:${fg}; border:1px solid ${bd}; border-radius:7px; cursor:pointer;">${it.label}</button>`;
+      }).join("");
+      const msgEl = document.getElementById("roomPushMsg");
+      if (msgEl && info.room[0]) {
+        msgEl.value = info.room[0].text.slice(0, 45);
+        if (typeof updateRoomCharCount === "function") updateRoomCharCount();
+      }
+    }
+
+    renderCompanyAndTemplates();
+
+    function onErpCompanySelectChange(v) {
+      const wrap = document.getElementById("erpCustomCompanyWrap");
+      if (wrap) wrap.style.display = (v === "__CUSTOM__") ? "block" : "none";
+      const tInp = document.getElementById("erpTeamTitleInput");
+      if (tInp && v && v !== "__CUSTOM__") {
+        tInp.value = v + " 지점·팀 관리자 ERP";
+      }
+    }
 
     function editTeamInfo() {
-      const newComp = prompt("보험사명을 입력해 주세요 (예: 현대해상, 삼성화재, DB손보):", currentCompany);
-      if (newComp) {
-        const newTitle = prompt("지점 및 팀명을 입력해 주세요:", currentTeam);
-        if (newTitle) {
-          savedSettings.company = newComp;
-          savedSettings.teamTitle = newTitle;
-          localStorage.setItem(SETTINGS_KEY, JSON.stringify(savedSettings));
-          document.getElementById("companyTag").textContent = newComp;
-          document.getElementById("teamTitle").textContent = newTitle;
-        }
+      const sel = document.getElementById("erpCompanySelect");
+      const wrap = document.getElementById("erpCustomCompanyWrap");
+      const cust = document.getElementById("erpCustomCompanyInput");
+      const tInp = document.getElementById("erpTeamTitleInput");
+      if (sel) {
+        const hasOpt = Array.from(sel.options).some(o => o.value === currentCompany);
+        sel.value = hasOpt ? currentCompany : "__CUSTOM__";
+        if (wrap) wrap.style.display = hasOpt ? "none" : "block";
+        if (!hasOpt && cust) cust.value = currentCompany;
       }
+      if (tInp) tInp.value = currentTeam;
+      document.getElementById("companySelectModal").style.display = "flex";
+    }
+
+    function closeCompanyModal() {
+      document.getElementById("companySelectModal").style.display = "none";
+    }
+
+    function saveCompanySettings() {
+      const sel = document.getElementById("erpCompanySelect");
+      const cust = document.getElementById("erpCustomCompanyInput");
+      const tInp = document.getElementById("erpTeamTitleInput");
+      let newComp = sel ? sel.value : currentCompany;
+      if (newComp === "__CUSTOM__") newComp = (cust ? cust.value.trim() : "") || currentCompany;
+      const newTitle = (tInp ? tInp.value.trim() : "") || (newComp + " 지점·팀 관리자 ERP");
+      currentCompany = newComp;
+      currentTeam = newTitle;
+      savedSettings.company = newComp;
+      savedSettings.teamTitle = newTitle;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(savedSettings));
+      renderCompanyAndTemplates();
+      closeCompanyModal();
     }
 
     // Password Change Modal Handlers
@@ -913,18 +1098,11 @@
     // 3. 개별 방 SMS 발송 (45자 단문 엄수)
     function applyRcsTpl(kind) {
       const r = rooms.find(item => item.roomNo === activePushRoom) || { name: '담당FC', phone: '' };
-      const nm = (r.name || '담당FC').replace(/\s+/g, '');
-      const map = {
-        welcome: `안심주차 등록 완료! 접촉사고·문콕 무료상담 ${nm}`,
-        accident: `주차 문콕·접촉사고 보상 1:1 상담 도와드립니다. ${nm}`,
-        weather: `눈·빗길 안전운전! 긴급출동 특약 1분 무료점검 ${nm}`,
-        holiday: `연휴 안전운전! 가족 임시운전자 특약 전날 가입 ${nm}`,
-        fire: `아파트 누수·화재 배상 1분 무료점검 도와드립니다. ${nm}`,
-        expiry: `자동차보험 만기 안내! 전 보험사 최저가 비교견적 ${nm}`
-      };
+      const info = getInsurerTemplates(currentCompany, r.name || '담당FC');
+      const found = info.room.find(it => it.key === kind) || info.room[0];
       const el = document.getElementById('roomPushMsg');
-      if (el && map[kind]) {
-        el.value = map[kind].slice(0, SMS_MAX_LEN);
+      if (el && found) {
+        el.value = found.text.slice(0, SMS_MAX_LEN);
         updateRoomCharCount();
       }
     }
@@ -942,6 +1120,7 @@
       const cost = r.dbCount * 20;
       document.getElementById('roomPushCost').textContent = cost.toLocaleString() + '원 (' + r.dbCount + '명 × 20원, VAT포함)';
       document.getElementById('myRoomBalance').textContent = r.balance.toLocaleString() + '원';
+      renderRoomTplButtons(r.name || "담당FC");
       document.getElementById('roomPushModal').style.display = 'flex';
       updateRoomCharCount();
     }
