@@ -425,6 +425,7 @@
   <script>
     const STORAGE_KEY = "wooriaptcd_erp_rooms_v2";
     const SETTINGS_KEY = "wooriaptcd_erp_settings_v2";
+    var SMS_MAX_LEN = 45;
 
     let currentTargetCount = 0;
     let activeEditingRoom = 1;
@@ -1079,7 +1080,7 @@
       return `${prefix} ${body}\n${LEGAL_OPT_OUT}`;
     }
 
-    const SMS_MAX_LEN = 45;
+    // SMS_MAX_LEN moved to top
     function updatePushCharCount() {
       const el = document.getElementById('pushMsg');
       const cnt = document.getElementById('pushMsgCharCount');
