@@ -157,6 +157,21 @@
     }
       .nav-back-light { background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; font-family: inherit; white-space: nowrap; text-decoration: none; }
     .nav-back-light:hover { background: #e2e8f0; border-color: #94a3b8; }
+  
+    /* 3-Step Order Flow (소속사 -> 지점 -> 팀) */
+    .step-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 14px; transition: all 0.2s ease; }
+    .step-card.active-step { background: #ffffff; border-color: #0052A4; box-shadow: 0 4px 14px rgba(0,82,164,0.08); }
+    .step-card.locked-step { opacity: 0.55; }
+    .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+    .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; color: #091e42; }
+    .step-num { background: #0052A4; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
+    .step-status { font-size: 12px; font-weight: 800; color: #64748b; }
+    .step-status.done { color: #059669; }
+    .comp-group-label { font-size: 12px; font-weight: 900; color: #334155; margin: 10px 0 6px; }
+    .comp-chip-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+    .comp-chip { background: #fff; border: 1.5px solid #cbd5e1; color: #1e293b; padding: 7px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800; cursor: pointer; transition: all 0.12s; font-family: inherit; }
+    .comp-chip:hover { border-color: #0052A4; color: #0052A4; background: #eff6ff; }
+    .comp-chip.selected { background: #0052A4; border-color: #0052A4; color: #fff; box-shadow: 0 3px 10px rgba(0,82,164,0.28); }
   </style>
   <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <!-- Vercel Web Analytics -->
@@ -296,64 +311,134 @@
     <!-- Order Form Section -->
     <section class="order-box" id="orderSection">
       <h2 class="sec-h2">안심주차 QR 패키지 간편 도입 신청 (200 · 500 · 1,000장)</h2>
-      <p class="sec-desc">신청 완료 즉시 전용 관리자 ERP가 발급되어 바로 입장하실 수 있습니다.</p>
-      
+      <p class="sec-desc">① 소속사를 먼저 선택하시면 ② 지점명 → ③ 팀명 순서로 바로 신청하실 수 있습니다.</p>
+
       <form onsubmit="handleOrder(event)">
-        <div class="form-grid">
-          <div>
-            <label class="form-label">소속 보험사명</label>
-            <input type="text" class="form-input" id="oCompany" placeholder="예: 현대해상, 삼성화재, DB손보, GA명" required>
+        <!-- STEP 1: 소속사 먼저 선택 -->
+        <div class="step-card active-step" id="stepCompanyBox">
+          <div class="step-head">
+            <div class="step-badge"><span class="step-num">STEP 1</span> 소속 보험사 · GA 먼저 선택</div>
+            <div class="step-status" id="step1Status">아래에서 소속사를 눌러주세요</div>
           </div>
-          <div>
-            <label class="form-label">지점명 / 영업소</label>
-            <input type="text" class="form-input" id="oBranch" placeholder="예: 광산지점, 강남영업소" required>
+
+          <div class="comp-group-label">🛡️ 손해보험사 <span style="font-weight:700; color:#64748b;">(자동차·운전자·실손·화재)</span></div>
+          <div class="comp-chip-grid">
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'삼성화재')">삼성화재</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'DB손해보험')">DB손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'현대해상')">현대해상</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'KB손해보험')">KB손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'메리츠화재')">메리츠화재</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'한화손해보험')">한화손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'롯데손해보험')">롯데손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'흥국화재')">흥국화재</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'NH농협손해보험')">NH농협손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'캐롯손해보험')">캐롯손해보험</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'하나손해보험')">하나손해보험</button>
           </div>
-          <div>
-            <label class="form-label">팀명</label>
-            <input type="text" class="form-input" id="oTeam" placeholder="예: 2팀, 스마트팀" required>
+
+          <div class="comp-group-label">💙 생명보험사 <span style="font-weight:700; color:#64748b;">(종신·암/건강·연금·치매)</span></div>
+          <div class="comp-chip-grid">
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'삼성생명')">삼성생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'한화생명')">한화생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'교보생명')">교보생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'신한라이프')">신한라이프</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'NH농협생명')">NH농협생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'미래에셋생명')">미래에셋생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'동양생명')">동양생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'흥국생명')">흥국생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'KB라이프생명')">KB라이프생명</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'DB생명')">DB생명</button>
           </div>
-          <div>
-            <label class="form-label">신청자 성함 (지점장/팀장)</label>
-            <input type="text" class="form-input" id="oName" placeholder="예: 홍길동 지점장" required>
+
+          <div class="comp-group-label">🏢 대형 GA (법인보험대리점) &amp; 기타</div>
+          <div class="comp-chip-grid">
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'어센틱금융그룹')">어센틱금융그룹</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'프라임에셋')">프라임에셋</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'인카금융서비스')">인카금융서비스</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'지에이코리아')">지에이코리아</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'글로벌금융판매')">글로벌금융판매</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'에이플러스에셋')">에이플러스에셋</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'토스인슈어런스')">토스인슈어런스</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'피플라이프')">피플라이프</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'리치앤코')">리치앤코</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'굿리치')">굿리치</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'에즈금융서비스')">에즈금융서비스</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'메타리치')">메타리치</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'엠금융서비스')">엠금융서비스</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'한국보험금융')">한국보험금융</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'아너스금융서비스')">아너스금융서비스</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'밸류마크')">밸류마크</button>
+            <button type="button" class="comp-chip" onclick="selectOrderCompanyBtn(this,'__CUSTOM__')">✏️ 기타(직접 입력)</button>
           </div>
-          <div>
-            <label class="form-label">신청자 휴대폰번호 (010)</label>
-            <input type="tel" class="form-input" id="oPhone" placeholder="010-0000-0000" maxlength="13" oninput="formatPhoneInput(this)" required>
+
+          <input type="text" class="form-input" id="oCompany" placeholder="소속 보험사 또는 GA명을 직접 입력하세요" style="display:none; margin-top:10px;" oninput="onCustomCompanyInput(this.value)" required>
+          <div id="oCompanyProductsHint" style="display:none; margin-top:10px; padding:9px 12px; border-radius:9px; font-size:12.5px; font-weight:800;"></div>
+        </div>
+
+        <!-- STEP 2: 지점명 / 영업소 -->
+        <div class="step-card locked-step" id="stepBranchBox">
+          <div class="step-head">
+            <div class="step-badge"><span class="step-num">STEP 2</span> 지점명 / 영업소 입력</div>
+            <div class="step-status" id="step2Status">🔒 위에서 소속사를 먼저 선택하세요</div>
           </div>
-          <div>
-            <label class="form-label">주문 상품 선택</label>
-            <select class="form-select" id="oQty" onchange="handleBatchChange(this.value)" required>
-              <option value="200">200장 스타터 패키지 — 200,000원 (장당 1,000원 / 개인 ERP)</option>
-              <option value="500">500장 팀 패키지 — 450,000원 (장당 900원 / 팀 5인 ERP)</option>
-              <option value="1000" selected>1,000장 지점 패키지 — 800,000원 (장당 800원 / 25인 ERP + 맞춤 인쇄 무료)</option>
-              <option value="2000">2,000장 본부 패키지 — 1,600,000원 (장당 800원)</option>
-              <option value="3000">3,000장 GA 대량 패키지 — 2,400,000원 (장당 800원)</option>
-            </select>
+          <label class="form-label">지점명 / 영업소</label>
+          <input type="text" class="form-input" id="oBranch" placeholder="예: 광산지점, 강남영업소, 하인스 PB본부" oninput="onBranchStepInput(this.value)" onfocus="ensureCompanySelected()" required>
+        </div>
+
+        <!-- STEP 3: 팀명 및 신청자 정보 -->
+        <div class="step-card locked-step" id="stepTeamBox">
+          <div class="step-head">
+            <div class="step-badge"><span class="step-num">STEP 3</span> 팀명 · 신청자 정보 · 패키지 선택</div>
+            <div class="step-status" id="step3Status">지점명 입력 후 팀명을 입력하세요</div>
           </div>
-          <input type="hidden" id="oAssignType" value="40">
-          <input type="hidden" id="qrStartNum" value="0001">
-          <input type="hidden" id="qrEndNum" value="1000">
-          <span id="qrAssignPreview" style="display:none;"></span>
-          
-          <div class="form-col-full">
-            <label class="form-label">실물 카드 배송지 주소</label>
-            <input type="text" class="form-input" id="oAddress" placeholder="지점 또는 수령하실 상세 주소를 입력해 주세요" required>
-          </div>
-          <div class="form-col-full" id="b2bPaymentMethodBox" style="background:#f0fdf4; padding:18px; border-radius:14px; border:1.5px solid #10b981;">
-            <label class="form-label" style="color:#047857; font-weight:900; margin-bottom:10px; font-size:14px;">
-              🏦 도입 결제 방식 (200 · 500 · 1,000장 정찰제 + 전용 ERP 무료 개설)
-            </label>
-            <div style="display:flex; gap:18px; flex-wrap:wrap; margin-bottom:12px;">
-              <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:800; font-size:14px; cursor:pointer;">
-                <input type="radio" name="b2bPayMethod" value="bank" checked> 🏦 무통장 계좌이체 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
-              </label>
+          <div class="form-grid" style="margin-top:0;">
+            <div>
+              <label class="form-label">팀명</label>
+              <input type="text" class="form-input" id="oTeam" placeholder="예: 2팀, 스마트팀" onfocus="ensureBranchSelected()" required>
             </div>
-            <div style="font-size:12.5px; color:#334155; background:#ffffff; border:1px solid #bbf7d0; padding:12px 14px; border-radius:10px; line-height:1.6;">
-              • <b>입금 확인 및 충전 운영시간:</b> 평일 오전 09:00 ~ 오후 18:00 (운영시간 내 입금 시 즉시 확인·개통)<br>
-              • <b>세금계산서 발행:</b> 지점 ERP 관리실(/manager) 입장 후 상단 [사업자등록증 등록]에 사진만 올리시면 본사에서 100% 발행해 드립니다.
+            <div>
+              <label class="form-label">신청자 성함 (지점장/팀장)</label>
+              <input type="text" class="form-input" id="oName" placeholder="예: 홍길동 지점장" required>
+            </div>
+            <div>
+              <label class="form-label">신청자 휴대폰번호 (010)</label>
+              <input type="tel" class="form-input" id="oPhone" placeholder="010-0000-0000" maxlength="13" oninput="formatPhoneInput(this)" required>
+            </div>
+            <div>
+              <label class="form-label">주문 상품 선택</label>
+              <select class="form-select" id="oQty" onchange="handleBatchChange(this.value)" required>
+                <option value="200">200장 스타터 패키지 — 200,000원 (장당 1,000원 / 개인 ERP)</option>
+                <option value="500">500장 팀 패키지 — 450,000원 (장당 900원 / 팀 5인 ERP)</option>
+                <option value="1000" selected>1,000장 지점 패키지 — 800,000원 (장당 800원 / 25인 ERP + 맞춤 인쇄 무료)</option>
+                <option value="2000">2,000장 본부 패키지 — 1,600,000원 (장당 800원)</option>
+                <option value="3000">3,000장 GA 대량 패키지 — 2,400,000원 (장당 800원)</option>
+              </select>
+            </div>
+            <input type="hidden" id="oAssignType" value="40">
+            <input type="hidden" id="qrStartNum" value="0001">
+            <input type="hidden" id="qrEndNum" value="1000">
+            <span id="qrAssignPreview" style="display:none;"></span>
+
+            <div class="form-col-full">
+              <label class="form-label">실물 QR 카드 수령지 주소</label>
+              <input type="text" class="form-input" id="oAddress" placeholder="실물 카드가 배송될 지점 주소 (예: 서울 강남구 테헤란로 123, 5층)" required>
+            </div>
+
+            <div class="form-col-full" style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:12px; padding:16px; margin-top:4px;">
+              <label class="form-label" style="color:#065f46; font-size:14.5px;">결제 수단 안내 및 신청</label>
+              <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; margin-bottom:10px;">
+                <label style="flex:1; min-width:220px; display:flex; align-items:center; gap:8px; background:#ffffff; border:2px solid #059669; padding:12px 14px; border-radius:10px; cursor:pointer; font-weight:800; color:#065f46;">
+                  <input type="radio" name="b2bPayMethod" value="bank" checked> 🏦 무통장 계좌이체 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
+                </label>
+              </div>
+              <div style="font-size:12.5px; color:#334155; background:#ffffff; border:1px solid #bbf7d0; padding:12px 14px; border-radius:10px; line-height:1.6;">
+                • <b>입금 확인 및 충전 운영시간:</b> 평일 오전 09:00 ~ 오후 18:00 (운영시간 내 입금 시 즉시 확인·개통)<br>
+                • <b>세금계산서 발행:</b> 지점 ERP 관리실(/manager) 입장 후 상단 [사업자등록증 등록]에 사진만 올리시면 본사에서 100% 발행해 드립니다.
+              </div>
             </div>
           </div>
         </div>
+
         <button type="submit" class="btn-submit-order">
           지점 전용 25개 방 ERP 즉시 발급 신청
         </button>
