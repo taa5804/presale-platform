@@ -52,7 +52,7 @@
 
       <form id="leadForm" onsubmit="submitLead(event)">
         <label class="label">관심 있는 상담 항목 선택</label>
-        <div class="topic-grid">
+        <div class="topic-grid" id="topicGrid">
           <button type="button" class="topic-btn active" onclick="pickTopic(this,'자동차보험 만기 견적')">🚗 자동차보험 견적</button>
           <button type="button" class="topic-btn" onclick="pickTopic(this,'운전자·상해 보장')">🛡️ 운전자·상해</button>
           <button type="button" class="topic-btn" onclick="pickTopic(this,'암·건강·실손 점검')">🩺 건강·실손 점검</button>
@@ -109,6 +109,23 @@
       document.getElementById('compBadge').textContent = agentInfo.company;
       document.getElementById('agentNameDisplay').textContent = `${agentInfo.name} 담당자 (방 ${roomNo}번)`;
       document.getElementById('agentPhoneDisplay').textContent = `📞 ${agentInfo.phone}`;
+      
+      // 소속사가 생명보험일 경우 상담 항목 자동 전환
+      const isLife = /생명|라이프|교보|미래에셋/.test(agentInfo.company || '');
+      const tg = document.getElementById('topicGrid');
+      if (isLife && tg) {
+        const lifeTopics = [
+          ['🩺 암·3대질병 점검', '암·뇌·심장 3대질병 진단비 점검'],
+          ['💙 종신·상속 플랜', '종신·상속·세테크 플랜'],
+          ['💰 연금·노후 준비', '비과세 연금·노후 준비'],
+          ['🏥 치매·간병 비교', '치매·간병보험 맞춤 비교']
+        ];
+        tg.innerHTML = lifeTopics.map((t, idx) =>
+          `<button type="button" class="topic-btn ${idx===0?'active':''}" onclick="pickTopic(this,'${t[1]}')">${t[0]}</button>`
+        ).join('');
+        document.getElementById('leadTopic').value = lifeTopics[0][1];
+      }
+
       document.getElementById('agentCallBtn').href = 'tel:' + String(agentInfo.phone).replace(/[^0-9]/g, '');
     }
 
