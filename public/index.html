@@ -283,8 +283,8 @@
         </div>
         <div class="feature-item">
           <div class="feat-icon">📢</div>
-          <div class="feat-title">20원 SMS 문자 (차주 폰 상단 알림 · 팀원 전용 견적요청 직통 연결)</div>
-          <p class="feat-p">복잡한 RCS 심사·등록 없이 즉시 발송! 앱 설치 여부와 상관없이 고객 기본 문자함에 100% 도착·영구 보관되는 건당 20원(VAT포함) 45자 단문 SMS 발송 엔진을 제공합니다.</p>
+          <div class="feat-title">20원 모바일 웹푸시 (터치 시 팀원 견적요청 연결)</div>
+          <p class="feat-p">차주 휴대폰 상단으로 즉시 알림을 띄우고, 알림 터치 시 팀원 전용 10초 견적요청 화면으로 바로 연결되는 건당 20원(VAT포함) 모바일 웹푸시 발송 엔진을 제공합니다.</p>
         </div>
       </div>
     </section>
@@ -477,7 +477,7 @@
       </ul>
       
       <div class="price-note">
-        ※ 1회차·재주문 구분 없는 투명한 수량별 정찰제입니다. (200장 20만 / 500장 45만 / 1,000장 80만 · VAT 별도 / SMS 문자 발송비는 필요 시 20원 기준 별도 충전)
+        ※ 1회차·재주문 구분 없는 투명한 수량별 정찰제입니다. (200장 20만 / 500장 45만 / 1,000장 80만 · VAT 별도 / 모바일 웹푸시 발송비는 필요 시 20원 기준 별도 충전)
       </div>
     </section>
 
@@ -858,17 +858,17 @@ function onSelectOrderCompany(val) {
     hint.style.background = '#ecfdf5';
     hint.style.color = '#065f46';
     hint.style.border = '1px solid #6ee7b7';
-    hint.textContent = '💙 생명보험사 맞춤 세팅: 종신·암/3대질병·연금·치매/간병·보장분석 전용 ERP & SMS 템플릿 자동 적용';
+    hint.textContent = '💙 생명보험사 맞춤 세팅: 종신·암/3대질병·연금·치매/간병·보장분석 전용 ERP & 웹푸시 템플릿 자동 적용';
   } else if (gaList.indexOf(val) !== -1) {
     hint.style.background = '#fffbeb';
     hint.style.color = '#92400e';
     hint.style.border = '1px solid #fcd34d';
-    hint.textContent = '🏢 대형 GA 맞춤 세팅: 생·손보 전 상품(자동차/운전자 + 암/건강/연금/명절특약) 통합 ERP & SMS 템플릿 자동 적용';
+    hint.textContent = '🏢 대형 GA 맞춤 세팅: 생·손보 전 상품(자동차/운전자 + 암/건강/연금/명절특약) 통합 ERP & 웹푸시 템플릿 자동 적용';
   } else {
     hint.style.background = '#eff6ff';
     hint.style.color = '#1e3a8a';
     hint.style.border = '1px solid #93c5fd';
-    hint.textContent = '🛡️ 손해보험사 맞춤 세팅: 자동차만기·운전자·명절특약·접촉사고·누수화재 전용 ERP & SMS 템플릿 자동 적용';
+    hint.textContent = '🛡️ 손해보험사 맞춤 세팅: 자동차만기·운전자·명절특약·접촉사고·누수화재 전용 ERP & 웹푸시 템플릿 자동 적용';
   }
 }
 </script>

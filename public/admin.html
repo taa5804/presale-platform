@@ -352,12 +352,12 @@
   <!-- Container -->
   <div class="container">
 
-    <!-- SMS 충전 입금 확인 · 승인 대기함 -->
+    <!-- 웹푸시 충전 입금 확인 · 승인 대기함 -->
     <div id="hqChargeApprovalPanel" style="background:#ffffff; border:2px solid #059669; border-radius:16px; padding:18px 20px; margin-bottom:22px; box-shadow:0 6px 20px rgba(5,150,105,0.08);">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
         <div>
           <span style="background:#dcfce7; color:#166534; font-size:11.5px; font-weight:900; padding:3px 9px; border-radius:999px;">실시간 본사 승인</span>
-          <h3 style="margin:6px 0 2px; font-size:17px; font-weight:900; color:#0f172a;">🏦 SMS 충전 입금 확인 · 승인 대기함 <span id="chargePendingBadge" style="color:#dc2626; font-size:14px;">(대기 0건)</span></h3>
+          <h3 style="margin:6px 0 2px; font-size:17px; font-weight:900; color:#0f172a;">🏦 웹푸시 충전 입금 확인 · 승인 대기함 <span id="chargePendingBadge" style="color:#dc2626; font-size:14px;">(대기 0건)</span></h3>
           <div style="font-size:12.5px; color:#64748b;">지점/팀원이 송금 완료 후 요청한 건입니다. 통장 입금 확인 후 <b>[충전 승인]</b>을 누르시면 해당 방 잔액이 즉시 충전됩니다.</div>
         </div>
         <button type="button" onclick="loadChargeRequests()" style="background:#f1f5f9; border:1.5px solid #cbd5e1; color:#0f172a; padding:8px 14px; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer;">🔄 새로고침</button>
@@ -475,7 +475,7 @@
             <span style="font-size:12.5px; color:#38bdf8; font-weight:800;">| 🕘 무통장 운영시간: 평일 오전 09:00 ~ 오후 18:00</span>
           </div>
           <div style="font-size:12.5px; color:#cbd5e1; margin-top:6px;" id="hqCurrentBankDetail">
-            현재 전체 사이트(지점 발주 & 팀원 20원 SMS 충전) 적용 계좌: <b>대표이사 개인 통장</b> (추후 세금 정산 완료 시 우측 버튼으로 1초 만에 법인 통장으로 일괄 전환)
+            현재 전체 사이트(지점 발주 & 팀원 20원 웹푸시 충전) 적용 계좌: <b>대표이사 개인 통장</b> (추후 세금 정산 완료 시 우측 버튼으로 1초 만에 법인 통장으로 일괄 전환)
           </div>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -513,7 +513,7 @@
             <tr>
               <th style="min-width:180px;">소속 보험사 / 지점명 (팀)</th>
               <th style="min-width:130px;">지점 팀장 (연락처)</th>
-              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 SMS 건수</th>
+              <th style="background:#f0fdf4; color:#166534; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 웹푸시 건수</th>
               <th style="background:#f0fdf4; color:#166534; min-width:160px;"><span class="hdrMonthLabel">11월</span> 20원 모바일 웹푸시 매출 (VAT포함)</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;"><span class="hdrMonthLabel">11월</span> 당월 견적 건수</th>
               <th style="background:#eff6ff; color:#1e40af; min-width:130px;">건당 평균 영업 가치</th>
@@ -850,7 +850,7 @@
 
       const memo = `[${b.company} ${b.branch} ${curM} 팀별 통합 정산 내역]
 • 팀장: ${b.managerName} (${b.managerPhone})
-• ${curM} SMS 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
+• ${curM} 웹푸시 발송: ${pushCount.toLocaleString()}건 (매출: ${pushWon.toLocaleString()}원, VAT포함)
 • ${curM} 자동차보험 견적: ${cpaCount.toLocaleString()}건 (건당 고시단가: ${cpaRate.toLocaleString()}원)
 • 팀원 견적연계 추정 가치: ${cpaWon.toLocaleString()}원 (팀원 100% 전속 영업 연결)
 • 보험사 정산 상태: ${b.cpaPaid ? '입금완료' : '익월 10일 본사 입금예정'}`;
@@ -1334,7 +1334,7 @@ ${memo}`);
 
 1️⃣ 발송 비용 70~85% 즉시 절감
 • 네이버클라우드 / 알리고: 장문(LMS) 30~40원, 명함 이미지(MMS) 100~120원
-• 우리 20원 모바일 웹푸시: 복잡한 RCS 심사 없이 즉시 발송 + 45자 단문 규격으로 무조건 [건당 20원 (VAT포함)] 단일가!
+• 우리 20원 모바일 웹푸시: 복잡한 RCS 심사 없이 즉시 발송 + 자연스러운 문장 지원 · 무조건 [건당 20원 (VAT포함)] 단일가!
 
 2️⃣ 통신사 스팸함 차단 0% (100% 차주 화면 도달)
 • 일반 문자(알리고 등): '보험, 만기, 설계사' 단어만 들어가도 스마트폰 스팸함으로 직행해 차주가 아예 못 봅니다. (카카오 알림톡은 영업성 발송 자체가 금지되어 반려됨)
@@ -1485,7 +1485,7 @@ async function loadChargeRequests() {
   if (badgeEl) badgeEl.textContent = `(대기 ${pendingCnt}건)`;
 
   if (list.length === 0) {
-    listEl.innerHTML = '<div style="font-size:13px; color:#64748b; padding:12px; background:#f8fafc; border-radius:10px; text-align:center;">현재 접수된 SMS 충전 승인 요청이 없습니다.</div>';
+    listEl.innerHTML = '<div style="font-size:13px; color:#64748b; padding:12px; background:#f8fafc; border-radius:10px; text-align:center;">현재 접수된 웹푸시 충전 승인 요청이 없습니다.</div>';
     return;
   }
 
