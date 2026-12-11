@@ -3,6 +3,14 @@
   "cleanUrls": true,
   "rewrites": [
     {
+      "source": "/m/:room",
+      "destination": "/m?room=:room"
+    },
+    {
+      "source": "/m",
+      "destination": "/m"
+    },
+    {
       "source": "/presale-sitemap.xml",
       "destination": "/api/gone"
     },

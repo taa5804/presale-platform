@@ -227,7 +227,7 @@ ${linksHtml}
     <div>
       <a href="/">홈</a> · <a href="/qr-parking-plate">안심주차번호판 QR</a> · <a href="/insurance-promotional-gifts">보험사 판촉물 추천</a> ·
       <a href="/mart-qr-parking">마트 안심주차 QR</a> · <a href="/auto-insurance-db">자동차보험 DB</a> ·
-      <a href="/ga-branch-erp">GA 지점장 ERP</a> · <a href="/webpush-vs-lms">20원 SMS 문자 (45자 단문)</a> · <a href="/">지점 발주</a>
+      <a href="/ga-branch-erp">GA 지점장 ERP</a> · <a href="/webpush-vs-lms">20원 모바일 웹푸시</a> · <a href="/">지점 발주</a>
     </div>
     <div style="margin-top:10px; color:#94a3b8;">
       <strong>우리아파트CD 안심주차 QR 본사</strong> | 광주광역시 광산구 하남산단8번로 176 | 대표전화 <strong>062-952-4150</strong> | 총괄 직통 <strong>010-2286-4150</strong> | <a href="/sitemap.xml">Sitemap</a><br>

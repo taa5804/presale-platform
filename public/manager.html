@@ -123,7 +123,7 @@
         <button type="button" id="btnJumpRooms" onclick="var el=document.getElementById('roomsSection');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(0,82,164,0.28);">👥 25개 방 바로가기 ↓</button>
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
         <button id="btnPwModal" onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
-        <button id="btnGlobalRecharge" onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 SMS 충전</button>
+        <button id="btnGlobalRecharge" onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 웹푸시 충전</button>
         <button id="btnBatchOrder" onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
         <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
         <button onclick="doLogout()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
@@ -164,7 +164,7 @@
         <div class="stat-sub" id="totalDbSub">등록률 0.0% (실시간 누적 중)</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">팀원 SMS 충전 잔액 합계 (20원/건·45자 단문)</div>
+        <div class="stat-label">팀원 웹푸시 충전 잔액 합계 (20원/건·45자 단문)</div>
         <div class="stat-value" id="totalWalletDisplay">0 <span>원</span></div>
         <div class="stat-sub">25개 방 팀원들이 개별 충전하여 사용</div>
       </div>
@@ -178,10 +178,10 @@
     <!-- Targeted Push Broadcast Section -->
     <div class="push-panel" id="branchPushPanel">
       <div class="panel-title">
-        <span>📢</span> 지점 전체 SMS 문자 발송 센터 (45자 단문 · 문자함 100% 도달)
+        <span>📢</span> 지점 전체 모바일 웹푸시 발송 센터 (터치 시 팀원 견적요청 연결)
       </div>
       <div class="panel-desc">
-        복잡한 RCS 심사 없이 즉시 발송! 앱 설치 여부와 상관없이 고객 기본 문자함에 100% 도달·영구 보관되는 SMS 단문(최대 45자 · 건당 20원, VAT포함)으로 발송합니다.<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (SMS 본문 최대 45자 엄수)</div>
+        글자 수 압박 없이 자연스러운 문장으로 발송! 차주 휴대폰 상단 웹푸시로 즉시 띄우고, 알림을 터치하면 팀원 전용 10초 견적요청 화면으로 바로 연결됩니다. (건당 20원, VAT포함)<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (웹푸시 최대 200자 지원)</div>
       </div>
 
       <div class="filter-row">
@@ -193,14 +193,14 @@
 
       <div class="tpl-row" id="topTplRow"></div>
 
-      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">43 / 45자 (SMS)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="45" oninput="updatePushCharCount()" style="border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">SMS 단문 45자 제한</span></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">43 / 45자 (웹푸시)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="45" oninput="updatePushCharCount()" style="border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">터치 시 팀원 견적요청 연결</span></div>
 
       <div class="push-bottom-bar">
         <div class="cost-info">
           발송 대상: <b id="targetCount">284</b>명 × 20원 = 차감 금액: <b id="costDisplay">5,680</b>원 (팀원 잔액에서 차감)
         </div>
         <button class="btn-send-push" onclick="sendBroadcastPush()">
-          🚀 전체 등록 차주에게 20원 SMS 문자 즉시 발송
+          🚀 전체 등록 차주에게 20원 모바일 웹푸시 즉시 발송
         </button>
       </div>
     </div>
@@ -297,12 +297,12 @@
     </div>
   </div>
 
-  <!-- Modal 2: 팀원 개별 SMS 잔액 충전 모달 (건당 20원 VAT포함 정확 계산) -->
+  <!-- Modal 2: 팀원 웹푸시 잔액 충전 모달 (건당 20원 VAT포함 정확 계산) -->
   <div class="modal-wrap" id="chargeModal">
     <div class="modal-content" style="max-width:460px;">
-      <h3 id="chargeModalTitle">⚡ 팀원 SMS 문자 발송 건수 충전</h3>
+      <h3 id="chargeModalTitle">⚡ 팀원 모바일 웹푸시 발송 건수 충전</h3>
       <p style="font-size:12.5px; color:#94a3b8; margin-bottom:14px; line-height:1.5;">
-        SMS 단문(45자) 단가: <b>건당 20원 (부가세 포함 · 문자함 100% 도달)</b><br>
+        모바일 웹푸시 단가: <b>건당 20원 (부가세 포함 · 터치 시 팀원 견적요청 연결)</b><br>
         충전 내역은 본사 관리자 <b>[지점/팀별 통합 정산]</b>에 자동 합산됩니다.
       </p>
       
@@ -345,14 +345,14 @@
     </div>
   </div>
 
-  <!-- Modal 3: 팀원 담당 고객 전용 SMS 발송 모달 (45자 단문 제한) -->
+  <!-- Modal 3: 팀원 담당 고객 전용 웹푸시 발송 모달 (45자 단문 제한) -->
   <div class="modal-wrap" id="roomPushModal">
     <div class="modal-content">
-      <h3 id="roomPushTitle">담당 고객 전용 SMS 문자 발송 (45자 단문 · 건당 20원)</h3>
+      <h3 id="roomPushTitle">담당 고객 전용 모바일 웹푸시 발송 (모바일 웹푸시 · 건당 20원)</h3>
       <p id="roomPushDesc" style="font-size:12px; color:#94a3b8; margin-bottom:14px;"></p>
       
             <div id="roomTplRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
-      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">40 / 45자 (SMS)</span></div><textarea class="push-textarea" id="roomPushMsg" maxlength="45" oninput="updateRoomCharCount()" style="height:84px;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 45자 제한</span></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">40 / 45자 (웹푸시)</span></div><textarea class="push-textarea" id="roomPushMsg" maxlength="45" oninput="updateRoomCharCount()" style="height:84px;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 200자 (웹푸시)</span></div>
       
       <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
         차감 예정: <b id="roomPushCost" style="color:#38bdf8;">0원</b> (내 잔액: <span id="myRoomBalance">0원</span>)
@@ -431,7 +431,7 @@
   <script>
     const STORAGE_KEY = "wooriaptcd_erp_rooms_v2";
     const SETTINGS_KEY = "wooriaptcd_erp_settings_v2";
-    var SMS_MAX_LEN = 45;
+    var SMS_MAX_LEN = 200;
 
     let currentTargetCount = 0;
     let activeEditingRoom = 1;
@@ -922,7 +922,7 @@
               <span class="db-num">${r.dbCount}명</span>
             </div>
             <div class="wallet-box">
-              <span class="db-label">팀원 개별 SMS 잔액</span>
+              <span class="db-label">팀원 웹푸시 잔액</span>
               <span class="wallet-num">${r.balance.toLocaleString()}원 <small style="color:#64748b;">(${Math.floor(r.balance / 20)}건)</small></span>
             </div>
 
@@ -1045,7 +1045,7 @@
     function openChargeModal(roomNo) {
       activeChargingRoom = roomNo;
       const r = rooms.find(item => item.roomNo === roomNo);
-      document.getElementById('chargeModalTitle').textContent = `방 ${roomNo}번 (${r.name}) SMS 잔액 충전`;
+      document.getElementById('chargeModalTitle').textContent = `방 ${roomNo}번 (${r.name}) 웹푸시 잔액 충전`;
       document.getElementById('chargeModal').style.display = 'flex';
     }
 
@@ -1207,7 +1207,7 @@
       if (!el || !cnt) return;
       if (el.value.length > SMS_MAX_LEN) el.value = el.value.slice(0, SMS_MAX_LEN);
       const len = el.value.length;
-      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (SMS)`;
+      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (웹푸시)`;
       cnt.style.background = len >= SMS_MAX_LEN ? '#fee2e2' : '#dcfce7';
       cnt.style.color = len >= SMS_MAX_LEN ? '#b91c1c' : '#166534';
     }
@@ -1217,12 +1217,12 @@
       if (!el || !cnt) return;
       if (el.value.length > SMS_MAX_LEN) el.value = el.value.slice(0, SMS_MAX_LEN);
       const len = el.value.length;
-      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (SMS)`;
+      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (웹푸시)`;
       cnt.style.background = len >= SMS_MAX_LEN ? '#fee2e2' : '#dcfce7';
       cnt.style.color = len >= SMS_MAX_LEN ? '#b91c1c' : '#166534';
     }
 
-    // 3. 개별 방 SMS 발송 (45자 단문 엄수)
+    // 3. 개별 방 웹푸시 발송 (45자 단문 엄수)
     function applyRcsTpl(kind) {
       const r = rooms.find(item => item.roomNo === activePushRoom) || { name: '담당FC', phone: '' };
       const info = getInsurerTemplates(currentCompany, r.name || '담당FC');
@@ -1237,12 +1237,12 @@
     function openRoomPush(roomNo) {
       activePushRoom = roomNo;
       const r = rooms.find(item => item.roomNo === roomNo);
-      document.getElementById('roomPushTitle').textContent = `방 ${roomNo}번 (${r.name}) 담당 고객 전용 SMS 발송 (45자 제한)`;
+      document.getElementById('roomPushTitle').textContent = `방 ${roomNo}번 (${r.name}) 담당 고객 전용 웹푸시 발송 (모바일 웹푸시)`;
       const prefEl = document.getElementById('roomLockedPrefix');
       if (prefEl) prefEl.textContent = `(광고) [${currentCompany} ${r.name}]`;
 
       const rangesText = (r.ranges || []).map((rg, i) => `${i+1}차: CAR-${rg.start}~${rg.end}`).join(', ');
-      document.getElementById('roomPushDesc').textContent = `배정 카드(${rangesText}) 중 [선택] 혜택·제3자 제공 동의 차주 ${r.dbCount}명에게 SMS 단문(45자 제한 · 건당 20원)을 발송합니다. (080 수신거부 자동 제외)`;
+      document.getElementById('roomPushDesc').textContent = `배정 카드(${rangesText}) 중 [선택] 혜택·제3자 제공 동의 차주 ${r.dbCount}명에게 모바일 웹푸시(모바일 웹푸시 · 건당 20원)을 발송합니다. (080 수신거부 자동 제외)`;
 
       const cost = r.dbCount * 20;
       document.getElementById('roomPushCost').textContent = cost.toLocaleString() + '원 (' + r.dbCount + '명 × 20원, VAT포함)';
@@ -1264,7 +1264,7 @@
         return;
       }
       if (rawBody.length > SMS_MAX_LEN) {
-        alert(`⚠️ SMS 단문(20원) 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
+        alert(`⚠️ 모바일 웹푸시 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
         return;
       }
       const finalLegalMsg = buildLegalRcsMessage(rawBody, `${currentCompany} ${r.name}`);
@@ -1275,7 +1275,7 @@
       }
       const targetPhone = (r.phone || '').replace(/[^0-9]/g, '');
       const recvPhone = /^010\d{8}$/.test(targetPhone) ? targetPhone : '01022864150';
-      if (!confirm(`[실제 NCP SENS SMS 발송 최종 확인]\n\n• 대상: 방 ${activePushRoom}번 (${r.name}) 동의 차주 ${r.dbCount}명 (확인 수신: ${recvPhone})\n• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (SMS 단문)\n• 차감 금액: ${cost.toLocaleString()}원\n\n--- 실제 발송 문구 ---\n${finalLegalMsg}`)) {
+      if (!confirm(`[실제 NCP SENS 웹푸시 발송 최종 확인]\n\n• 대상: 방 ${activePushRoom}번 (${r.name}) 동의 차주 ${r.dbCount}명 (확인 수신: ${recvPhone})\n• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (모바일 웹푸시)\n• 차감 금액: ${cost.toLocaleString()}원\n\n--- 실제 발송 문구 ---\n${finalLegalMsg}`)) {
         return;
       }
       try {
@@ -1291,11 +1291,11 @@
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
-          alert(`❌ 실제 SMS 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          alert(`❌ 실제 웹푸시 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
           return;
         }
       } catch (err) {
-        alert('❌ 네트워크 오류로 SMS 발송에 실패했습니다: ' + err.message);
+        alert('❌ 네트워크 오류로 웹푸시 발송에 실패했습니다: ' + err.message);
         return;
       }
 
@@ -1304,7 +1304,7 @@
       renderRooms();
       closeRoomPush();
 
-      alert(`[실제 SMS 발송 완료 — NCP SENS 정상 접수]
+      alert(`[실제 웹푸시 발송 완료 — NCP SENS 정상 접수]
 • 발송 대상: 방 ${activePushRoom}번 (${r.name}) [선택] 동의 차주 ${r.dbCount}명
 • 수신 확인 번호: ${recvPhone}
 • 법적 보호: (광고) 및 무료수신거부 080-952-4150 자동 삽입 완료
@@ -1353,17 +1353,17 @@
         return;
       }
       if (rawBody.length > SMS_MAX_LEN) {
-        alert(`⚠️ SMS 단문(20원) 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
+        alert(`⚠️ 모바일 웹푸시 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
         return;
       }
       const finalLegalMsg = buildLegalRcsMessage(rawBody, `${currentCompany} 안심보험`);
       const cost = currentTargetCount * 20;
       const mgrPhone = (localStorage.getItem('wooriaptcd_logged_in') || '01022864150').replace(/[^0-9]/g, '');
       const recvPhone = /^010\d{8}$/.test(mgrPhone) ? mgrPhone : '01022864150';
-      if (!confirm(`📢 [실제 NCP SENS 지점 전체 SMS 발송 승인]
+      if (!confirm(`📢 [실제 NCP SENS 지점 전체 웹푸시 발송 승인]
 
 • 발송 대상: [선택] 마케팅 동의 차주 ${currentTargetCount}명 (확인 수신: ${recvPhone})
-• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (SMS 단문)
+• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (모바일 웹푸시)
 • 총 발송 비용: ${cost.toLocaleString()}원 (건당 20원 · VAT포함)
 
 --- 실제 발송 문구 (법정 표기 자동 고정) ---
@@ -1385,15 +1385,15 @@ ${finalLegalMsg}
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) {
-          alert(`❌ 실제 SMS 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          alert(`❌ 실제 웹푸시 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
           return;
         }
       } catch (err) {
-        alert('❌ 네트워크 오류로 SMS 발송에 실패했습니다: ' + err.message);
+        alert('❌ 네트워크 오류로 웹푸시 발송에 실패했습니다: ' + err.message);
         return;
       }
 
-      alert(`[실제 SMS 단체 발송 완료 — NCP SENS 정상 접수]
+      alert(`[실제 웹푸시 단체 발송 완료 — NCP SENS 정상 접수]
 • 총 ${currentTargetCount}명의 [선택] 동의 차주에게 (광고)·080 법정 표기가 포함된 45자 단문 SMS가 정상 발송 접수되었습니다. (확인 수신: ${recvPhone})`);
     }
 
