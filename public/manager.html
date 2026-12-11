@@ -352,7 +352,8 @@
       <p id="roomPushDesc" style="font-size:12px; color:#94a3b8; margin-bottom:14px;"></p>
       
             <div id="roomTplRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
-      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">26 / 500자 (웹푸시)</span></div><textarea class="push-textarea" id="roomPushMsg" maxlength="500" oninput="updateRoomCharCount()" style="height:145px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 500자 (웹푸시)</span></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">26 / 500자 (웹푸시)</span></div><div id="roomPushLinkPreview" style="margin-bottom:10px; padding:9px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:9px; font-size:12.5px; font-weight:800; color:#1e3a8a; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span>🔗 알림 터치 시 고객 연결 화면:</span><a id="roomPushPreviewUrl" href="/m/1" target="_blank" style="text-decoration:underline; color:#0052A4; font-weight:900;">wooriaptcd.com/m/1 (미리보기 ↗)</a></div>
+      <textarea class="push-textarea" id="roomPushMsg" maxlength="500" oninput="updateRoomCharCount()" style="height:145px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 500자 (웹푸시)</span></div>
       
       <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
         차감 예정: <b id="roomPushCost" style="color:#38bdf8;">0원</b> (내 잔액: <span id="myRoomBalance">0원</span>)
@@ -489,13 +490,13 @@
           cat,
           catLabel: `${c || "생명보험"} (종신·암/건강·연금·치매 전용)`,
           top: [
-            { label: `[템플릿 1: 💙 ${w}]`, text: `안녕하세요, ${c || "생명보험"} ${tag}입니다.\n매달 나가는 가족 보험료 중 중복·과다 보장을 1분 만에 점검해 드립니다.\n아래 알림을 눌러 부담 없이 무료 보장분석을 요청해 보세요!` },
+            { label: `[템플릿 1: 💙 ${w}]`, text: `안녕하세요, ${c || "생명보험"} ${tag}입니다.\n매달 나가는 가족 보험료 중 중복·과다 보장을 1분 만에 점검해 드립니다.\n이 알림을 터치해 부담 없이 무료 보장분석을 요청해 보세요!` },
             { label: `[템플릿 2: 🩺 ${ca}]`, text: `가족을 지키는 ${ca}, 진단비와 치료비 기준이 예전과 많이 달라졌습니다.\n현재 가입하신 증권 기준 부족한 부분만 콕 짚어 안내해 드립니다.\n(${tag} 무료점검 요청하기)` },
-            { label: `[템플릿 3: 💰 ${pe}]`, text: `연말정산 세액공제와 노후 비과세 준비, ${pe}으로 미리 점검하세요.\n지금 알림을 터치하시면 내 연령대 맞춤 설계안을 카톡·문자로 편하게 보내드립니다.` }
+            { label: `[템플릿 3: 💰 ${pe}]`, text: `연말정산 세액공제와 노후 비과세 준비, ${pe}으로 미리 점검하세요.\n이 알림을 터치하시면 내 연령대 맞춤 설계안을 카톡·문자로 편하게 보내드립니다.` }
           ],
           room: [
             { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록 감사드립니다! ${c || "생명보험"} 담당 ${tag}입니다.\n차량 이동 안심 서비스는 물론, 필요하실 때 가족 보험료 절감·보장점검도 언제든 편하게 도와드리겠습니다.` },
-            { key: "analysis", label: "② 보장분석", color: "#059669", text: `[내 보험료 다이어트] ${c || "생명보험"} ${tag}입니다.\n비슷한 보장을 내면서 보험료만 매달 더 내고 계실 수 있습니다.\n아래를 눌러 10초 무료 보장분석을 신청해 보세요!` },
+            { key: "analysis", label: "② 보장분석", color: "#059669", text: `[내 보험료 다이어트] ${c || "생명보험"} ${tag}입니다.\n비슷한 보장을 내면서 보험료만 매달 더 내고 계실 수 있습니다.\n이 알림을 터치해 10초 무료 보장분석을 신청해 보세요!` },
             { key: "cancer", label: "③ 암·3대질병", color: "#db2777", text: `[${ca} 핵심 점검]\n암·뇌혈관·심장 3대질병 진단비, 옛날 특약이라 보장 범위가 좁지는 않으신가요?\n터치 한 번으로 최신 보장 기준 무료 비교안을 받아보세요. (${tag})` },
             { key: "whole", label: "④ 종신·상속", color: "#7c3aed", text: `[${w} 맞춤 안내]\n가족의 생활자금과 상속·증여 대비를 한 번에 준비하는 맞춤 플랜!\n담당자 ${tag}에게 10초 간편 상담을 남겨주시면 꼼꼼히 안내해 드립니다.` },
             { key: "pension", label: "⑤ 연금·노후", color: "#d97706", text: `[${pe} 안내]\n세액공제 혜택과 은퇴 후 매월 받는 든든한 연금 플랜을 미리 확인해 보세요.\n알림을 눌러 요청하시면 맞춤형 예상 수령액을 바로 계산해 드립니다. (${tag})` },
@@ -509,14 +510,14 @@
           cat,
           catLabel: `${c || "대형 GA"} (생·손보 전 상품 비교 설계)`,
           top: [
-            { label: "[템플릿 1: 🚗 자동차보험 만기 전 보험사 견적요청]", text: `안녕하세요, ${c || "안심보험"} ${tag}입니다.\n자동차보험 만기 전, 전 보험사 조건을 한눈에 비교해 가장 유리한 맞춤 견적을 뽑아드립니다.\n아래 알림을 눌러 10초 견적요청을 남겨보세요!` },
+            { label: "[템플릿 1: 🚗 자동차보험 만기 전 보험사 견적요청]", text: `안녕하세요, ${c || "안심보험"} ${tag}입니다.\n자동차보험 만기 전, 전 보험사 조건을 한눈에 비교해 가장 유리한 맞춤 견적을 뽑아드립니다.\n이 알림을 터치해 10초 견적요청을 남겨보세요!` },
             { label: "[템플릿 2: 💙 전 보험사 통합 무료 보장분석·리모델링]", text: `혹시 보험료는 많이 내는데 정작 필요할 때 보장이 빠지진 않으셨나요?\n생·손보 전 보험사 비교로 새는 보험료를 바로 찾아드립니다. (${tag})` },
             { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약 점검]", text: `연휴·명절 장거리 운전 전, 가족·지인이 운전할 때 꼭 필요한 임시운전자 특약!\n출발 하루 전 가입 여부를 지금 무료로 점검받으세요. (${tag})` }
           ],
           room: [
             { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록을 환영합니다! ${c || "안심보험"} 담당 ${tag}입니다.\n주차 안심 호출은 물론, 주차 접촉사고 처리·보험 만기 점검까지 1:1로 든든하게 챙겨드리겠습니다.` },
             { key: "expiry", label: "② 자동차만기", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `[자동차보험 만기 맞춤 견적요청]\n그냥 자동 갱신하시면 할인 특약을 놓치기 쉽습니다!\n블랙박스·주행거리·자녀할인 등 숨은 특약까지 꼼꼼히 반영한 맞춤 견적을 받아보세요. (${tag})` },
-            { key: "analysis", label: "③ 보장분석", color: "#059669", text: `[전 보험사 통합 무료 보장분석]\n매달 내는 가족 보험료, 생·손보 전 상품 비교를 통해 보장은 키우고 월 납입료는 줄여드립니다.\n아래를 눌러 10초 만에 분석을 요청하세요. (${tag})` },
+            { key: "analysis", label: "③ 보장분석", color: "#059669", text: `[전 보험사 통합 무료 보장분석]\n매달 내는 가족 보험료, 생·손보 전 상품 비교를 통해 보장은 키우고 월 납입료는 줄여드립니다.\n이 알림을 터치해 10초 만에 분석을 요청하세요. (${tag})` },
             { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `[명절·연휴 임시운전자 특약 안내]\n가족이나 친척이 내 차를 대신 운전해야 할 때, 하루 단위로 간편하게 보장받는 특약입니다.\n필요하실 때 눌러주시면 바로 안내해 드립니다. (${tag})` },
             { key: "cancer", label: "⑤ 암·건강", color: "#7c3aed", text: `[전 보험사 암·3대질병 맞춤 비교]\n표적항암·유사암·뇌/심장 핵심 특약만 골라 가장 가성비 좋은 플랜을 찾아드립니다.\n(${tag} 무료 견적요청하기)` },
             { key: "pension", label: "⑥ 연금·절세", color: "#d97706", text: `[비과세 연금·상속 맞춤 상담]\n세금 아끼면서 노후 자금을 불리는 연금·절세 플랜, 여러 보험사를 비교해 최적의 조건을 안내해 드립니다. (${tag})` }
@@ -532,15 +533,15 @@
         cat,
         catLabel: `${c || "손해보험"} (자동차·운전자·명절특약·실손·화재 전용)`,
         top: [
-          { label: `[템플릿 1: 🚗 ${au} 만기·할인 안내]`, text: `안녕하세요, ${c || "손해보험"} ${tag}입니다.\n${au} 만기 시 블랙박스·마일리지·안전운전 할인 특약까지 빠짐없이 챙겨드립니다.\n아래 알림을 눌러 10초 견적요청을 남겨보세요!` },
+          { label: `[템플릿 1: 🚗 ${au} 만기·할인 안내]`, text: `안녕하세요, ${c || "손해보험"} ${tag}입니다.\n${au} 만기 시 블랙박스·마일리지·안전운전 할인 특약까지 빠짐없이 챙겨드립니다.\n이 알림을 터치해 10초 견적요청을 남겨보세요!` },
           { label: `[템플릿 2: 🛡️ ${dr} · 접촉사고 케어]`, text: `주차장 문콕·접촉사고나 도로 위 중대과실 사고, ${dr}으로 든든하게 대비하세요.\n변호사 선임비·벌금 한도가 최신 기준인지 1분 무료 점검해 드립니다. (${tag})` },
           { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약]", text: `명절·연휴에 가족이 내 차를 함께 운전한다면 출발 하루 전 임시운전자 특약이 필수입니다!\n놓치기 쉬운 가입 기간·적용 시간을 지금 편하게 문의하세요. (${tag})` }
         ],
         room: [
           { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록 감사드립니다! ${c || "손해보험"} 담당 ${tag}입니다.\n안전한 주차 연락 보호는 물론, 주차 접촉사고 문의나 보험 만기 점검도 언제든 편하게 도와드리겠습니다.` },
-          { key: "accident", label: "② 만기·할인", color: "#059669", text: `[${au} 만기 맞춤 견적요청]\n매년 오르는 자동차보험료, 주행거리·티맵 안전운전·자녀할인 등 놓친 특약은 없으신가요?\n아래 알림을 눌러 10초 견적을 요청해 보세요! (${tag})` },
+          { key: "accident", label: "② 만기·할인", color: "#059669", text: `[${au} 만기 맞춤 견적요청]\n매년 오르는 자동차보험료, 주행거리·티맵 안전운전·자녀할인 등 놓친 특약은 없으신가요?\n이 알림을 터치해 10초 견적을 요청해 보세요! (${tag})` },
           { key: "care", label: "③ 운전자·사고", color: "#d97706", text: `[${dr} 핵심 보장 점검]\n스쿨존·12대 중과실·주차장 사고 시 형사합의금과 변호사 선임비 한도가 충분한지 확인해 드립니다.\n터치 한 번으로 간편 상담을 신청하세요. (${tag})` },
-          { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `[명절·연휴 임시운전자 특약 안내]\n가족·지인이 내 차를 운전하기 전날까지 꼭 가입해야 효력이 발생합니다.\n일정이 있으실 때 아래로 요청 주시면 바로 챙겨드립니다. (${tag})` },
+          { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `[명절·연휴 임시운전자 특약 안내]\n가족·지인이 내 차를 운전하기 전날까지 꼭 가입해야 효력이 발생합니다.\n일정이 있으실 때 이 알림을 터치해 요청 주시면 바로 챙겨드립니다. (${tag})` },
           { key: "fire", label: "⑤ 누수·화재", color: "#7c3aed", text: `[${fi} 1분 무료 점검]\n아랫집 누수 배상이나 우리 집 화재·가전 수리비까지!\n월 몇 천 원으로 해결되는 일상생활배상책임 포함 플랜을 확인해 보세요. (${tag})` },
           { key: "expiry", label: "⑥ 건강·실손", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `[${he} 보장분석 안내]\n오래된 실손보험 전환 여부와 암·뇌·심장 진단비 부족분만 콕 짚어 안내해 드립니다.\n부담 없이 10초 무료 점검을 요청해 보세요! (${tag})` }
         ]
