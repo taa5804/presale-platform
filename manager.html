@@ -760,7 +760,39 @@
     }
 
     // Direct QR Code Registration Function for each Room
-    function registerRoomQr(roomNo) {
+    async function syncRoomQrCount(roomNo) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r) return 0;
+      if (!r.ranges || r.ranges.length === 0) {
+        r.dbCount = 0;
+        saveRooms();
+        renderRooms();
+        return 0;
+      }
+      try {
+        const res = await fetch('/api/qr-count', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ranges: r.ranges })
+        });
+        const d = await res.json();
+        if (d && d.ok && typeof d.count === 'number') {
+          r.dbCount = d.count;
+          saveRooms();
+          renderRooms();
+        }
+      } catch (e) {}
+      return r.dbCount || 0;
+    }
+
+    async function syncAllRoomQrCounts() {
+      const activeRooms = rooms.filter(r => Array.isArray(r.ranges) && r.ranges.length > 0);
+      for (const r of activeRooms) {
+        await syncRoomQrCount(r.roomNo);
+      }
+    }
+
+    async function registerRoomQr(roomNo) {
       const startEl = document.getElementById(`qrStart_${roomNo}`);
       const endEl = document.getElementById(`qrEnd_${roomNo}`);
       const startVal = parseInt(startEl.value, 10);
@@ -792,17 +824,20 @@
       saveRooms();
       renderRooms();
 
+      const regCnt = await syncRoomQrCount(roomNo);
+
       const startFmt = String(startVal).padStart(4, '0');
       const endFmt = String(endVal).padStart(4, '0');
-      alert(`✅ [방 ${roomNo}번 QR 카드 등록 완료]\n\n• ${newBatchNum}차 배정: CAR-${startFmt} ~ CAR-${endFmt} (${count}장)\n• 방 ${roomNo}번 총 보유 카드: ${r.ranges.reduce((acc, c)=>acc+c.count, 0)}장으로 업데이트되었습니다.`);
+      alert(`✅ [방 ${roomNo}번 QR 카드 등록 완료]\n\n• ${newBatchNum}차 배정: CAR-${startFmt} ~ CAR-${endFmt} (${count}장)\n• 방 ${roomNo}번 총 보유 카드: ${r.ranges.reduce((acc, c)=>acc+c.count, 0)}장\n• 현재 실제 등록 완료 차주: ${regCnt}명`);
     }
 
-        function removeRoomRange(roomNo, rangeIdx) {
+    function removeRoomRange(roomNo, rangeIdx) {
       const r = rooms.find(item => item.roomNo === roomNo);
       if (!r || !r.ranges) return;
       r.ranges.splice(rangeIdx, 1);
       saveRooms();
       renderRooms();
+      syncRoomQrCount(roomNo);
     }
 
     function renderRooms() {
@@ -1656,6 +1691,7 @@ ${finalLegalMsg}
       } catch (e) {}
     }
     syncApprovedCharges();
+    syncAllRoomQrCounts();
 
 </script>
 </body>
