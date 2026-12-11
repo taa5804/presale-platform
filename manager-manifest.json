@@ -1,0 +1,24 @@
+{
+  "name": "우리아파트 안심보험 ERP",
+  "short_name": "안심보험 ERP",
+  "description": "지점장(25개 방 전체) · 팀원(내 방 전용) 안심주차 QR 차주 DB & 20원 SMS ERP",
+  "start_url": "/manager",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#0052A4",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

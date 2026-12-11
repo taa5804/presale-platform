@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="manifest" href="/manager-manifest.json">
+  <meta name="theme-color" content="#0052A4">
   <title>우리아파트 안심보험 지점/팀 관리자 ERP</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
   <style>
@@ -117,11 +119,12 @@
       </div>
       </div>
     <div class="top-btns">
-        <button type="button" onclick="var el=document.getElementById('roomsSection');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(0,82,164,0.28);">👥 25개 방 바로가기 ↓</button>
+        <button type="button" id="btnRoleLogin" onclick="openRoleLoginModal()" style="background:#f59e0b; color:#000; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📱 번호 로그인</button>
+        <button type="button" id="btnJumpRooms" onclick="var el=document.getElementById('roomsSection');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(0,82,164,0.28);">👥 25개 방 바로가기 ↓</button>
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
-        <button onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
-        <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 SMS 충전</button>
-        <button onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
+        <button id="btnPwModal" onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
+        <button id="btnGlobalRecharge" onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 SMS 충전</button>
+        <button id="btnBatchOrder" onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
         <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
         <button onclick="doLogout()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
       </div>
@@ -173,7 +176,7 @@
     </div>
 
     <!-- Targeted Push Broadcast Section -->
-    <div class="push-panel">
+    <div class="push-panel" id="branchPushPanel">
       <div class="panel-title">
         <span>📢</span> 지점 전체 SMS 문자 발송 센터 (45자 단문 · 문자함 100% 도달)
       </div>
@@ -209,7 +212,7 @@
         <div class="rooms-sub">각 방마다 담당 설계사와 실물 QR 카드 번호(예: 1~100, 1001~1100)를 직접 입력하여 등록하고 누적 관리합니다.</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" onclick="resetAllRooms()" style="background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔄 팀원 전체 초기화</button>
+        <button type="button" id="btnResetAllRooms" onclick="resetAllRooms()" style="background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔄 팀원 전체 초기화</button>
       </div>
     </div>
 
@@ -1694,5 +1697,212 @@ ${finalLegalMsg}
     syncAllRoomQrCounts();
 
 </script>
+
+  <!-- Modal: 휴대폰 번호 간편 로그인 (팀장 전체 vs 팀원 내 방 1개 자동 구분) -->
+  <div class="modal-wrap" id="roleLoginModal">
+    <div class="modal-content" style="max-width:410px;">
+      <h3 style="margin-bottom:6px;">📱 휴대폰 번호 로그인</h3>
+      <p style="font-size:13px; color:#475569; margin-bottom:14px; line-height:1.55;">
+        본인 휴대폰 번호를 입력하시면 자동으로 구분됩니다.<br>
+        • <b>지점장(팀장) 번호</b>: 25개 방 전체 관리<br>
+        • <b>팀원 등록 번호</b>: 본인 방 1개만 전용 표시
+      </p>
+      <input type="tel" id="rolePhoneInput" class="modal-input" placeholder="010-0000-0000" maxlength="13" oninput="formatRolePhone(this)" onkeydown="if(event.key==='Enter')submitRoleLogin()" style="margin-bottom:10px; font-size:16px; font-weight:800;">
+      <div id="roleLoginErr" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; border-radius:9px; padding:10px 12px; font-size:12.5px; font-weight:700; margin-bottom:10px; line-height:1.5;">
+        ⚠️ 등록된 지점장 또는 팀원 번호가 아닙니다.<br>지점장(팀장)님께 먼저 [방 등록]을 요청해 주세요.
+        <div style="margin-top:8px;">
+          <a href="/b2b" style="display:inline-block; background:#0052A4; color:#fff; padding:6px 12px; border-radius:7px; font-size:12px; font-weight:800; text-decoration:none;">신규 지점 도입 신청하기 →</a>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnSubmitRoleLogin" class="btn-m-save" style="flex:1; background:#0052A4;" onclick="submitRoleLogin()">입장하기</button>
+        <button type="button" class="btn-m-cancel" onclick="closeRoleLoginModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+function formatRolePhone(el) {
+  var num = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 11);
+  if (num.length <= 3) el.value = num;
+  else if (num.length <= 7) el.value = num.slice(0, 3) + '-' + num.slice(3);
+  else el.value = num.slice(0, 3) + '-' + num.slice(3, 7) + '-' + num.slice(7);
+}
+
+function openRoleLoginModal() {
+  var m = document.getElementById('roleLoginModal');
+  var err = document.getElementById('roleLoginErr');
+  if (err) err.style.display = 'none';
+  if (m) m.style.display = 'flex';
+  var inp = document.getElementById('rolePhoneInput');
+  if (inp) setTimeout(function(){ inp.focus(); }, 60);
+}
+
+function closeRoleLoginModal() {
+  var m = document.getElementById('roleLoginModal');
+  if (m) m.style.display = 'none';
+}
+
+function normPh(p) {
+  return String(p || '').replace(/[^0-9]/g, '');
+}
+
+async function submitRoleLogin() {
+  var inp = document.getElementById('rolePhoneInput');
+  var err = document.getElementById('roleLoginErr');
+  var btn = document.getElementById('btnSubmitRoleLogin');
+  var phone = (inp ? inp.value : '').trim();
+  var raw = normPh(phone);
+  if (!raw) {
+    alert('휴대폰 번호를 입력해 주세요.');
+    if (inp) inp.focus();
+    return;
+  }
+  if (err) err.style.display = 'none';
+  if (btn) { btn.disabled = true; btn.textContent = '확인 중...'; }
+
+  var role = 'none';
+  var roomNo = 0;
+  var serverState = null;
+
+  // 1. Server lookup
+  try {
+    var res = await fetch('/api/rooms-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'lookup', phone: phone })
+    });
+    var d = await res.json();
+    if (d && d.ok) {
+      role = d.role || 'none';
+      roomNo = d.roomNo || 0;
+      if (d.state) serverState = d.state;
+    }
+  } catch (e) {}
+
+  // 2. Local fallback check (same browser / demo)
+  if (role === 'none') {
+    if (raw === '4150' || raw === '01022864150') {
+      role = 'master';
+    } else if (settings && normPh(settings.managerPhone) === raw) {
+      role = 'manager';
+    } else if (Array.isArray(rooms)) {
+      var localFound = rooms.find(function(r){ return normPh(r.phone) === raw && r.name && r.name !== '미배정'; });
+      if (localFound) {
+        role = 'agent';
+        roomNo = localFound.roomNo;
+      }
+    }
+  }
+
+  if (btn) { btn.disabled = false; btn.textContent = '입장하기'; }
+
+  if (role === 'none') {
+    if (err) err.style.display = 'block';
+    return;
+  }
+
+  if (serverState && Array.isArray(serverState.rooms) && serverState.rooms.length === 25) {
+    rooms = serverState.rooms;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+  }
+
+  localStorage.setItem('wooriaptcd_logged_in', phone);
+  localStorage.setItem('wooriaptcd_erp_role', role);
+  if (role === 'agent' && roomNo > 0) {
+    localStorage.setItem('wooriaptcd_erp_room', String(roomNo));
+  } else {
+    localStorage.removeItem('wooriaptcd_erp_room');
+  }
+
+  closeRoleLoginModal();
+  applyRoleView();
+  renderRooms();
+  if (typeof syncAllRoomQrCounts === 'function') syncAllRoomQrCounts();
+}
+
+function applyRoleView() {
+  var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+  var myRoomNo = parseInt(localStorage.getItem('wooriaptcd_erp_room') || '0', 10);
+  var isAgent = (role === 'agent' && myRoomNo > 0);
+
+  var hideIds = ['taxBannerBox', 'branchPushPanel', 'btnGlobalRecharge', 'btnBatchOrder', 'btnPwModal', 'btnResetAllRooms', 'btnJumpRooms'];
+  hideIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = isAgent ? 'none' : '';
+  });
+
+  var roomsTitle = document.getElementById('roomsSection');
+  var btnLogin = document.getElementById('btnRoleLogin');
+  if (isAgent) {
+    var myR = rooms.find(function(x){ return x.roomNo === myRoomNo; });
+    var myName = myR ? myR.name : '팀원';
+    if (roomsTitle) roomsTitle.innerHTML = '👤 내 전용 관리방 (방 ' + myRoomNo + '번 · ' + myName + ')';
+    if (btnLogin) btnLogin.textContent = '👤 ' + myName + ' (전환)';
+  } else {
+    if (roomsTitle) roomsTitle.innerHTML = '👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)';
+    if (btnLogin) btnLogin.textContent = '📱 번호 로그인';
+  }
+}
+
+async function syncRoomsFromServer() {
+  try {
+    var res = await fetch('/api/rooms-sync');
+    var d = await res.json();
+    if (d && d.ok && d.state && Array.isArray(d.state.rooms) && d.state.rooms.length === 25) {
+      // Only overwrite if local has no assigned rooms or user is agent
+      var role = localStorage.getItem('wooriaptcd_erp_role') || '';
+      var hasLocalAssigned = rooms.some(function(r){ return r.name && r.name !== '미배정'; });
+      if (role === 'agent' || !hasLocalAssigned) {
+        rooms = d.state.rooms;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+        applyRoleView();
+        renderRooms();
+      }
+    }
+  } catch (e) {}
+}
+
+function pushRoomsToServer() {
+  try {
+    var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+    if (role === 'agent') return; // Agents do not overwrite full branch list
+    fetch('/api/rooms-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'save', rooms: rooms, settings: settings })
+    }).catch(function(){});
+  } catch (e) {}
+}
+
+// Wrap saveRooms & renderRooms for role filtering and server sync
+(function() {
+  var origSave = window.saveRooms;
+  window.saveRooms = function() {
+    if (origSave) origSave();
+    pushRoomsToServer();
+  };
+
+  var origRender = window.renderRooms;
+  window.renderRooms = function() {
+    var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+    var myRoomNo = parseInt(localStorage.getItem('wooriaptcd_erp_room') || '0', 10);
+    if (role === 'agent' && myRoomNo > 0) {
+      var allRoomsBackup = rooms;
+      rooms = allRoomsBackup.filter(function(r){ return r.roomNo === myRoomNo; });
+      if (origRender) origRender();
+      rooms = allRoomsBackup;
+    } else {
+      if (origRender) origRender();
+    }
+  };
+
+  applyRoleView();
+  renderRooms();
+  syncRoomsFromServer();
+})();
+</script>
+
 </body>
 </html>
