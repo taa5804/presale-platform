@@ -302,6 +302,9 @@
       border-color: #0284c7;
       color: #0284c7;
     }
+      .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-back { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: background 0.15s; font-family: inherit; white-space: nowrap; }
+    .nav-back:hover { background: rgba(255,255,255,0.24); }
   </style>
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
@@ -313,10 +316,13 @@
 
   <!-- 상단 네비게이션 -->
   <nav class="nav-bar">
-    <a href="/" class="nav-brand">
+    <div class="nav-left">
+      <button type="button" class="nav-back" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
+      <a href="/" class="nav-brand">
       <span>🏢 우리아파트CD 보험지점 영업솔루션</span>
       <span class="nav-badge">보험관계인 B2B 전용</span>
     </a>
+    </div>
     <div class="nav-links">
       <a href="/search" class="nav-btn">🔍 보험사·GA 맞춤 자동검색</a>
       <a href="/b2b" class="nav-btn gold">📦 지점 초도물량 1,000장 발주</a>

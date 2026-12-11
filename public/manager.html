@@ -96,6 +96,8 @@
     .btn-m-save { flex: 1; background: #0052A4; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
     .btn-m-save:hover { background: #00448a; }
     .btn-m-cancel { background: #f1f5f9; color: #475569; padding: 13px 18px; border-radius: 10px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
+      .nav-back-light { background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; font-family: inherit; white-space: nowrap; text-decoration: none; }
+    .nav-back-light:hover { background: #e2e8f0; border-color: #94a3b8; }
   </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -107,11 +109,14 @@
   <div class="wrap">
     <!-- Header -->
     <div class="top-header">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="nav-back-light" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
       <div class="team-badge-box" onclick="editTeamInfo()">
         <span class="org-tag" id="companyTag">현대해상</span>
         <h1 class="team-title" id="teamTitle">현대해상-광산지점-스마트2팀 관리자 ERP</h1>
       </div>
-      <div class="top-btns">
+      </div>
+    <div class="top-btns">
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
         <button onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
         <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 SMS 충전</button>

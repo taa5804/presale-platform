@@ -117,6 +117,9 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
     * { box-sizing: border-box; }
     body { margin: 0; padding: 0; background: #f8fafc; color: #0f172a; font-family: -apple-system, BlinkMacSystemFont, 'Pretendard', 'Malgun Gothic', sans-serif; line-height: 1.68; }
     a { color: inherit; text-decoration: none; }
+        .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .nav-back { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35); padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: background 0.15s; font-family: inherit; white-space: nowrap; }
+    .nav-back:hover { background: rgba(255,255,255,0.24); }
     .nav-bar { background: #091e42; color: #fff; padding: 13px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 2px solid #1e3a8a; position: sticky; top: 0; z-index: 100; }
     .nav-brand { font-size: 17.5px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
     .nav-badge { background: #f59e0b; color: #000; font-size: 11px; font-weight: 900; padding: 3px 8px; border-radius: 6px; }
@@ -175,10 +178,13 @@ function renderShell({ title, desc, keywords, canonical, accent, badge, pill, h1
 </head>
 <body>
   <nav class="nav-bar">
-    <a href="/" class="nav-brand">
-      <span>🏢 우리아파트CD 안심주차</span>
-      <span class="nav-badge">${escHtml(badge)}</span>
-    </a>
+    <div class="nav-left">
+      <button type="button" class="nav-back" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
+      <a href="/" class="nav-brand">
+        <span>🏢 우리아파트CD 안심주차</span>
+        <span class="nav-badge">${escHtml(badge)}</span>
+      </a>
+    </div>
     <div class="nav-links">
       <a href="/qr-parking-plate" class="nav-btn">🚗 안심주차번호판</a>
       <a href="/insurance-promotional-gifts" class="nav-btn">🎁 판촉물 ROI</a>

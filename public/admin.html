@@ -305,6 +305,8 @@
       max-height: 90vh;
       overflow-y: auto;
     }
+      .nav-back-light { background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; font-family: inherit; white-space: nowrap; text-decoration: none; }
+    .nav-back-light:hover { background: #e2e8f0; border-color: #94a3b8; }
   </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -317,6 +319,7 @@
   <!-- Master Login Gate -->
   <div class="login-overlay" id="masterLoginGate">
     <div class="login-card">
+      <div style="text-align:left;margin-bottom:8px;"><button type="button" class="nav-back-light" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()">← 뒤로</button></div>
       <div style="font-size:36px; margin-bottom:12px;">🏢</div>
       <h2 style="font-size:22px; font-weight:900; margin:0 0 6px;">우리아파트 안심보험 본사 총괄 사령탑</h2>
       <p style="font-size:13px; color:#94a3b8; margin:0;">
@@ -331,9 +334,12 @@
 
   <!-- Header -->
   <header class="top-bar">
-    <div class="brand-title">
+    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="nav-back-light" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
+      <div class="brand-title">
       <span>🏢 우리아파트 안심보험 본사 총괄 사령탑</span>
       <span class="brand-badge">EXECUTIVE HQ</span>
+    </div>
     </div>
     <div class="top-meta">
       <span>📞 대표 직통: <b>010-2286-4150</b></span>
