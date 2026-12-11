@@ -352,6 +352,22 @@
   <!-- Container -->
   <div class="container">
 
+    <!-- SMS 충전 입금 확인 · 승인 대기함 -->
+    <div id="hqChargeApprovalPanel" style="background:#ffffff; border:2px solid #059669; border-radius:16px; padding:18px 20px; margin-bottom:22px; box-shadow:0 6px 20px rgba(5,150,105,0.08);">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+        <div>
+          <span style="background:#dcfce7; color:#166534; font-size:11.5px; font-weight:900; padding:3px 9px; border-radius:999px;">실시간 본사 승인</span>
+          <h3 style="margin:6px 0 2px; font-size:17px; font-weight:900; color:#0f172a;">🏦 SMS 충전 입금 확인 · 승인 대기함 <span id="chargePendingBadge" style="color:#dc2626; font-size:14px;">(대기 0건)</span></h3>
+          <div style="font-size:12.5px; color:#64748b;">지점/팀원이 송금 완료 후 요청한 건입니다. 통장 입금 확인 후 <b>[충전 승인]</b>을 누르시면 해당 방 잔액이 즉시 충전됩니다.</div>
+        </div>
+        <button type="button" onclick="loadChargeRequests()" style="background:#f1f5f9; border:1.5px solid #cbd5e1; color:#0f172a; padding:8px 14px; border-radius:9px; font-size:12.5px; font-weight:800; cursor:pointer;">🔄 새로고침</button>
+      </div>
+      <div id="chargeRequestsList" style="display:flex; flex-direction:column; gap:8px;">
+        <div style="font-size:13px; color:#64748b; padding:10px; background:#f8fafc; border-radius:10px;">불러오는 중...</div>
+      </div>
+    </div>
+
+
     <!-- Top Stats -->
     <div class="stats-grid">
       <div class="stat-card">
@@ -1034,6 +1050,7 @@ ${memo}`);
         localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allBranches));
       }
       syncLiveSupabaseOrders();
+      loadChargeRequests();
 
       // Check if user has uploaded a new tax cert in manager.html
       const newTax = localStorage.getItem('wooriaptcd_tax_cert');
@@ -1440,6 +1457,92 @@ ${memo}`);
       };
     })();
   </script>
+
+
+<script>
+async function loadChargeRequests() {
+  const listEl = document.getElementById('chargeRequestsList');
+  const badgeEl = document.getElementById('chargePendingBadge');
+  if (!listEl) return;
+
+  let list = [];
+  try {
+    const res = await fetch('/api/charge-request');
+    const data = await res.json();
+    if (data && data.ok && Array.isArray(data.requests)) {
+      list = data.requests;
+    }
+  } catch (e) {}
+
+  try {
+    const localList = JSON.parse(localStorage.getItem('wooriaptcd_sms_charge_requests') || '[]');
+    localList.forEach(item => {
+      if (!list.some(x => x.id === item.id)) list.push(item);
+    });
+  } catch (e) {}
+
+  const pendingCnt = list.filter(x => x.status === '충전대기(입금확인중)').length;
+  if (badgeEl) badgeEl.textContent = `(대기 ${pendingCnt}건)`;
+
+  if (list.length === 0) {
+    listEl.innerHTML = '<div style="font-size:13px; color:#64748b; padding:12px; background:#f8fafc; border-radius:10px; text-align:center;">현재 접수된 SMS 충전 승인 요청이 없습니다.</div>';
+    return;
+  }
+
+  listEl.innerHTML = list.slice(0, 30).map(req => {
+    const isPending = req.status === '충전대기(입금확인중)';
+    const isDone = req.status === '충전승인완료';
+    const target = req.roomNo > 0 ? `방 ${req.roomNo}번 (${req.agentName || '미배정'})` : '25개 방 일괄';
+    const stColor = isPending ? '#d97706' : (isDone ? '#059669' : '#dc2626');
+    const stBg = isPending ? '#fffbeb' : (isDone ? '#ecfdf5' : '#fef2f2');
+    return `
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:12px 14px; border-radius:11px; border:1.5px solid ${isPending ? '#fcd34d' : '#e2e8f0'}; background:${isPending ? '#fffbeb' : '#f8fafc'};">
+        <div style="font-size:13px; color:#0f172a; line-height:1.5;">
+          <span style="display:inline-block; background:${stBg}; color:${stColor}; border:1px solid ${stColor}; font-size:11px; font-weight:900; padding:2px 7px; border-radius:6px; margin-right:6px;">${req.status}</span>
+          <b>${req.company || ''} ${req.branch || ''} (${req.team || ''})</b> · ${target}<br>
+          <span style="color:#334155;">입금자: <b>${req.depositor || '-'}</b> · 금액: <b style="color:#0052A4;">${(req.amount || 0).toLocaleString()}원</b> (${(req.count || 0).toLocaleString()}건) · 요청: ${req.createdAt || '-'}</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          ${isPending ? `<button type="button" onclick="handleChargeDecision('${req.id}','approve',${req.amount||0},${req.count||0})" style="background:#059669; color:#fff; border:none; padding:8px 14px; border-radius:8px; font-size:12.5px; font-weight:900; cursor:pointer;">✅ 입금 확인 · 충전 승인</button>
+          <button type="button" onclick="handleChargeDecision('${req.id}','reject',0,0)" style="background:#fff; color:#dc2626; border:1px solid #fca5a5; padding:8px 12px; border-radius:8px; font-size:12px; font-weight:800; cursor:pointer;">✕ 반려</button>` : ''}
+        </div>
+      </div>`;
+  }).join('');
+}
+
+async function handleChargeDecision(id, action, amount, count) {
+  const label = action === 'approve' ? '통장 입금을 확인하고 충전을 승인' : '미입금 반려 처리';
+  if (!confirm(`해당 건을 [${label}] 하시겠습니까?`)) return;
+
+  try {
+    await fetch('/api/charge-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action, id })
+    });
+  } catch (e) {}
+
+  try {
+    const localList = JSON.parse(localStorage.getItem('wooriaptcd_sms_charge_requests') || '[]');
+    const target = localList.find(x => x.id === id);
+    if (target) {
+      target.status = action === 'approve' ? '충전승인완료' : '충전반려(미입금)';
+      localStorage.setItem('wooriaptcd_sms_charge_requests', JSON.stringify(localList));
+    }
+    if (action === 'approve' && amount > 0) {
+      const allB = JSON.parse(localStorage.getItem('wooriaptcd_hq_all_branches') || '[]');
+      if (allB.length > 0) {
+        allB[0].pushCount = (allB[0].pushCount || 12000) + count;
+        allB[0].wallet = (allB[0].wallet || 0) + amount;
+        localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allB));
+      }
+    }
+  } catch (e) {}
+
+  loadChargeRequests();
+  alert(action === 'approve' ? '✅ 충전 승인 완료! 지점 ERP(/manager)에 잔액이 즉시 반영됩니다.' : '반려 처리되었습니다.');
+}
+</script>
 
 </body>
 </html>

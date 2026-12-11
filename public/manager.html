@@ -330,10 +330,13 @@
       </div>
 
       <input type="hidden" id="mChargeCount" value="1000">
+      <label style="display:block; font-size:12px; font-weight:800; color:#1e293b; margin-bottom:4px;">입금자명 (통장 송금자명)</label>
+      <input type="text" id="mDepositor" class="modal-input" placeholder="송금하신 입금자명을 입력하세요 (예: 홍길동)" style="margin-bottom:10px;">
+      <label style="display:block; font-size:12px; font-weight:800; color:#1e293b; margin-bottom:4px;">충전 신청 금액 (원)</label>
       <input type="number" class="modal-input" id="mChargeAmt" value="20000" placeholder="충전 결제 금액 (VAT포함)">
 
       <div class="modal-btn-row">
-        <button class="btn-m-save" style="background:#059669;" onclick="confirmRoomCharge()">⚡ 결제 및 즉시 충전 승인</button>
+        <button class="btn-m-save" id="btnConfirmCharge" style="background:#059669;" onclick="confirmRoomCharge()">🏦 송금 완료 · 본사 충전 승인 요청</button>
         <button class="btn-m-cancel" onclick="closeChargeModal()">취소</button>
       </div>
     </div>
@@ -1005,69 +1008,110 @@
     }
     window.addEventListener('DOMContentLoaded', syncHqBankDisplay);
 
-    function confirmRoomCharge() {
+    async function confirmRoomCharge() {
       const amt = parseInt(document.getElementById('mChargeAmt').value, 10);
+      const depositor = (document.getElementById('mDepositor') ? document.getElementById('mDepositor').value : '').trim();
       if (!amt || amt <= 0) {
         alert('충전 금액을 선택해 주세요.');
         return;
       }
-      const addedCount = Math.round(amt / 20);
-      const supplyCredit = addedCount * 20; // 건당 20원(VAT포함) 잔액 적립
-      const r = rooms.find(item => item.roomNo === activeChargingRoom);
-      if (r) {
-        r.balance = (r.balance || 0) + supplyCredit;
-        saveRooms();
-        renderRooms();
-
-        // 본사 관리자(admin.html) 지점/팀 합산 실적에 자동 합산 연동!
-        try {
-          const allB = JSON.parse(localStorage.getItem('wooriaptcd_hq_all_branches') || '[]');
-          if (allB.length > 0) {
-            const targetB = allB.find(b => b.branch === settings.branch) || allB[0];
-            targetB.pushCount = (targetB.pushCount || 12000) + addedCount;
-            targetB.wallet = (targetB.wallet || 0) + amt;
-            localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allB));
-          }
-        } catch(e) {}
-
-        alert(`✅ [충전 완료]
-
-• 충전 방: 방 ${r.roomNo}번 (${r.name})
-• 충전 건수: ${addedCount.toLocaleString()}건 (건당 20원 · 45자 단문 SMS)
-• 결제 금액: ${amt.toLocaleString()}원 (VAT포함)
-
-팀원 지갑 충전 및 본사 팀별 통합 정산 장부에 즉시 반영되었습니다!`);
+      if (!depositor) {
+        alert('입금자명(송금하신 분 성함)을 입력해 주세요.');
+        if (document.getElementById('mDepositor')) document.getElementById('mDepositor').focus();
+        return;
       }
+
+      const addedCount = Math.round(amt / 20);
+      const r = rooms.find(item => item.roomNo === activeChargingRoom);
+      const btn = document.getElementById('btnConfirmCharge');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 본사 승인 요청 중...'; }
+
+      const reqPayload = {
+        action: 'request',
+        id: 'chg_' + Date.now(),
+        company: settings.company || '우리아파트 안심보험',
+        branch: settings.branch || '지점',
+        team: settings.team || '팀',
+        roomNo: r ? r.roomNo : activeChargingRoom,
+        agentName: r ? (r.name || '미배정') : '미배정',
+        depositor: depositor,
+        managerPhone: localStorage.getItem('wooriaptcd_logged_in') || '',
+        amount: amt,
+        count: addedCount
+      };
+
+      try {
+        await fetch('/api/charge-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqPayload)
+        });
+      } catch (e) {}
+
+      try {
+        const list = JSON.parse(localStorage.getItem('wooriaptcd_sms_charge_requests') || '[]');
+        list.unshift(Object.assign({}, reqPayload, {
+          createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          status: '충전대기(입금확인중)'
+        }));
+        localStorage.setItem('wooriaptcd_sms_charge_requests', JSON.stringify(list.slice(0, 100)));
+      } catch (e) {}
+
+      if (btn) { btn.disabled = false; btn.textContent = '🏦 송금 완료 · 본사 충전 승인 요청'; }
+      if (document.getElementById('mDepositor')) document.getElementById('mDepositor').value = '';
       closeChargeModal();
+      renderRooms();
+
+      alert(`✅ [충전 승인 요청 접수 완료]\n\n• 대상: 방 ${reqPayload.roomNo}번 (${reqPayload.agentName})\n• 입금자명: ${depositor}\n• 신청 금액: ${amt.toLocaleString()}원 (${addedCount.toLocaleString()}건)\n\n본사(010-2286-4150)로 입금 확인 알림이 발송되었습니다.\n본사 입금 확인 및 승인 완료 시 해당 방 잔액이 자동 충전됩니다.`);
     }
 
-    // Global Recharge (팀 전체 일괄 충전 - 20원 기준)
-    function openGlobalRechargeModal() {
+    // Global Recharge (팀 전체 일괄 충전 - 본사 입금 확인 후 승인)
+    async function openGlobalRechargeModal() {
       syncHqBankDisplay();
       const cntStr = prompt('25개 방 각 팀원에게 일괄 충전할 SMS 문자 건수를 입력해 주세요 (건당 20원 VAT포함 · 45자 단문, 예: 1000):', '1000');
-      if (cntStr) {
-        const cnt = parseInt(cntStr, 10);
-        if (cnt > 0) {
-          const supplyPerRoom = cnt * 20;
-          const totalPayWon = Math.round(cnt * 25 * 20);
-          rooms.forEach(r => {
-            r.balance = (r.balance || 0) + supplyPerRoom;
-          });
-          saveRooms();
-          renderRooms();
+      if (!cntStr) return;
+      const cnt = parseInt(cntStr, 10);
+      if (!cnt || cnt <= 0) return;
 
-          try {
-            const allB = JSON.parse(localStorage.getItem('wooriaptcd_hq_all_branches') || '[]');
-            if (allB.length > 0) {
-              const targetB = allB.find(b => b.branch === settings.branch) || allB[0];
-              targetB.pushCount = (targetB.pushCount || 12000) + (cnt * 25);
-              localStorage.setItem('wooriaptcd_hq_all_branches', JSON.stringify(allB));
-            }
-          } catch(e) {}
-
-          alert(`⚡ 25명 팀원 각 방에 ${cnt.toLocaleString()}건씩 (총 ${(cnt*25).toLocaleString()}건 / 합계 ${totalPayWon.toLocaleString()}원, VAT포함) 일괄 충전 및 본사 정산 합산이 완료되었습니다!`);
-        }
+      const totalPayWon = Math.round(cnt * 25 * 20);
+      const depositor = prompt(`총 25개 방 일괄 충전 금액은 ${totalPayWon.toLocaleString()}원입니다.\n무통장 송금하신 입금자명을 입력해 주세요:`);
+      if (!depositor || !depositor.trim()) {
+        alert('입금자명을 입력하셔야 충전 승인 요청이 접수됩니다.');
+        return;
       }
+
+      const reqPayload = {
+        action: 'request',
+        id: 'chg_' + Date.now(),
+        company: settings.company || '우리아파트 안심보험',
+        branch: settings.branch || '지점',
+        team: settings.team || '팀',
+        roomNo: 0,
+        agentName: '25개 방 일괄',
+        depositor: depositor.trim(),
+        managerPhone: localStorage.getItem('wooriaptcd_logged_in') || '',
+        amount: totalPayWon,
+        count: cnt * 25
+      };
+
+      try {
+        await fetch('/api/charge-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqPayload)
+        });
+      } catch (e) {}
+
+      try {
+        const list = JSON.parse(localStorage.getItem('wooriaptcd_sms_charge_requests') || '[]');
+        list.unshift(Object.assign({}, reqPayload, {
+          createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          status: '충전대기(입금확인중)'
+        }));
+        localStorage.setItem('wooriaptcd_sms_charge_requests', JSON.stringify(list.slice(0, 100)));
+      } catch (e) {}
+
+      alert(`✅ [25개 방 일괄 충전 승인 요청 완료]\n\n• 입금자명: ${depositor.trim()}\n• 총 금액: ${totalPayWon.toLocaleString()}원 (방당 ${cnt.toLocaleString()}건 × 25명)\n\n본사(010-2286-4150) 입금 확인 및 승인 후 25개 방에 일괄 반영됩니다.`);
     }
 
     // 정보통신망법 준수: (광고) + 발신자 + 무료수신거부 080-952-4150 강제 자동 조합
@@ -1569,5 +1613,50 @@ ${finalLegalMsg}
     window.addEventListener('DOMContentLoaded', initTaxCertBanner);
 </script>
 
+<script>
+
+    async function syncApprovedCharges() {
+      try {
+        const applied = JSON.parse(localStorage.getItem('wooriaptcd_applied_charge_ids') || '[]');
+        let list = [];
+        try {
+          const res = await fetch('/api/charge-request');
+          const d = await res.json();
+          if (d && d.ok && Array.isArray(d.requests)) {
+            list = d.requests;
+            localStorage.setItem('wooriaptcd_sms_charge_requests', JSON.stringify(list));
+          }
+        } catch (e) {
+          list = JSON.parse(localStorage.getItem('wooriaptcd_sms_charge_requests') || '[]');
+        }
+
+        let changed = false;
+        list.forEach(req => {
+          if (req.status === '충전승인완료' && applied.indexOf(req.id) === -1) {
+            if (req.roomNo === 0) {
+              const perRoom = Math.round((req.amount || 0) / 25);
+              rooms.forEach(rm => { rm.balance = (rm.balance || 0) + perRoom; });
+              applied.push(req.id);
+              changed = true;
+            } else {
+              const rm = rooms.find(x => x.roomNo === req.roomNo);
+              if (rm) {
+                rm.balance = (rm.balance || 0) + (req.amount || 0);
+                applied.push(req.id);
+                changed = true;
+              }
+            }
+          }
+        });
+        if (changed) {
+          localStorage.setItem('wooriaptcd_applied_charge_ids', JSON.stringify(applied));
+          saveRooms();
+          renderRooms();
+        }
+      } catch (e) {}
+    }
+    syncApprovedCharges();
+
+</script>
 </body>
 </html>
