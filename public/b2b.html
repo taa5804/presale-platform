@@ -161,7 +161,10 @@
     /* 3-Step Order Flow (소속사 -> 지점 -> 팀) */
     .step-card { background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 18px; margin-bottom: 14px; transition: all 0.2s ease; }
     .step-card.active-step { background: #ffffff; border-color: #0052A4; box-shadow: 0 4px 14px rgba(0,82,164,0.08); }
-    .step-card.locked-step { opacity: 0.55; }
+    .step-card.locked-step { opacity: 1; background: #ffffff; border-color: #cbd5e1; }
+    .step-card .form-input, .step-card .form-select { background: #ffffff; border: 1.5px solid #94a3b8; color: #0f172a; }
+    .step-card .form-input::placeholder { color: #64748b; opacity: 1; }
+    .step-card .form-label { color: #0f172a; font-weight: 800; }
     .step-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
     .step-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 900; color: #091e42; }
     .step-num { background: #0052A4; color: #fff; font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
@@ -726,6 +729,130 @@
       };
     })();
   </script>
+
+
+<script>
+function unlockBranchStep(compName, skipFocus) {
+  var bBox = document.getElementById('stepBranchBox');
+  var s1 = document.getElementById('step1Status');
+  var s2 = document.getElementById('step2Status');
+  if (compName && compName.trim()) {
+    if (s1) { s1.textContent = '✅ 선택 완료: ' + compName.trim(); s1.className = 'step-status done'; }
+    if (bBox) { bBox.classList.remove('locked-step'); bBox.classList.add('active-step'); }
+    if (s2) { s2.textContent = '지점명 또는 영업소명을 입력하세요'; s2.className = 'step-status'; }
+    if (!skipFocus) {
+      var br = document.getElementById('oBranch');
+      if (br) { setTimeout(function(){ br.focus(); }, 60); }
+    }
+  } else {
+    if (s1) { s1.textContent = '아래에서 소속사를 눌러주세요'; s1.className = 'step-status'; }
+    if (bBox) { bBox.classList.add('locked-step'); bBox.classList.remove('active-step'); }
+    if (s2) { s2.textContent = '🔒 위에서 소속사를 먼저 선택하세요'; s2.className = 'step-status'; }
+  }
+}
+
+function selectOrderCompanyBtn(btn, val, skipFocus) {
+  var chips = document.querySelectorAll('#stepCompanyBox .comp-chip');
+  for (var i = 0; i < chips.length; i++) chips[i].classList.remove('selected');
+  if (btn) btn.classList.add('selected');
+
+  var inp = document.getElementById('oCompany');
+  var hint = document.getElementById('oCompanyProductsHint');
+  if (!inp) return;
+
+  if (val === '__CUSTOM__') {
+    inp.style.display = 'block';
+    inp.value = '';
+    if (!skipFocus) inp.focus();
+    if (hint) hint.style.display = 'none';
+    unlockBranchStep('', true);
+    return;
+  }
+
+  inp.style.display = 'none';
+  inp.value = val;
+  unlockBranchStep(val, skipFocus);
+
+  if (hint && val) {
+    var lifeList = ['삼성생명','한화생명','교보생명','신한라이프','NH농협생명','미래에셋생명','동양생명','흥국생명','KB라이프생명','DB생명'];
+    var gaList = ['어센틱금융그룹','프라임에셋','인카금융서비스','지에이코리아','글로벌금융판매','에이플러스에셋','토스인슈어런스','피플라이프','리치앤코','굿리치','에즈금융서비스','메타리치','엠금융서비스','한국보험금융','아너스금융서비스','밸류마크'];
+    hint.style.display = 'block';
+    if (lifeList.indexOf(val) !== -1) {
+      hint.style.background = '#ecfdf5'; hint.style.color = '#065f46'; hint.style.border = '1.5px solid #34d399';
+      hint.innerHTML = '💙 <b>' + val + ' (생명보험)</b> 맞춤 취급 품목: 종신/정기 · 암·3대질병 · 연금/노후 · 치매/간병 · 상속/증여 플랜';
+    } else if (gaList.indexOf(val) !== -1) {
+      hint.style.background = '#fffbeb'; hint.style.color = '#92400e'; hint.style.border = '1.5px solid #fbbf24';
+      hint.innerHTML = '🏢 <b>' + val + ' (대형 GA)</b> 맞춤 취급 품목: 생·손보 전 상품 비교설계 · 자동차/운전자 + 암/건강/연금/절세 통합';
+    } else {
+      hint.style.background = '#eff6ff'; hint.style.color = '#1e3a8a'; hint.style.border = '1.5px solid #60a5fa';
+      hint.innerHTML = '🛡️ <b>' + val + ' (손해보험)</b> 맞춤 취급 품목: 자동차보험 만기 · 운전자상해 · 실손 · 화재/배상 · 명절특약';
+    }
+  }
+}
+
+function onCustomCompanyInput(val) {
+  unlockBranchStep(val, true);
+}
+
+function onBranchStepInput(val) {
+  var tBox = document.getElementById('stepTeamBox');
+  var s2 = document.getElementById('step2Status');
+  var s3 = document.getElementById('step3Status');
+  if (val && val.trim()) {
+    if (s2) { s2.textContent = '✅ 입력됨: ' + val.trim(); s2.className = 'step-status done'; }
+    if (tBox) { tBox.classList.remove('locked-step'); tBox.classList.add('active-step'); }
+    if (s3) { s3.textContent = '팀명과 신청자 정보를 입력하세요'; s3.className = 'step-status'; }
+  } else {
+    if (s2) { s2.textContent = '지점명 또는 영업소명을 입력하세요'; s2.className = 'step-status'; }
+    if (tBox) { tBox.classList.add('locked-step'); tBox.classList.remove('active-step'); }
+    if (s3) { s3.textContent = '지점명 입력 후 팀명을 입력하세요'; s3.className = 'step-status'; }
+  }
+}
+
+function ensureCompanySelected() {
+  var comp = (document.getElementById('oCompany') || {}).value || '';
+  if (!comp.trim()) {
+    var s1 = document.getElementById('stepCompanyBox');
+    if (s1) s1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    alert('먼저 STEP 1에서 소속 보험사 또는 GA를 선택해 주세요.');
+    return false;
+  }
+  return true;
+}
+
+function ensureBranchSelected() {
+  if (!ensureCompanySelected()) return false;
+  var br = (document.getElementById('oBranch') || {}).value || '';
+  if (!br.trim()) {
+    var b = document.getElementById('oBranch');
+    if (b) b.focus();
+    return false;
+  }
+  return true;
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  try {
+    var params = new URLSearchParams(location.search);
+    var c = params.get('company');
+    if (c) {
+      var chips = document.querySelectorAll('#stepCompanyBox .comp-chip');
+      var matched = null;
+      for (var i = 0; i < chips.length; i++) {
+        if (chips[i].textContent.trim() === c.trim()) { matched = chips[i]; break; }
+      }
+      if (matched) {
+        selectOrderCompanyBtn(matched, c.trim(), true);
+      } else {
+        var customBtn = chips[chips.length - 1];
+        selectOrderCompanyBtn(customBtn, '__CUSTOM__', true);
+        var inp = document.getElementById('oCompany');
+        if (inp) { inp.value = c.trim(); onCustomCompanyInput(c.trim()); }
+      }
+    }
+  } catch (e) {}
+});
+</script>
 
 </body>
 </html>
