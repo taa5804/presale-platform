@@ -117,6 +117,7 @@
       </div>
       </div>
     <div class="top-btns">
+        <button type="button" onclick="var el=document.getElementById('roomsSection');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(0,82,164,0.28);">👥 25개 방 바로가기 ↓</button>
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
         <button onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
         <button onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 SMS 충전</button>
@@ -204,7 +205,7 @@
     <!-- 25 Team Member Rooms Section -->
     <div class="rooms-header">
       <div>
-        <h2 class="rooms-title">👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)</h2>
+        <h2 class="rooms-title" id="roomsSection">👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)</h2>
         <div class="rooms-sub">각 방마다 담당 설계사와 실물 QR 카드 번호(예: 1~100, 1001~1100)를 직접 입력하여 등록하고 누적 관리합니다.</div>
       </div>
       <div style="display:flex; gap:8px; flex-wrap:wrap;">
