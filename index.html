@@ -305,8 +305,48 @@
       <form onsubmit="handleOrder(event)">
         <div class="form-grid">
           <div>
-            <label class="form-label">소속 보험사명</label>
-            <input type="text" class="form-input" id="oCompany" placeholder="예: 현대해상, 삼성화재, DB손보, GA명" required>
+            <label class="form-label">소속 보험사 · GA 선택 <span style="font-size:11.5px; color:#0284c7;">(취급 품목 자동 맞춤)</span></label>
+            <select class="form-input" id="oCompanySelect" onchange="onSelectOrderCompany(this.value)" style="margin-bottom:6px;">
+              <option value="">-- 보험사 / GA를 선택하세요 --</option>
+              <optgroup label="🛡️ 손해보험사 (자동차·운전자·실손·화재)">
+                <option value="삼성화재">삼성화재</option>
+                <option value="DB손해보험">DB손해보험</option>
+                <option value="현대해상">현대해상</option>
+                <option value="KB손해보험">KB손해보험</option>
+                <option value="메리츠화재">메리츠화재</option>
+                <option value="한화손해보험">한화손해보험</option>
+                <option value="롯데손해보험">롯데손해보험</option>
+                <option value="흥국화재">흥국화재</option>
+                <option value="MG손해보험">MG손해보험</option>
+                <option value="캐롯손해보험">캐롯손해보험</option>
+              </optgroup>
+              <optgroup label="💙 생명보험사 (종신·암/건강·연금·치매·상속)">
+                <option value="삼성생명">삼성생명</option>
+                <option value="한화생명">한화생명</option>
+                <option value="교보생명">교보생명</option>
+                <option value="신한라이프">신한라이프</option>
+                <option value="NH농협생명">NH농협생명</option>
+                <option value="미래에셋생명">미래에셋생명</option>
+                <option value="동양생명">동양생명</option>
+                <option value="흥국생명">흥국생명</option>
+                <option value="KB라이프생명">KB라이프생명</option>
+                <option value="DB생명">DB생명</option>
+              </optgroup>
+              <optgroup label="🏢 대형 GA (생·손보 전 상품 비교 설계)">
+                <option value="어센틱금융그룹">어센틱금융그룹</option>
+                <option value="프라임에셋">프라임에셋</option>
+                <option value="인카금융서비스">인카금융서비스</option>
+                <option value="지에이코리아">지에이코리아</option>
+                <option value="글로벌금융판매">글로벌금융판매</option>
+                <option value="에이플러스에셋">에이플러스에셋</option>
+                <option value="토스인슈어런스">토스인슈어런스</option>
+                <option value="피플라이프">피플라이프</option>
+                <option value="리치앤코">리치앤코</option>
+              </optgroup>
+              <option value="__CUSTOM__">기타 (직접 입력)</option>
+            </select>
+            <input type="text" class="form-input" id="oCompany" placeholder="보험사 또는 GA명을 입력하세요" style="display:none;" required>
+            <div id="oCompanyProductsHint" style="display:none; margin-top:6px; padding:7px 10px; border-radius:8px; font-size:12px; font-weight:800;"></div>
           </div>
           <div>
             <label class="form-label">지점명 / 영업소</label>
@@ -375,24 +415,43 @@
         <a href="/car-privacy-guide" class="nav-btn">🛡️ 차량 전화번호 노출·스미싱 예방</a>
       </div>
       <div style="border-top:1px solid #e2e8f0; padding-top:18px;">
-        <div style="text-align:center; font-size:13.5px; font-weight:800; color:#475569; margin-bottom:12px;">주요 원수사 · 대형 GA 지점별 전용 판촉물 솔루션</div>
-        <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
-          <a href="/insure-samsung" class="nav-btn">삼성화재</a>
-          <a href="/insure-db" class="nav-btn">DB손해보험</a>
-          <a href="/insure-hyundai" class="nav-btn">현대해상</a>
-          <a href="/insure-kb" class="nav-btn">KB손해보험</a>
-          <a href="/insure-meritz" class="nav-btn">메리츠화재</a>
-          <a href="/insure-hanwha" class="nav-btn">한화손해보험</a>
-          <a href="/insure-samsunglife" class="nav-btn">삼성생명</a>
-          <a href="/insure-hanwhalife" class="nav-btn">한화생명</a>
-          <a href="/insure-kyobo" class="nav-btn">교보생명</a>
-          <a href="/insure-prime" class="nav-btn">프라임에셋</a>
-          <a href="/insure-inca" class="nav-btn">인카금융서비스</a>
-          <a href="/insure-gakorea" class="nav-btn">지에이코리아</a>
-          <a href="/insure-global" class="nav-btn">글로벌금융판매</a>
-          <a href="/insure-aplus" class="nav-btn">에이플러스에셋</a>
-          <a href="/insure-toss" class="nav-btn">토스인슈어런스</a>
-          <a href="/search" class="nav-btn nav-btn-primary">30대 보험사·GA 전체 보기 →</a>
+        <div style="text-align:center; font-size:14px; font-weight:900; color:#0f172a; margin-bottom:14px;">보험사 유형별 취급 품목 · 지점 전용 솔루션</div>
+        <div style="display:flex; flex-direction:column; gap:12px;">
+          <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:12px;">
+            <div style="font-size:12.5px; font-weight:900; color:#1d4ed8; margin-bottom:8px; text-align:center;">🛡️ 손해보험사 <span style="font-weight:700; color:#475569;">(취급: 자동차보험 · 운전자 · 실손 · 화재/배상 · 명절특약)</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
+              <a href="/insure-samsung" class="nav-btn">삼성화재</a>
+              <a href="/insure-db" class="nav-btn">DB손해보험</a>
+              <a href="/insure-hyundai" class="nav-btn">현대해상</a>
+              <a href="/insure-kb" class="nav-btn">KB손해보험</a>
+              <a href="/insure-meritz" class="nav-btn">메리츠화재</a>
+              <a href="/insure-hanwha" class="nav-btn">한화손해보험</a>
+            </div>
+          </div>
+          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:12px; padding:12px;">
+            <div style="font-size:12.5px; font-weight:900; color:#047857; margin-bottom:8px; text-align:center;">💙 생명보험사 <span style="font-weight:700; color:#475569;">(취급: 종신/정기 · 암/3대질병 · 연금/노후 · 치매/간병 · 상속)</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
+              <a href="/insure-samsunglife" class="nav-btn">삼성생명</a>
+              <a href="/insure-hanwhalife" class="nav-btn">한화생명</a>
+              <a href="/insure-kyobo" class="nav-btn">교보생명</a>
+              <a href="/search?q=%EC%8B%A0%ED%95%9C%EB%9D%BC%EC%9D%B4%ED%94%84" class="nav-btn">신한라이프</a>
+              <a href="/search?q=NH%EB%86%8D%ED%98%91%EC%83%9D%EB%AA%85" class="nav-btn">NH농협생명</a>
+              <a href="/search?q=%EB%AF%B8%EB%9E%98%EC%97%90%EC%85%8B%EC%83%9D%EB%AA%85" class="nav-btn">미래에셋생명</a>
+            </div>
+          </div>
+          <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:12px; padding:12px;">
+            <div style="font-size:12.5px; font-weight:900; color:#b45309; margin-bottom:8px; text-align:center;">🏢 대형 GA (법인보험대리점) <span style="font-weight:700; color:#475569;">(취급: 생·손보 전 상품 비교 · 자동차/운전자 + 암/건강/연금/절세)</span></div>
+            <div style="display:flex; flex-wrap:wrap; gap:7px; justify-content:center;">
+              <a href="/search?q=%EC%96%B4%EC%84%BC%ED%8B%B1%EA%B8%88%EC%9C%B5%EA%B7%B8%EB%A3%B9" class="nav-btn">어센틱금융그룹</a>
+              <a href="/insure-prime" class="nav-btn">프라임에셋</a>
+              <a href="/insure-inca" class="nav-btn">인카금융서비스</a>
+              <a href="/insure-gakorea" class="nav-btn">지에이코리아</a>
+              <a href="/insure-global" class="nav-btn">글로벌금융판매</a>
+              <a href="/insure-aplus" class="nav-btn">에이플러스에셋</a>
+              <a href="/insure-toss" class="nav-btn">토스인슈어런스</a>
+              <a href="/search" class="nav-btn nav-btn-primary">30대 보험사·GA 전체 보기 →</a>
+            </div>
+          </div>
         </div>
       </div>
       <div style="border-top:1px solid #e2e8f0; padding-top:16px; margin-top:16px;">
@@ -696,5 +755,44 @@
     })();
   </script>
 
+<script>
+function onSelectOrderCompany(val) {
+  var inp = document.getElementById('oCompany');
+  var hint = document.getElementById('oCompanyProductsHint');
+  if (!inp) return;
+  if (val === '__CUSTOM__') {
+    inp.style.display = 'block';
+    inp.value = '';
+    inp.focus();
+    if (hint) hint.style.display = 'none';
+    return;
+  }
+  inp.style.display = 'none';
+  inp.value = val;
+  if (!hint || !val) {
+    if (hint) hint.style.display = 'none';
+    return;
+  }
+  var lifeList = ['삼성생명','한화생명','교보생명','신한라이프','NH농협생명','미래에셋생명','동양생명','흥국생명','KB라이프생명','DB생명'];
+  var gaList = ['어센틱금융그룹','프라임에셋','인카금융서비스','지에이코리아','글로벌금융판매','에이플러스에셋','토스인슈어런스','피플라이프','리치앤코'];
+  hint.style.display = 'block';
+  if (lifeList.indexOf(val) !== -1) {
+    hint.style.background = '#ecfdf5';
+    hint.style.color = '#065f46';
+    hint.style.border = '1px solid #6ee7b7';
+    hint.textContent = '💙 생명보험사 맞춤 세팅: 종신·암/3대질병·연금·치매/간병·보장분석 전용 ERP & SMS 템플릿 자동 적용';
+  } else if (gaList.indexOf(val) !== -1) {
+    hint.style.background = '#fffbeb';
+    hint.style.color = '#92400e';
+    hint.style.border = '1px solid #fcd34d';
+    hint.textContent = '🏢 대형 GA 맞춤 세팅: 생·손보 전 상품(자동차/운전자 + 암/건강/연금/명절특약) 통합 ERP & SMS 템플릿 자동 적용';
+  } else {
+    hint.style.background = '#eff6ff';
+    hint.style.color = '#1e3a8a';
+    hint.style.border = '1px solid #93c5fd';
+    hint.textContent = '🛡️ 손해보험사 맞춤 세팅: 자동차만기·운전자·명절특약·접촉사고·누수화재 전용 ERP & SMS 템플릿 자동 적용';
+  }
+}
+</script>
 </body>
 </html>
