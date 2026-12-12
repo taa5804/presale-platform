@@ -1,8 +1,28 @@
 "use strict";
 
 const SITE_ORIGIN = "https://www.wooriaptcd.com";
-const LASTMOD = "2026-11-29";
+const BRAND_NAME = "우리아파트 안심보험";
+const LASTMOD = "2026-12-12";
 const INDEXNOW_KEY = "wooriaptcd2026indexnow884150key";
+
+const REGIONS = [
+  "서울특별시",
+  "경기도",
+  "인천광역시",
+  "부산광역시",
+  "대구광역시",
+  "대전광역시",
+  "광주광역시",
+  "울산광역시",
+  "강원특별자치도",
+  "충청북도",
+  "충청남도",
+  "전북특별자치도",
+  "전라남도",
+  "경상북도",
+  "경상남도",
+  "제주특별자치도",
+];
 
 const INSURERS = [
   { slug: "samsung", name: "삼성화재", group: "대형 손해보험사", accent: "#0052A4", flagship: "애니카 자동차보험·착한드라이브·운전자·가정화재", hook: "1위 손보사 브랜드 신뢰도로 아파트 앞유리 부착률과 자발적 QR 등록률이 최상위권입니다." },
@@ -64,6 +84,7 @@ const ROLE_BY_SLUG = Object.fromEntries(TEAM_ROLES.map(x => [x.slug, x]));
 
 const CORE_STATIC_PATHS = [
   "/",
+  "/directory",
   "/qr-parking-plate",
   "/insurance-promotional-gifts",
   "/mart-qr-parking",
@@ -76,6 +97,7 @@ const CORE_STATIC_PATHS = [
   "/landing",
   "/compare",
   ...INSURERS.map(i => `/insure-${i.slug}`),
+  ...REGIONS.map(r => `/region/${encodeURIComponent(r)}`),
 ];
 
 function escHtml(s) {
@@ -118,10 +140,30 @@ function numFmt(n) {
   return Number(n || 0).toLocaleString("ko-KR");
 }
 
+function fitText(str, maxLen) {
+  const s = String(str || "").replace(/\s+/g, " ").trim();
+  if (s.length <= maxLen) return s;
+  return s.slice(0, maxLen).replace(/[\s·|,\-]+$/g, "").trim();
+}
+
+function fitTitle(main, brand = BRAND_NAME, maxLen = 40) {
+  const suffix = ` | ${brand}`;
+  if ((main + suffix).length <= maxLen) return main + suffix;
+  const prefix = `${brand} · `;
+  if ((prefix + main).length <= maxLen) return prefix + main;
+  const avail = maxLen - prefix.length;
+  if (avail >= 8) {
+    return prefix + fitText(main, avail);
+  }
+  return fitText(main, maxLen);
+}
+
 module.exports = {
   SITE_ORIGIN,
+  BRAND_NAME,
   LASTMOD,
   INDEXNOW_KEY,
+  REGIONS,
   INSURERS,
   INSURER_BY_SLUG,
   INSURANCE_KINDS,
@@ -134,4 +176,6 @@ module.exports = {
   enc,
   shortRegion,
   numFmt,
+  fitText,
+  fitTitle,
 };

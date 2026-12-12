@@ -27,6 +27,14 @@
       "destination": "/api/cd-sitemap?name=:name"
     },
     {
+      "source": "/directory",
+      "destination": "/api/cd-directory"
+    },
+    {
+      "source": "/region/:region",
+      "destination": "/api/cd-directory?region=:region"
+    },
+    {
       "source": "/qr/:region/:city/:insurer",
       "destination": "/api/cd-page?mode=city-insurer&region=:region&city=:city&insurer=:insurer"
     },
@@ -134,7 +142,7 @@
   ],
   "crons": [
     {
-      "path": "/api/cd-sitemap?cron=indexnow&batch=1",
+      "path": "/api/cd-sitemap?cron=indexnow",
       "schedule": "0 0 * * *"
     }
   ]
