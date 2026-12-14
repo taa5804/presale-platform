@@ -264,7 +264,7 @@
       </p>
       <div class="demo-btns">
         <a href="#orderSection" class="btn-demo-main">지점 도입 신청 및 ERP 즉시 발급</a>
-        <a href="/manager?industry=auto&company=현대자동차&branch=강남대리점" onclick="var c=(document.getElementById('oCompany')||{}).value||'현대자동차';var b=(document.getElementById('oBranch')||{}).value||'강남대리점';this.href='/manager?industry=auto&company='+encodeURIComponent(c)+'&branch='+encodeURIComponent(b);" class="btn-demo-sub">👥 팀원 25개 방 ERP 체험</a>
+        <a href="/auto-manager?industry=auto&company=현대자동차&branch=강남대리점" onclick="var c=(document.getElementById('oCompany')||{}).value||'현대자동차';var b=(document.getElementById('oBranch')||{}).value||'강남대리점';this.href='/auto-manager?industry=auto&company='+encodeURIComponent(c)+'&branch='+encodeURIComponent(b);" class="btn-demo-sub">👥 팀원 25개 방 ERP 체험</a>
       </div>
     </section>
 
@@ -674,7 +674,7 @@
         }
       } catch(err) { console.error('LMS notify err:', err); }
 
-      window.location.href = '/manager?industry=auto&company=' + encodeURIComponent(comp) + '&branch=' + encodeURIComponent(branch);
+      window.location.href = '/auto-manager?industry=auto&company=' + encodeURIComponent(comp) + '&branch=' + encodeURIComponent(branch);
     }
 
     // Login Modal Handlers
@@ -764,7 +764,7 @@
       } else {
         localStorage.removeItem('wooriaptcd_erp_room');
       }
-      window.location.href = '/manager?industry=auto&company=' + encodeURIComponent(comp) + '&branch=' + encodeURIComponent(branch);
+      window.location.href = '/auto-manager?industry=auto&company=' + encodeURIComponent(comp) + '&branch=' + encodeURIComponent(branch);
     }
   </script>
 
