@@ -457,12 +457,19 @@
 
     // Load Settings
     const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-    const urlCompany = new URLSearchParams(location.search).get("company");
+    const _mParams = new URLSearchParams(location.search);
+    const urlCompany = _mParams.get("company");
+    const urlBranch = _mParams.get("branch");
+    const urlIndustry = _mParams.get("industry");
     let currentCompany = urlCompany || savedSettings.company || "현대해상";
-    let currentTeam = savedSettings.teamTitle || (currentCompany + " 지점·팀 관리자 ERP");
+    let currentBranch = urlBranch || savedSettings.branch || "";
+    let currentTeam = urlCompany
+      ? (urlCompany + (urlBranch ? " " + urlBranch : " 지점·팀") + " 관리자 ERP")
+      : (savedSettings.teamTitle || (currentCompany + " 지점·팀 관리자 ERP"));
 
     function detectInsurerCategory(comp) {
       const c = String(comp || "");
+      if (urlIndustry === "auto" || /현대자동차|기아자동차|제네시스|KG모빌리티|르노코리아|쉐보레|메르세데스|벤츠|BMW|아우디|볼보|렉서스|포르쉐|테슬라|장기렌트|리스|자동차/i.test(c)) return "auto";
       if (/생명|라이프|푸본|메트라이프|라이나|동양|흥국생명|교보|한화생명|삼성생명|NH농협생명|미래에셋/i.test(c)) return "life";
       if (/어센틱|프라임|인카|지에이|GA|글로벌금융|에이플러스|토스인슈|피플|리치|KFG|엠금융|유퍼스트|메가/i.test(c)) return "ga";
       return "nonlife";
@@ -470,8 +477,25 @@
 
     function getInsurerTemplates(comp, nm) {
       const cat = detectInsurerCategory(comp);
-      const tag = (nm || "담당FC").replace(/\s+/g, "");
+      const tag = (nm || "담당").replace(/\s+/g, "");
       const c = String(comp || "");
+
+      if (cat === "auto") {
+        const br = currentBranch ? currentBranch + " " : "";
+        return {
+          catLabel: "신차 영업점 · 25개 사원방",
+          top: [
+            { label: "[템플릿 1: 🚗 이달의 신차 판매조건·혜택]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n이달의 신차 특별 할인·무이자 할부 및 즉시출고 조건을 확인해 보세요.` },
+            { label: "[템플릿 2: 🔥 즉시출고 재고 특가 안내]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n인기 차종 즉시출고 한정 물량 안내드립니다. 빠른 시승·견적 상담 받아보세요.` },
+            { label: "[템플릿 3: 🎬 신차 출시 30초 영상·시승 예약]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n새롭게 출시된 신차 30초 공식 홍보영상 확인 후 전시장 시승 예약을 신청해 보세요.` }
+          ],
+          room: [
+            { key: "welcome", label: "[템플릿 1: 🚗 이달의 신차 혜택]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n차량 교체·신차 견적 문의 시 이달의 최대 프로모션 조건으로 안내해 드립니다.` },
+            { key: "promo", label: "[템플릿 2: 🔥 즉시출고 특가]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n금주 즉시출고 가능 차종 및 할부/리스 최저 견적을 1:1로 확인해 보세요.` },
+            { key: "video", label: "[템플릿 3: 🎬 신차 시승 예약]", text: `안녕하세요, ${c} ${br}${tag}입니다.\n전시장 시승 및 방문 상담 예약 주시면 친절히 모시겠습니다.` }
+          ]
+        };
+      }
 
       const BRAND_CFG = {
         "삼성화재": { auto: "삼성화재 애니카 자동차보험", drv: "삼성화재 착!한운전자", health: "삼성화재 마이헬스·실손", fire: "삼성화재 아파트 누수·화재" },
@@ -565,11 +589,22 @@
     }
 
     function renderCompanyAndTemplates() {
-      const info = getInsurerTemplates(currentCompany, "담당FC");
-      document.getElementById("companyTag").textContent = currentCompany + " · " + info.catLabel;
+      const cat = detectInsurerCategory(currentCompany);
+      const info = getInsurerTemplates(currentCompany, cat === "auto" ? "카마스터" : "담당FC");
+      document.getElementById("companyTag").textContent = currentCompany + (currentBranch ? " · " + currentBranch : " · " + info.catLabel);
       document.getElementById("teamTitle").textContent = currentTeam;
       const _tlp = document.getElementById("topLockedPrefix");
-      if (_tlp) _tlp.textContent = `(광고) [${currentCompany} 안심보험]`;
+      if (_tlp) _tlp.textContent = cat === "auto"
+        ? `(광고) [${currentCompany}${currentBranch ? " " + currentBranch : ""}]`
+        : `(광고) [${currentCompany} 안심보험]`;
+
+      if (cat === "auto") {
+        document.title = `${currentCompany} ${currentBranch || "영업점"} | 25개 방 관리자 ERP`;
+        var statLabels = document.querySelectorAll('.stat-label');
+        if (statLabels[3]) statLabels[3].textContent = '신차 시승·견적 상담 접수';
+        var statSubs = document.querySelectorAll('.stat-sub');
+        if (statSubs[3]) statSubs[3].textContent = '차량 시승 및 이달의 견적 요청';
+      }
 
       const topRow = document.getElementById("topTplRow");
       if (topRow) {
@@ -579,7 +614,7 @@
       }
       const topTextarea = document.getElementById("pushMsg");
       if (topTextarea && info.top[0]) {
-        topTextarea.value = info.top[0].text.slice(0, 45);
+        topTextarea.value = cat === "auto" ? info.top[0].text : info.top[0].text.slice(0, 45);
         if (typeof updatePushCharCount === "function") updatePushCharCount();
       }
     }
