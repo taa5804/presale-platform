@@ -148,7 +148,7 @@
       </div>
       <textarea class="msg-area" id="pushMsg" maxlength="500" oninput="updateCharCount()" style="height:82px;" placeholder="스마트폰 상단 알림창에 뜨는 짧은 안내 문구를 입력하세요."></textarea>
       <div class="msg-foot">
-        <span>🔒 꼬리말: <b>무료수신거부 080-952-4150</b></span>
+        <span>🔒 꼬리말: <b id="optOutFooterText">무료수신거부 080-952-4150</b></span>
         <span>알림 터치 시 아래 수신함으로 이동</span>
       </div>
 
@@ -161,9 +161,15 @@
         <textarea class="msg-area" id="inboxBodyMsg" maxlength="2000" oninput="updateInboxCharCount()" style="height:130px; border-radius:8px; border:1px solid #86efac;" placeholder="알림을 터치한 고객의 수신함 화면에 보여줄 상세 안내글(진료시간, 원장님 인사, 이벤트, 예약 안내 등)을 자유롭게 작성하세요."></textarea>
       </div>
 
-      <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-        <label style="font-size:12.5px; font-weight:800;">📱 발송 확인용 수신 번호(010):</label>
-        <input type="text" id="testPhone" class="inp" style="width:180px;" value="010-2286-4150" />
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:12.5px; font-weight:800;">📱 발송 확인용 수신 번호(010):</label>
+          <input type="text" id="testPhone" class="inp" style="width:170px;" value="010-2286-4150" />
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <label style="font-size:12.5px; font-weight:800;">🚫 병원 무료수신거부 번호:</label>
+          <input type="text" id="hospitalOptOutPhone" class="inp" style="width:170px;" value="080-952-4150" oninput="updateOptOutPhone(this.value)" placeholder="예: 080-000-0000" />
+        </div>
       </div>
 
       <div class="bottom-bar">
@@ -275,6 +281,9 @@
       document.getElementById("hospitalTypeSel").value = settings.company || "종합병원";
       document.getElementById("hospitalTitle").textContent = (settings.branch || settings.company) + " 관리자 ERP";
       document.getElementById("lockedPrefix").textContent = `(광고) [${settings.branch || settings.company}]`;
+      const optOut = settings.optOutPhone || "080-952-4150";
+      document.getElementById("hospitalOptOutPhone").value = optOut;
+      document.getElementById("optOutFooterText").textContent = "무료수신거부 " + optOut;
 
       const qrCnt = Number(settings.qrCount || 1000);
       const qrGrade = settings.qrGrade || "저급형";
@@ -360,6 +369,14 @@
         document.getElementById("pushVideoStatus").style.color = "#0284c7";
       }
     });
+
+    window.updateOptOutPhone = function(val) {
+      const v = (val || "").trim() || "080-952-4150";
+      settings.optOutPhone = v;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      const el = document.getElementById("optOutFooterText");
+      if (el) el.textContent = "무료수신거부 " + v;
+    };
 
     window.updateCharCount = function() {
       const len = (document.getElementById("pushMsg").value || "").length;
@@ -450,7 +467,7 @@
               phone: testPh,
               type: "LMS",
               subject: `[${settings.branch || settings.company}] ${modeName}`,
-              content: `(광고) [${settings.branch || settings.company}]\n${msg}\n무료수신거부 080-952-4150`
+              content: `(광고) [${settings.branch || settings.company}]\n${msg}\n무료수신거부 ${settings.optOutPhone || "080-952-4150"}`
             })
           });
         } catch (e) {}
