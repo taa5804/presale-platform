@@ -86,7 +86,7 @@
       <div class="kpi">
         <div class="lbl">보유 안심주차 QR (최소 1,000장)</div>
         <div class="val" id="kpiQr">1,000장</div>
-        <div class="sub" id="kpiQrGrade">저급형 400원 / 고급형 800원 (VAT 별도)</div>
+        <div class="sub" id="kpiQrGrade">일반형 400원 / 고급형 800원 (VAT 별도)</div>
       </div>
       <div class="kpi">
         <div class="lbl">누적 등록 내원 차주 DB</div>
@@ -316,7 +316,7 @@
       document.getElementById("optOutFooterText").textContent = "무료수신거부 " + optOut;
 
       const qrCnt = Number(settings.qrCount || 1000);
-      const qrGrade = settings.qrGrade || "저급형";
+      const qrGrade = settings.qrGrade || "일반형";
       const qrPrice = settings.qrUnitPrice || 400;
       document.getElementById("kpiQr").textContent = qrCnt.toLocaleString() + "장";
       document.getElementById("kpiQrGrade").textContent = `${qrGrade} ${qrPrice}원/장 (VAT 별도)`;
