@@ -193,12 +193,15 @@
     <div class="modal-box">
       <h3 style="font-size:17px; font-weight:900; color:#059669; margin-bottom:8px;">⚡ 병원 웹푸시 충전 요청</h3>
       <p style="font-size:12.5px; color:#475569; margin-bottom:12px;">웹푸시+수신함 <b>30원/건</b> · 웹푸시 동영상 <b>100원/건</b> (VAT 별도)</p>
-      <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;">충전 금액 선택</label>
-      <select id="chargeAmtSel" class="sel" style="margin-bottom:10px;">
-        <option value="100000">100,000원 충전 (수신함 3,333건 / 동영상 1,000건)</option>
-        <option value="300000">300,000원 충전 (수신함 10,000건 / 동영상 3,000건)</option>
-        <option value="500000">500,000원 충전 (수신함 16,666건 / 동영상 5,000건)</option>
+      <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;">충전 금액 선택 (VAT 10% 포함 실입금액)</label>
+      <select id="chargeAmtSel" class="sel" style="margin-bottom:8px;" onchange="updateChargeVatPreview()">
+        <option value="100000">110,000원 입금 (공급가 100,000원 + VAT 10% · 수신함 3,333건 / 동영상 1,000건)</option>
+        <option value="300000">330,000원 입금 (공급가 300,000원 + VAT 10% · 수신함 10,000건 / 동영상 3,000건)</option>
+        <option value="500000">550,000원 입금 (공급가 500,000원 + VAT 10% · 수신함 16,666건 / 동영상 5,000건)</option>
       </select>
+      <div id="chargeVatSummary" style="background:#f0fdf4; border:1px solid #86efac; border-radius:8px; padding:8px 10px; font-size:12.5px; font-weight:800; color:#065f46; margin-bottom:10px;">
+        실 입금 금액: 110,000원 (충전 공급가 100,000원 + VAT 10,000원)
+      </div>
       <label style="font-size:12px; font-weight:800; display:block; margin-bottom:4px;">입금자명 (병원명/원장명)</label>
       <input type="text" id="chargeDepositor" class="inp" style="margin-bottom:12px;" placeholder="예: 서울바른치과" />
       <div style="display:flex; gap:8px;">
@@ -341,8 +344,18 @@
     window.openChargeModal = function() { document.getElementById("chargeModal").classList.add("active"); };
     window.openTaxModal = function() { document.getElementById("taxModal").classList.add("active"); };
 
+    window.updateChargeVatPreview = function() {
+      const supply = Number(document.getElementById("chargeAmtSel").value || 100000);
+      const vat = Math.round(supply * 0.1);
+      const total = supply + vat;
+      const el = document.getElementById("chargeVatSummary");
+      if (el) el.textContent = `실 입금 금액: ${total.toLocaleString()}원 (충전 공급가 ${supply.toLocaleString()}원 + VAT ${vat.toLocaleString()}원)`;
+    };
+
     window.submitCharge = async function() {
       const amt = Number(document.getElementById("chargeAmtSel").value || 100000);
+      const vat = Math.round(amt * 0.1);
+      const totalPay = amt + vat;
       const depositor = (document.getElementById("chargeDepositor").value || "").trim();
       if (!depositor) { alert("입금자명을 입력해 주세요."); return; }
       const count = Math.round(amt / pushUnitPrice);
@@ -359,13 +372,13 @@
             agentName: pushUnitPrice === 100 ? "동영상웹푸시(100원)" : "수신함웹푸시(30원)",
             depositor,
             managerPhone: settings.managerPhone || "",
-            amount: amt,
+            amount: totalPay,
             count
           })
         });
       } catch (e) {}
       document.getElementById("chargeModal").classList.remove("active");
-      alert(`✅ 충전 승인 요청이 본사에 접수되었습니다!\n• 입금자명: ${depositor}\n• 신청금액: ${amt.toLocaleString()}원 (${count.toLocaleString()}건 기준)`);
+      alert(`✅ 충전 승인 요청이 본사에 접수되었습니다!\n• 입금자명: ${depositor}\n• 실 입금액: ${totalPay.toLocaleString()}원 (공급가 ${amt.toLocaleString()}원 + VAT ${vat.toLocaleString()}원)\n• 충전 건수: ${count.toLocaleString()}건 기준`);
     };
 
     window.saveTaxEmail = function() {
