@@ -172,6 +172,25 @@
         </div>
       </div>
 
+      <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 12px; margin-bottom:12px;">
+        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+          <span style="font-size:12.5px; font-weight:900; color:#0f172a;">🎯 발송 대상 구간 (최근순 기준):</span>
+          <label style="display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800; cursor:pointer;">
+            <input type="radio" name="rangeMode" value="all" checked onchange="updateCost()"> 전체 발송
+          </label>
+          <label style="display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800; cursor:pointer;">
+            <input type="radio" name="rangeMode" value="range" onchange="updateCost()"> 구간 선택
+          </label>
+          <input type="number" id="rangeStart" class="inp" style="width:80px; padding:6px 8px;" value="1" min="1" oninput="selectRangeMode()" />
+          <span style="font-weight:900;">~</span>
+          <input type="number" id="rangeEnd" class="inp" style="width:85px; padding:6px 8px;" value="500" min="1" oninput="selectRangeMode()" />
+          <span style="font-size:12px; color:#64748b; font-weight:700;">번</span>
+          <button type="button" class="tpl-btn" onclick="quickRange(1, 500)">1~500명</button>
+          <button type="button" class="tpl-btn" onclick="quickRange(501, 1000)">501~1,000명</button>
+          <button type="button" class="tpl-btn" onclick="setRangeAll()">전체</button>
+        </div>
+      </div>
+
       <div class="bottom-bar">
         <div style="font-size:13.5px;">
           발송 대상: <b id="targetCnt">0</b>명 × <b id="unitPriceLbl">30원</b> = 예상 차감 <b id="costLbl" style="color:#fde047;">0원</b> (VAT 별도)
@@ -190,6 +209,7 @@
         <table>
           <thead>
             <tr>
+              <th>순번</th>
               <th>등록일시</th>
               <th>구분</th>
               <th>차주 연락처</th>
@@ -198,7 +218,7 @@
             </tr>
           </thead>
           <tbody id="dbTableBody">
-            <tr><td colspan="5" style="text-align:center; color:#64748b; padding:24px;">아직 등록된 내원 차주 DB가 없습니다.</td></tr>
+            <tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">아직 등록된 내원 차주 DB가 없습니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -277,6 +297,19 @@
       ];
     }
 
+    function getSortedDb() {
+      return [...dbList].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+    }
+
+    function getTargetSlice() {
+      const sorted = getSortedDb();
+      const mode = (document.querySelector('input[name="rangeMode"]:checked') || {}).value || "all";
+      if (mode !== "range") return sorted;
+      const s = Math.max(1, parseInt(document.getElementById("rangeStart").value || "1", 10));
+      const e = Math.max(s, parseInt(document.getElementById("rangeEnd").value || "500", 10));
+      return sorted.slice(s - 1, e);
+    }
+
     function renderAll() {
       document.getElementById("hospitalTypeSel").value = settings.company || "종합병원";
       document.getElementById("hospitalTitle").textContent = (settings.branch || settings.company) + " 관리자 ERP";
@@ -308,11 +341,12 @@
       updateInboxCharCount();
       updateCost();
 
+      const sortedDb = getSortedDb();
       const tbody = document.getElementById("dbTableBody");
-      if (dbList.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#64748b; padding:24px;">아직 등록된 내원 차주 DB가 없습니다.</td></tr>';
+      if (sortedDb.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">아직 등록된 내원 차주 DB가 없습니다.</td></tr>';
       } else {
-        tbody.innerHTML = dbList.map(r => `<tr><td>${r.date||'-'}</td><td>${r.kind||'QR등록'}</td><td>${r.phone||'-'}</td><td>${r.carNo||'-'}</td><td>${r.status||'알림허용'}</td></tr>`).join("");
+        tbody.innerHTML = sortedDb.map((r, idx) => `<tr><td><b>${idx+1}</b></td><td>${r.date||'-'}</td><td>${r.kind||'QR등록'}</td><td>${r.phone||'-'}</td><td>${r.carNo||'-'}</td><td>${r.status||'알림허용'}</td></tr>`).join("");
       }
     }
 
@@ -388,8 +422,27 @@
       document.getElementById("inboxCharCount").textContent = len + " / 2,000자";
     };
 
+    window.selectRangeMode = function() {
+      const r = document.querySelector('input[name="rangeMode"][value="range"]');
+      if (r) r.checked = true;
+      updateCost();
+    };
+
+    window.quickRange = function(s, e) {
+      document.getElementById("rangeStart").value = s;
+      document.getElementById("rangeEnd").value = e;
+      selectRangeMode();
+    };
+
+    window.setRangeAll = function() {
+      const r = document.querySelector('input[name="rangeMode"][value="all"]');
+      if (r) r.checked = true;
+      updateCost();
+    };
+
     function updateCost() {
-      const cnt = dbList.length;
+      const targets = getTargetSlice();
+      const cnt = targets.length;
       document.getElementById("targetCnt").textContent = cnt;
       document.getElementById("costLbl").textContent = (cnt * pushUnitPrice).toLocaleString() + "원";
     }
@@ -448,6 +501,7 @@
       const inboxBody = (document.getElementById("inboxBodyMsg").value || "").trim();
       if (!msg) { alert("웹푸시 알림창 문구를 입력해 주세요."); return; }
       if (pushUnitPrice === 30 && !inboxBody) { alert("수신함 상세 페이지 글을 입력해 주세요."); return; }
+      const targets = getTargetSlice();
       const modeName = pushUnitPrice === 100 ? "웹푸시 동영상 방식(100원/건)" : "웹푸시+수신함 방식(30원/건)";
       const testPh = (document.getElementById("testPhone").value || "").replace(/\D/g, "");
       if (pushUnitPrice === 100) {
@@ -472,7 +526,7 @@
           });
         } catch (e) {}
       }
-      alert(`✅ [${modeName}] 발송 요청이 처리되었습니다!\n• 대상: ${dbList.length}명 (확인번호: ${testPh || '미입력'})`);
+      alert(`✅ [${modeName}] 발송 요청이 처리되었습니다!\n• 발송 대상: ${targets.length}명 (확인번호: ${testPh || '미입력'})`);
     };
 
     window.downloadDbExcel = function() {
