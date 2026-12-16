@@ -141,14 +141,24 @@
       <!-- 병원 맞춤 템플릿 -->
       <div class="tpl-row" id="tplRow"></div>
 
+      <!-- 1. 웹푸시 알림창 문구 -->
       <div class="msg-head">
-        <span>🔒 자동 고정 머리말: <b id="lockedPrefix">(광고) [종합병원 안심병원]</b></span>
+        <span>🔔 [1] 웹푸시 알림창 문구 (자동 머리말: <b id="lockedPrefix">(광고) [종합병원 안심병원]</b>)</span>
         <span id="charCount">0 / 500자</span>
       </div>
-      <textarea class="msg-area" id="pushMsg" maxlength="500" oninput="updateCharCount()"></textarea>
+      <textarea class="msg-area" id="pushMsg" maxlength="500" oninput="updateCharCount()" style="height:82px;" placeholder="스마트폰 상단 알림창에 뜨는 짧은 안내 문구를 입력하세요."></textarea>
       <div class="msg-foot">
-        <span>🔒 자동 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span>
-        <span>터치 시 병원 수신함/동영상 &amp; 예약 연결</span>
+        <span>🔒 꼬리말: <b>무료수신거부 080-952-4150</b></span>
+        <span>알림 터치 시 아래 수신함으로 이동</span>
+      </div>
+
+      <!-- 2. 수신함 상세 글 작성 공간 -->
+      <div id="inboxEditorBox" style="background:#f0fdf4; border:1.5px solid #34d399; border-radius:12px; padding:12px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-size:13px; font-weight:900; color:#065f46;">📩 [2] 수신함 상세 페이지 글 작성 공간 (터치 시 열리는 본문)</span>
+          <span id="inboxCharCount" style="font-size:12px; font-weight:800; color:#059669;">0 / 2,000자</span>
+        </div>
+        <textarea class="msg-area" id="inboxBodyMsg" maxlength="2000" oninput="updateInboxCharCount()" style="height:130px; border-radius:8px; border:1px solid #86efac;" placeholder="알림을 터치한 고객의 수신함 화면에 보여줄 상세 안내글(진료시간, 원장님 인사, 이벤트, 예약 안내 등)을 자유롭게 작성하세요."></textarea>
       </div>
 
       <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
@@ -241,10 +251,23 @@
 
     function getHospitalTemplates(type) {
       const c = type || "종합병원";
+      const bName = settings.branch || c;
       return [
-        { label: `🏥 ${c} 정기검진·예약 리콜`, text: `안녕하세요, ${settings.branch || c}입니다.\n정기검진 및 예약 일정을 편하게 확인하고 바로 접수해 보세요.` },
-        { label: `🎬 원장님 인사·병원 시설 30초 동영상`, text: `깨끗한 최신 장비와 원장님 직접 진료! ${settings.branch || c} 내부 투어 30초 영상을 확인하고 방문 예약해 보세요.` },
-        { label: `🌙 야간·주말 진료 및 주차 안내`, text: `평일 야간·토요일 진료 안내! 자차 방문 환자분을 위한 편리한 주차 및 빠른 예약 안내입니다.` }
+        {
+          label: `🏥 ${c} 정기검진·예약 리콜`,
+          text: `안녕하세요, ${bName}입니다. 정기검진 및 예약 일정을 확인해 보세요.`,
+          inbox: `[${bName} 정기검진 · 예약 안내]\n\n안녕하세요, ${bName}입니다.\n정기검진 및 진료 예약 시기가 되어 안내드립니다.\n\n• 진료과목: ${c}\n• 평일·주말 예약 상담 가능\n• 자차 내원 시 편리한 주차 지원\n\n아래 예약 버튼을 눌러 원하시는 날짜를 남겨주시면 빠르게 안내해 드리겠습니다.`
+        },
+        {
+          label: `🎬 원장님 인사·병원 시설 30초 동영상`,
+          text: `깨끗한 최신 장비와 원장님 직접 진료! ${bName} 30초 안내 영상을 확인하세요.`,
+          inbox: `[${bName} 원장님 인사 · 시설 안내]\n\n안녕하세요, ${bName}입니다.\n깨끗한 최신 진료 환경과 1:1 맞춤 진료를 영상으로 먼저 확인해 보세요.\n\n• 30초 병원 내부 투어 영상 확인\n• 비대면 사전 예약 시 대기시간 단축\n\n편하신 시간에 방문 예약을 접수해 주세요.`
+        },
+        {
+          label: `🌙 야간·주말 진료 및 주차 안내`,
+          text: `평일 야간·주말 진료 안내! ${bName} 빠른 예약 및 주차 안내입니다.`,
+          inbox: `[${bName} 야간 · 주말 진료 안내]\n\n바쁜 직장인·학생·가족분들을 위해 평일 야간 및 주말 진료를 운영합니다.\n\n• 자차 내원 환자 주차 지원\n• 대기 없는 사전 예약 접수 가능\n\n문의사항이 있으시면 언제든 예약을 남겨주세요.`
+        }
       ];
     }
 
@@ -269,7 +292,11 @@
       if (!document.getElementById("pushMsg").value.trim()) {
         document.getElementById("pushMsg").value = tpls[0].text;
       }
+      if (!document.getElementById("inboxBodyMsg").value.trim()) {
+        document.getElementById("inboxBodyMsg").value = tpls[0].inbox;
+      }
       updateCharCount();
+      updateInboxCharCount();
       updateCost();
 
       const tbody = document.getElementById("dbTableBody");
@@ -285,6 +312,7 @@
       localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
       const tpls = getHospitalTemplates(val);
       document.getElementById("pushMsg").value = tpls[0].text;
+      document.getElementById("inboxBodyMsg").value = tpls[0].inbox;
       renderAll();
     };
 
@@ -292,7 +320,9 @@
       const tpls = getHospitalTemplates(settings.company);
       if (tpls[idx]) {
         document.getElementById("pushMsg").value = tpls[idx].text;
+        document.getElementById("inboxBodyMsg").value = tpls[idx].inbox;
         updateCharCount();
+        updateInboxCharCount();
       }
     };
 
@@ -334,6 +364,11 @@
     window.updateCharCount = function() {
       const len = (document.getElementById("pushMsg").value || "").length;
       document.getElementById("charCount").textContent = len + " / 500자";
+    };
+
+    window.updateInboxCharCount = function() {
+      const len = (document.getElementById("inboxBodyMsg").value || "").length;
+      document.getElementById("inboxCharCount").textContent = len + " / 2,000자";
     };
 
     function updateCost() {
@@ -393,7 +428,9 @@
 
     window.sendHospitalPush = async function() {
       const msg = (document.getElementById("pushMsg").value || "").trim();
-      if (!msg) { alert("발송할 내용을 입력해 주세요."); return; }
+      const inboxBody = (document.getElementById("inboxBodyMsg").value || "").trim();
+      if (!msg) { alert("웹푸시 알림창 문구를 입력해 주세요."); return; }
+      if (pushUnitPrice === 30 && !inboxBody) { alert("수신함 상세 페이지 글을 입력해 주세요."); return; }
       const modeName = pushUnitPrice === 100 ? "웹푸시 동영상 방식(100원/건)" : "웹푸시+수신함 방식(30원/건)";
       const testPh = (document.getElementById("testPhone").value || "").replace(/\D/g, "");
       if (pushUnitPrice === 100) {
