@@ -174,7 +174,7 @@
 
       <div style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:10px; padding:10px 12px; margin-bottom:12px;">
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
-          <span style="font-size:12.5px; font-weight:900; color:#0f172a;">🎯 발송 대상 구간 (최근순 · 전체 <b id="rangeTotalDbCnt" style="color:#059669;">0명</b>):</span>
+          <span style="font-size:12.5px; font-weight:900; color:#0f172a;">🎯 발송 대상 구간 (최근순 · 전체 등록 <b id="rangeTotalDbCnt" style="color:#059669;">0명</b>):</span>
           <label style="display:inline-flex; align-items:center; gap:4px; font-size:12.5px; font-weight:800; cursor:pointer;">
             <input type="radio" name="rangeMode" value="all" checked onchange="updateCost()"> 전체 발송
           </label>
@@ -185,9 +185,6 @@
           <span style="font-weight:900;">~</span>
           <input type="number" id="rangeEnd" class="inp" style="width:85px; padding:6px 8px;" value="500" min="1" oninput="selectRangeMode()" />
           <span style="font-size:12px; color:#64748b; font-weight:700;">번</span>
-          <button type="button" class="tpl-btn" onclick="quickRange(1, 500)">1~500명</button>
-          <button type="button" class="tpl-btn" onclick="quickRange(501, 1000)">501~1,000명</button>
-          <button type="button" class="tpl-btn" onclick="setRangeAll()">전체</button>
         </div>
       </div>
 
