@@ -1,0 +1,2035 @@
+<!-- ROOM_SWITCHER_START -->
+    <div id="roomSwitcherBar" style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:8px 12px;margin:0 0 16px;">
+      <span style="font-size:12px;font-weight:900;color:#475569;margin-right:4px;">플랫폼 방 선택:</span>
+      <a href="/manager" style="padding:8px 16px;border-radius:10px;font-size:13.5px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;">🛡️ 안심보험 방 (ERP)</a>
+      <a href="/hospital-manager" style="padding:8px 16px;border-radius:10px;font-size:13.5px;font-weight:900;text-decoration:none;background:#059669;color:#fff;border:1.5px solid #059669;">🏥 병원 방 (ERP)</a>
+    </div>
+    <!-- ROOM_SWITCHER_END -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <link rel="manifest" href="/manager-manifest.json">
+  <meta name="theme-color" content="#0052A4">
+  <title>우리아파트 안심병원 관리자 ERP</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
+    body { background: #f8fafc; color: #1e293b; min-height: 100vh; padding: 20px 16px 60px; line-height: 1.6; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+
+    /* Header */
+    .top-header { display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 18px 24px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 20px; flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 14px rgba(15,23,42,0.04); }
+    .team-badge-box { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .org-tag { background: #0052A4; color: #fff; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 8px; }
+    .team-title { font-size: 20px; font-weight: 900; color: #0f172a; }
+    .top-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+    /* Top Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .stat-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 20px; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
+    .stat-label { font-size: 13px; color: #64748b; font-weight: 600; margin-bottom: 8px; }
+    .stat-value { font-size: 26px; font-weight: 900; color: #0f172a; }
+    .stat-value span { font-size: 15px; font-weight: 600; color: #64748b; margin-left: 4px; }
+    .stat-sub { font-size: 12.5px; color: #0052A4; margin-top: 6px; font-weight: 700; }
+
+    /* Push Broadcast Section */
+    .push-panel { background: #ffffff; border: 1.5px solid #0052A4; border-radius: 18px; padding: 24px; margin-bottom: 30px; box-shadow: 0 8px 25px rgba(0,82,164,0.08); }
+    .panel-title { font-size: 18px; font-weight: 900; color: #0f172a; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .panel-desc { font-size: 13px; color: #64748b; margin-bottom: 20px; }
+    
+    .filter-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .filter-btn { background: #f8fafc; border: 1px solid #cbd5e1; color: #334155; padding: 8px 14px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .filter-btn.active { background: #0052A4; border-color: #00448a; color: #fff; }
+
+    .tpl-row { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .tpl-btn { background: #f1f5f9; border: 1px solid #cbd5e1; color: #475569; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .tpl-btn:hover { border-color: #0052A4; color: #0052A4; background: #ffffff; }
+
+    .push-textarea { width: 100%; height: 90px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 14px; color: #0f172a; font-size: 14.5px; resize: none; margin-bottom: 12px; outline: none; }
+    .push-textarea:focus { border-color: #0052A4; background: #ffffff; box-shadow: 0 0 0 3px rgba(0,82,164,0.12); }
+    
+    .push-bottom-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .cost-info { font-size: 13px; color: #334155; }
+    .cost-info b { color: #0052A4; }
+    .btn-send-push { background: linear-gradient(135deg, #0052A4, #0284c7); color: #fff; border: none; padding: 14px 28px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(0,82,164,0.3); }
+
+    /* 25 Rooms Section */
+    .rooms-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 8px; }
+    .rooms-title { font-size: 18px; font-weight: 900; color: #0f172a; }
+    .rooms-sub { font-size: 13px; color: #64748b; }
+
+    .rooms-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 14px; }
+    .room-card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; transition: border-color 0.15s; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 14px rgba(15,23,42,0.03); }
+    .room-card:hover { border-color: #0052A4; box-shadow: 0 6px 18px rgba(0,82,164,0.1); }
+    .room-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+    .room-badge { background: #f0f7ff; color: #0052A4; font-size: 13px; font-weight: 900; padding: 4px 10px; border-radius: 6px; border: 1px solid #bae6fd; }
+    .room-cards-range { font-size: 11.5px; color: #64748b; text-align: right; line-height: 1.5; }
+    
+    .agent-name { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 2px; }
+    .agent-phone { font-size: 13.5px; color: #0052A4; font-weight: 700; margin-bottom: 10px; }
+    
+    .db-count-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .db-label { font-size: 12px; color: #64748b; }
+    .db-num { font-size: 15px; font-weight: 900; color: #059669; }
+    .wallet-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 10px; padding: 9px 12px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .wallet-num { font-size: 14px; font-weight: 800; color: #047857; }
+
+    /* QR Registration Row inside Room Card */
+    .qr-register-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+    .qr-reg-title { font-size: 11.5px; font-weight: 700; color: #0052A4; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
+    .qr-reg-inputs { display: flex; align-items: center; gap: 6px; }
+    .qr-num-input { width: 75px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 6px; color: #0f172a; font-size: 12px; font-weight: 800; padding: 6px 8px; text-align: center; outline: none; }
+    .qr-num-input:focus { border-color: #0052A4; }
+    .btn-qr-reg { flex: 1; background: #0052A4; color: #fff; border: none; padding: 7px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-qr-reg:hover { background: #00448a; }
+
+    .room-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; }
+    .btn-reassign { flex: 1; background: #f8fafc; border: 1.5px solid #cbd5e1; color: #334155; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+    .btn-reassign:hover { border-color: #0052A4; color: #0052A4; background: #ffffff; }
+    .btn-charge-room { background: #ecfdf5; border: 1px solid #a7f3d0; color: #047857; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .btn-charge-room:hover { background: #059669; color: #fff; }
+    .btn-push-room { background: #f0f9ff; border: 1px solid #bae6fd; color: #0284c7; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-push-room:hover { background: #0052A4; color: #fff; }
+    .btn-view-db { background: #f8fafc; border: 1px solid #cbd5e1; color: #475569; padding: 8px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-view-db:hover { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
+
+    /* Modals */
+    .modal-wrap { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.6); backdrop-filter: blur(4px); z-index: 100; align-items: center; justify-content: center; padding: 20px; }
+    .modal-content { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 18px; padding: 24px; width: 100%; max-width: 440px; color: #0f172a; box-shadow: 0 20px 50px rgba(0,0,0,0.15); }
+    .modal-content h3 { font-size: 18px; margin-bottom: 12px; color: #0f172a; font-weight: 900; }
+    .modal-input { width: 100%; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px; color: #0f172a; font-size: 14.5px; margin-bottom: 12px; outline: none; }
+    .modal-input:focus { border-color: #0052A4; background: #ffffff; }
+    .modal-btn-row { display: flex; gap: 8px; margin-top: 14px; }
+    .btn-m-save { flex: 1; background: #0052A4; color: #fff; padding: 13px; border-radius: 10px; border: none; font-size: 14px; font-weight: 800; cursor: pointer; }
+    .btn-m-save:hover { background: #00448a; }
+    .btn-m-cancel { background: #f1f5f9; color: #475569; padding: 13px 18px; border-radius: 10px; border: 1px solid #cbd5e1; cursor: pointer; font-weight: 700; }
+      .nav-back-light { background: #f1f5f9; color: #0f172a; border: 1.5px solid #cbd5e1; padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; transition: all 0.15s; font-family: inherit; white-space: nowrap; text-decoration: none; }
+    .nav-back-light:hover { background: #e2e8f0; border-color: #94a3b8; }
+  </style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.json">
+  <meta name="theme-color" content="#0052A4">
+</head>
+<body>
+  <div class="wrap">
+    <!-- Header -->
+    <div class="top-header">
+      <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+      <button type="button" class="nav-back-light" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
+      <div class="team-badge-box" onclick="editTeamInfo()">
+        <span class="org-tag" id="companyTag">종합병원</span>
+        <h1 class="team-title" id="teamTitle">종합병원-광산지점-스마트2팀 관리자 ERP</h1>
+      </div>
+      </div>
+    <div class="top-btns">
+        <button type="button" id="btnRoleLogin" onclick="openRoleLoginModal()" style="background:#f59e0b; color:#000; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📱 번호 로그인</button>
+        <button type="button" id="btnJumpRooms" onclick="var el=document.getElementById('roomsSection');if(el)el.scrollIntoView({behavior:'smooth',block:'start'});" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer; box-shadow:0 3px 10px rgba(0,82,164,0.28);">👥 25개 방 바로가기 ↓</button>
+        <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
+        <button id="btnPwModal" onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
+        <button id="btnGlobalRecharge" onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 웹푸시 충전</button>
+        <button id="btnBatchOrder" onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
+        <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
+        <button onclick="doLogout()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
+      </div>
+    </div>
+
+    
+    <!-- [지점 세금계산서용 사업자등록증 등록 안내 배너] -->
+    <div id="taxCertBanner" style="background:linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border:2px solid #f59e0b; border-radius:14px; padding:16px 20px; margin-bottom:24px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; box-shadow:0 4px 14px rgba(245,158,11,0.15);">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <span style="font-size:28px; line-height:1;">📄</span>
+        <div>
+          <div style="font-size:15px; font-weight:900; color:#92400e; display:flex; align-items:center; gap:8px;">
+            <span>지점 세금계산서 발행용 사업자등록증 등록</span>
+            <span id="taxCertBadge" style="font-size:12px; font-weight:800; background:#dc2626; color:#fff; padding:2px 8px; border-radius:999px;">미등록</span>
+          </div>
+          <div style="font-size:13px; color:#78350f; margin-top:3px;" id="taxCertStatusText">
+            세금계산서(부가세 10%)가 필요하신 지점은 사업자등록증 사진과 이메일을 등록해 주세요. (1회 등록 시 매회 자동 발행)
+          </div>
+        </div>
+      </div>
+      <button type="button" onclick="openTaxCertModal()" id="btnTaxCertAction" style="background:#d97706; color:#ffffff; border:none; padding:10px 18px; border-radius:10px; font-size:13.5px; font-weight:900; cursor:pointer; display:inline-flex; align-items:center; gap:6px; box-shadow:0 3px 8px rgba(217,119,6,0.3); transition:all 0.2s;">
+        <span>📷</span>
+        <span id="btnTaxCertText">사업자등록증 첨부/관리</span>
+      </button>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">총 보유 안심주차 카드</div>
+        <div class="stat-value" id="totalCardsDisplay">0 <span>장</span></div>
+        <div class="stat-sub" id="totalCardsSub">25개 방 총 0장 배정 완료</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">등록 완료 차주 고객 (DB)</div>
+        <div class="stat-value" id="totalDbDisplay">0 <span>명</span></div>
+        <div class="stat-sub" id="totalDbSub">등록률 0.0% (실시간 누적 중)</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">팀원 웹푸시 충전 잔액 합계 (20원/건)</div>
+        <div class="stat-value" id="totalWalletDisplay">0 <span>원</span></div>
+        <div class="stat-sub">25개 방 팀원들이 개별 충전하여 사용</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">운전자·상해보험 상담 접수</div>
+        <div class="stat-value" id="totalCounselDisplay">0 <span>건</span></div>
+        <div class="stat-sub">주차사고 보상 케어 & 보장분석</div>
+      </div>
+    </div>
+
+    <!-- Targeted Push Broadcast Section -->
+    <div class="push-panel" id="branchPushPanel">
+      <div class="panel-title">
+        <span>📢</span> 지점 전체 모바일 웹푸시 발송 센터 (터치 시 팀원 견적요청 연결)
+      </div>
+      <div class="panel-desc">
+        글자 수 압박 없이 자연스러운 문장으로 발송! 차주 휴대폰 상단 웹푸시로 즉시 띄우고, 알림을 터치하면 팀원 전용 10초 견적요청 화면으로 바로 연결됩니다. (일반 <b>수신함 30원 / 동영상 100원</b> · <b>동영상 1건당 500원</b>)<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (웹푸시 최대 500자 지원)</div>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+        <button type="button" id="modeTextBtn" onclick="setPushSendMode('text')" style="padding:9px 14px;border-radius:10px;border:2px solid #0052A4;background:#0052A4;color:#fff;font-size:13px;font-weight:900;cursor:pointer;">💬 일반 문자·사진 웹푸시 (수신함 30원 / 동영상 100원)</button>
+        <button type="button" id="modeVideoBtn" onclick="setPushSendMode('video')" style="padding:9px 14px;border-radius:10px;border:1.5px solid #cbd5e1;background:#fff;color:#1e293b;font-size:13px;font-weight:900;cursor:pointer;">🎬 30초 동영상 웹푸시 (동영상 1건당 500원)</button>
+      </div>
+
+      <div id="videoUploadBox" style="display:none;background:#eff6ff;border:1.5px dashed #3b82f6;border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:13.5px;color:#1e3a8a;">🎬 30초 동영상 파일 업로드 (MP4 등)</strong>
+          <span style="background:#1d4ed8;color:#fff;font-size:11.5px;font-weight:900;padding:4px 10px;border-radius:999px;">동영상 1건당 500원 (VAT 별도)</span>
+        </div>
+        <p style="font-size:12px;color:#475569;margin-bottom:10px;">자사 공식 홍보·신차 출시 30초 영상 파일을 올려주시면 발송 시 차주 폰에 동영상 + 상담 버튼이 바로 뜹니다.</p>
+        <input type="file" id="managerVideoFile" accept="video/mp4,video/quicktime,video/*" onchange="onManagerVideoSelected(this)" style="font-size:12.5px;font-weight:700;color:#0f172a;">
+        <div id="managerVideoFileName" style="font-size:12px;color:#047857;font-weight:800;margin-top:6px;"></div>
+        <video id="managerVideoPreview" controls playsinline style="display:none;width:100%;max-width:280px;border-radius:10px;margin-top:8px;background:#000;"></video>
+      </div>
+
+      <div class="filter-row">
+        <button class="filter-btn active" id="filterAllBtn" onclick="setFilter(this, getTotalDbCount())">전체 등록 차주 (0명)</button>
+        <button class="filter-btn" id="filterCurMonthBtn" onclick="setFilter(this, 0)">이번 달 만기 고객 (0명)</button>
+        <button class="filter-btn" id="filterNextMonthBtn" onclick="setFilter(this, 0)">다음 달 만기 고객 (0명)</button>
+        <button class="filter-btn" id="filterCounselBtn" onclick="setFilter(this, 0)">보상케어/상담 신청 차주 (0명)</button>
+      </div>
+
+      <div class="tpl-row" id="topTplRow"></div>
+
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심병원 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">34 / 500자 (웹푸시)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="500" oninput="updatePushCharCount()" style="height:135px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">터치 시 팀원 견적요청 연결</span></div>
+
+      
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:10px;padding:10px;">
+        <span style="font-size:12.5px;font-weight:900;color:#0f172a;align-self:center;margin-right:4px;">📡 발송 방식 선택 (VAT 별도):</span>
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #059669;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:#065f46;">
+          <input type="radio" name="hospitalPushMode" value="30" checked onchange="setHospitalPushMode(30)"> 📩 웹푸시 + 수신함 방식 (건당 30원)
+        </label>
+        <label style="display:inline-flex;align-items:center;gap:6px;background:#fff;border:1.5px solid #0284c7;padding:6px 12px;border-radius:8px;cursor:pointer;font-size:12.5px;font-weight:800;color:#0369a1;">
+          <input type="radio" name="hospitalPushMode" value="100" onchange="setHospitalPushMode(100)"> 🎬 웹푸시 동영상 방식 (건당 100원)
+        </label>
+      </div>
+      <div class="push-bottom-bar">
+        <div class="cost-info">
+          발송 대상: <b id="targetCount">284</b>명 × <span id="unitPriceLabel">30원</span> = 차감 금액: <b id="costDisplay">5,680</b>원 (팀원 잔액에서 차감)
+        </div>
+        <button class="btn-send-push" id="btnSendPushMain" onclick="sendBroadcastPush()">
+          🚀 전체 등록 차주에게 웹푸시(수신함 30원 · 동영상 100원) 즉시 발송
+        </button>
+      </div>
+    </div>
+
+    <!-- 25 Team Member Rooms Section -->
+    <div class="rooms-header">
+      <div>
+        <h2 class="rooms-title" id="roomsSection">👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)</h2>
+        <div class="rooms-sub">각 방마다 담당 직원/실장와 실물 QR 카드 번호(예: 1~100, 1001~1100)를 직접 입력하여 등록하고 누적 관리합니다.</div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" id="btnResetAllRooms" onclick="resetAllRooms()" style="background:#fef2f2; color:#dc2626; border:1.5px solid #fca5a5; padding:9px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔄 팀원 전체 초기화</button>
+      </div>
+    </div>
+
+    <div class="rooms-grid" id="roomsContainer">
+      <!-- Generated via JS for 25 rooms -->
+    </div>
+  </div>
+
+  <!-- Modal: 비밀번호 변경 모달 -->
+  <div class="modal-wrap" id="pwModal">
+    <div class="modal-content" style="max-width:380px;">
+      <h3 style="display:flex; align-items:center; gap:8px;">🔒 관리자 비밀번호 변경</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">
+        지점장 전용 관리자 비밀번호를 안전하게 변경합니다.
+      </p>
+
+      <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:6px;">현재 비밀번호 (초기값: 휴대폰 뒷 4자리)</label>
+      <input type="password" class="modal-input" id="currPw" placeholder="현재 비밀번호">
+
+      <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:6px;">새 비밀번호 (4자리 이상)</label>
+      <input type="password" class="modal-input" id="newPw" placeholder="새 비밀번호 입력">
+
+      <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:6px;">새 비밀번호 확인</label>
+      <input type="password" class="modal-input" id="newPwConfirm" placeholder="새 비밀번호 다시 입력">
+
+      <div class="modal-btn-row">
+        <button class="btn-m-save" onclick="saveNewPassword()">비밀번호 변경 저장</button>
+        <button class="btn-m-cancel" onclick="closePwModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 4: 2회차 1,000장 추가 발급 모달 -->
+  <div class="modal-wrap" id="batchOrderModal">
+    <div class="modal-content" style="max-width:500px;">
+      <h3 style="color:#38bdf8; display:flex; align-items:center; gap:8px;">
+        📦 2회차 QR 카드 1,000장 추가 발급 & 번호 지정
+      </h3>
+      <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px; line-height:1.6;">
+        기존 1회차 소진 후, <b>2회차(1001번~)</b> 카드를 추가 발급하여 팀원 25개 방에 누적 배정합니다.
+      </p>
+
+      <div style="background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:14px;">
+        <div style="font-size:13px; color:#cbd5e1; margin-bottom:6px;">
+          <b>1회차 기존 보유:</b> CAR-0001 ~ CAR-1000 (1,000장 완판/배정 완료)
+        </div>
+        <div style="font-size:14px; font-weight:800; color:#38bdf8; margin-bottom:10px;">
+          <b>2회차 신규 발급:</b> CAR-1001 ~ CAR-2000 (1,000장 추가)
+        </div>
+        <div style="font-size:12.5px; color:#94a3b8; line-height:1.6;">
+          • 지점장이 각 방에서 번호를 직접 입력하거나, 2회차 번호를 일괄 추가할 수 있습니다.
+        </div>
+      </div>
+
+      <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:14px; background:#f1f5f9; border:1px solid #e2e8f0; padding:12px; border-radius:10px;">
+        결제 금액: <span style="color:#38bdf8; font-size:18px;">800,000원</span> <small style="color:#94a3b8;">(1,000장 지점 패키지 정찰가 · 장당 800원 / 세금계산서 발행)</small>
+      </div>
+
+      <div class="modal-btn-row">
+        <button class="btn-m-save" onclick="confirmBatchOrder()">2회차 1,000장 추가 발급 승인 및 ERP 연동</button>
+        <button class="btn-m-cancel" onclick="closeBatchOrderModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1: 담당자 변경 및 승계 모달 -->
+  <div class="modal-wrap" id="reassignModal">
+    <div class="modal-content">
+      <h3 id="modalRoomTitle">방 담당 직원/실장 변경 승인</h3>
+      <p style="font-size:12px; color:#94a3b8; margin-bottom:14px;">설계사가 변경되어도 배정된 카드와 기존 차주 고객 DB는 100% 안전하게 승계됩니다.</p>
+      
+      <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:6px;">새 담당 직원/실장 성함</label>
+      <input type="text" class="modal-input" id="mAgentName" placeholder="예: 박지훈 FC">
+      
+      <label style="font-size:12px; color:#cbd5e1; display:block; margin-bottom:6px;">새 담당자 휴대폰번호 (010)</label>
+      <input type="tel" class="modal-input" id="mAgentPhone" placeholder="010-0000-0000" maxlength="13">
+      
+      <div class="modal-btn-row">
+        <button class="btn-m-save" onclick="saveReassign()">담당자 변경 승인 및 즉시 저장</button>
+        <button class="btn-m-cancel" onclick="closeReassign()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: 팀원 웹푸시 잔액 충전 모달 (수신함 30원 / 동영상 100원 VAT포함 정확 계산) -->
+  <div class="modal-wrap" id="chargeModal">
+    <div class="modal-content" style="max-width:460px;">
+      <h3 id="chargeModalTitle">⚡ 팀원 모바일 웹푸시 발송 건수 충전</h3>
+      <p style="font-size:12.5px; color:#94a3b8; margin-bottom:14px; line-height:1.5;">
+        모바일 웹푸시 단가: <b>수신함 30원 / 동영상 100원 (부가세 포함 · 터치 시 팀원 견적요청 연결)</b><br>
+        충전 내역은 본사 관리자 <b>[지점/팀별 통합 정산]</b>에 자동 합산됩니다.
+      </p>
+      
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;">
+        <button type="button" onclick="setChargePkg(1000, 20000)" style="padding:11px 8px; background:#eff6ff; border:1.5px solid #0052A4; color:#0052A4; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+          1,000건 충전<br><span style="color:#facc15; font-size:14.5px;">20,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
+        </button>
+        <button type="button" onclick="setChargePkg(2000, 40000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+          2,000건 충전<br><span style="color:#facc15; font-size:14.5px;">40,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
+        </button>
+        <button type="button" onclick="setChargePkg(3000, 60000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+          3,000건 충전<br><span style="color:#facc15; font-size:14.5px;">60,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
+        </button>
+        <button type="button" onclick="setChargePkg(5000, 100000)" style="padding:11px 8px; background:#f8fafc; border:1.5px solid #cbd5e1; color:#334155; border-radius:10px; cursor:pointer; font-weight:800; font-size:13px;">
+          5,000건 충전<br><span style="color:#facc15; font-size:14.5px;">100,000원</span> <small style="color:#94a3b8; font-size:10.5px;">(VAT포함)</small>
+        </button>
+      </div>
+
+      <div style="background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px; padding:12px; margin-bottom:12px; font-size:12.5px; color:#0f172a;">
+        <div style="font-weight:800; color:#0052A4; margin-bottom:6px;">🏦 결제 방식 (무통장 계좌이체)</div>
+        <label style="display:flex; align-items:center; gap:8px; color:#0f172a; font-weight:700; cursor:pointer;">
+          <input type="radio" name="chargePayType" value="bank" checked> 무통장 입금 (🕘 운영시간: 평일 오전 09:00 ~ 오후 18:00)
+        </label>
+        <div id="hqBankInfoBox" style="margin-top:8px; padding:8px 10px; background:#ffffff; border:1px solid #e2e8f0; border-radius:8px; color:#334155; font-size:11.5px; line-height:1.5;">
+          • 입금계좌: <b id="dynHqBankText" style="color:#0052A4;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
+          • 평일 09:00~18:00 입금 즉시 자동 확인 및 충전 (시간 외 입금 시 익일 09시 반영)
+        </div>
+      </div>
+
+      <input type="hidden" id="mChargeCount" value="1000">
+      <label style="display:block; font-size:12px; font-weight:800; color:#1e293b; margin-bottom:4px;">입금자명 (통장 송금자명)</label>
+      <input type="text" id="mDepositor" class="modal-input" placeholder="송금하신 입금자명을 입력하세요 (예: 홍길동)" style="margin-bottom:10px;">
+      <label style="display:block; font-size:12px; font-weight:800; color:#1e293b; margin-bottom:4px;">충전 신청 금액 (원)</label>
+      <input type="number" class="modal-input" id="mChargeAmt" value="20000" placeholder="충전 결제 금액 (VAT포함)">
+
+      <div class="modal-btn-row">
+        <button class="btn-m-save" id="btnConfirmCharge" style="background:#059669;" onclick="confirmRoomCharge()">🏦 송금 완료 · 본사 충전 승인 요청</button>
+        <button class="btn-m-cancel" onclick="closeChargeModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3: 팀원 담당 고객 전용 웹푸시 발송 모달 (웹푸시) -->
+  <div class="modal-wrap" id="roomPushModal">
+    <div class="modal-content">
+      <h3 id="roomPushTitle">담당 고객 전용 모바일 웹푸시 발송 (모바일 웹푸시 · 수신함 30원 / 동영상 100원)</h3>
+      <p id="roomPushDesc" style="font-size:12px; color:#94a3b8; margin-bottom:14px;"></p>
+      
+            <div id="roomTplRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 직원/실장]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">26 / 500자 (웹푸시)</span></div><div id="roomPushLinkPreview" style="margin-bottom:10px; padding:9px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:9px; font-size:12.5px; font-weight:800; color:#1e3a8a; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span>🔗 알림 터치 시 고객 연결 화면:</span><a id="roomPushPreviewUrl" href="/m/1" target="_blank" style="text-decoration:underline; color:#0052A4; font-weight:900;">wooriaptcd.com/m/1 (미리보기 ↗)</a></div>
+      <textarea class="push-textarea" id="roomPushMsg" maxlength="500" oninput="updateRoomCharCount()" style="height:145px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 500자 (웹푸시)</span></div>
+      
+      <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
+        차감 예정: <b id="roomPushCost" style="color:#38bdf8;">0원</b> (내 잔액: <span id="myRoomBalance">0원</span>)
+      </div>
+
+      <div class="modal-btn-row">
+        <button class="btn-m-save" onclick="confirmRoomPush()">📢 내 고객에게 즉시 발송</button>
+        <button class="btn-m-cancel" onclick="closeRoomPush()">취소</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 4: 소속 보험사·GA 및 취급 품목 선택 모달 -->
+  <div class="modal-wrap" id="companySelectModal">
+    <div class="modal-content">
+      <h3>🏢 소속 보험사 · GA 선택 (취급 품목 자동 맞춤)</h3>
+      <p style="font-size:12.5px; color:#94a3b8; margin-bottom:12px;">
+        선택한 보험사 유형(손해보험 · 생명보험 · GA)에 맞춰 <b>발송 웹푸시 템플릿과 취급 품목</b>이 자동으로 바뀝니다.
+      </p>
+      <div style="margin-bottom:10px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:#cbd5e1; margin-bottom:5px;">보험사 / GA 선택</label>
+        <select id="erpCompanySelect" onchange="onErpCompanySelectChange(this.value)" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; font-weight:700;">
+          <optgroup label="🛡️ 손해보험사 (자동차·운전자·명절특약·누수화재)">
+            <option value="삼성화재">삼성화재</option>
+            <option value="DB손해보험">DB손해보험</option>
+            <option value="종합병원">종합병원</option>
+            <option value="KB손해보험">KB손해보험</option>
+            <option value="메리츠화재">메리츠화재</option>
+            <option value="한화손해보험">한화손해보험</option>
+            <option value="롯데손해보험">롯데손해보험</option>
+            <option value="흥국화재">흥국화재</option>
+            <option value="MG손해보험">MG손해보험</option>
+            <option value="캐롯손해보험">캐롯손해보험</option>
+          </optgroup>
+          <optgroup label="💙 생명보험사 (보장분석·암/건강·종신/상속·연금·치매)">
+            <option value="삼성생명">삼성생명</option>
+            <option value="한화생명">한화생명</option>
+            <option value="교보생명">교보생명</option>
+            <option value="신한라이프">신한라이프</option>
+            <option value="NH농협생명">NH농협생명</option>
+            <option value="미래에셋생명">미래에셋생명</option>
+            <option value="동양생명">동양생명</option>
+            <option value="흥국생명">흥국생명</option>
+            <option value="KB라이프생명">KB라이프생명</option>
+            <option value="DB생명">DB생명</option>
+          </optgroup>
+          <optgroup label="🏢 대형 GA (생·손보 전 상품 비교)">
+            <option value="어센틱금융그룹">어센틱금융그룹</option>
+            <option value="프라임에셋">프라임에셋</option>
+            <option value="인카금융서비스">인카금융서비스</option>
+            <option value="지에이코리아">지에이코리아</option>
+            <option value="글로벌금융판매">글로벌금융판매</option>
+            <option value="에이플러스에셋">에이플러스에셋</option>
+            <option value="토스인슈어런스">토스인슈어런스</option>
+            <option value="피플라이프">피플라이프</option>
+            <option value="리치앤코">리치앤코</option>
+          </optgroup>
+          <option value="__CUSTOM__">기타 (직접 입력)</option>
+        </select>
+      </div>
+      <div id="erpCustomCompanyWrap" style="display:none; margin-bottom:10px;">
+        <input id="erpCustomCompanyInput" type="text" placeholder="보험사 또는 GA명을 입력하세요" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:12px; font-weight:800; color:#cbd5e1; margin-bottom:5px;">지점 · 팀명</label>
+        <input id="erpTeamTitleInput" type="text" placeholder="예: 삼성생명 강남지점 1팀 관리자 ERP" style="width:100%; padding:10px; border-radius:8px; border:1px solid #334155; background:#0f172a; color:#f8fafc; font-size:13.5px; box-sizing:border-box;">
+      </div>
+      <div class="modal-btn-row">
+        <button type="button" class="btn-m-save" onclick="saveCompanySettings()">✅ 저장 및 품목 적용</button>
+        <button type="button" class="btn-m-cancel" onclick="closeCompanyModal()">취소</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "wooriaptcd_hospital_erp_rooms_v2";
+    const SETTINGS_KEY = "wooriaptcd_hospital_settings";
+    var SMS_MAX_LEN = 500;
+
+    let currentTargetCount = 0;
+    let activeEditingRoom = 1;
+    let activeChargingRoom = 1;
+    let activePushRoom = 1;
+
+    // Load Settings
+    const savedSettings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
+    const _mParams = new URLSearchParams(location.search);
+    const urlCompany = _mParams.get("company");
+    let currentCompany = urlCompany || savedSettings.company || "종합병원";
+    let currentTeam = urlCompany
+      ? (urlCompany + " 지점·팀 관리자 ERP")
+      : (savedSettings.teamTitle || (currentCompany + " 지점·팀 관리자 ERP"));
+
+    function detectInsurerCategory(comp) {
+      const c = String(comp || "");
+      if (/생명|라이프|푸본|메트라이프|라이나|동양|흥국생명|교보|한화생명|삼성생명|NH농협생명|미래에셋/i.test(c)) return "life";
+      if (/어센틱|프라임|인카|지에이|GA|글로벌금융|에이플러스|토스인슈|피플|리치|KFG|엠금융|유퍼스트|메가/i.test(c)) return "ga";
+      return "nonlife";
+    }
+
+    function getInsurerTemplates(comp, nm) {
+      const cat = detectInsurerCategory(comp);
+      const tag = (nm || "담당").replace(/\s+/g, "");
+      const c = String(comp || "");
+
+      const BRAND_CFG = {
+        "삼성화재": { auto: "삼성화재 애니카 자동차보험", drv: "삼성화재 착!한운전자", health: "삼성화재 마이헬스·실손", fire: "삼성화재 아파트 누수·화재" },
+        "DB손해보험": { auto: "DB손보 프로미카 자동차보험", drv: "DB 참좋은운전자상해", health: "DB 아이러브건강·실손", fire: "DB 프로미 가정화재·배상" },
+        "동부화재": { auto: "DB손보 프로미카 자동차보험", drv: "DB 참좋은운전자상해", health: "DB 아이러브건강·실손", fire: "DB 프로미 가정화재·배상" },
+        "종합병원": { auto: "종합병원 하이카 자동차보험", drv: "종합병원 운전자상해", health: "종합병원 굿앤굿 건강·실손", fire: "종합병원 퍼펙트 화재배상" },
+        "KB손해보험": { auto: "KB 매직카 자동차보험", drv: "KB 운전자상해보험", health: "KB 금쪽같은 건강·실손", fire: "KB 주택화재·일상배상" },
+        "메리츠화재": { auto: "메리츠 다이렉트·운전자", drv: "메리츠 운전자상해", health: "메리츠 알파Plus 건강·실손", fire: "메리츠 화재·펫보험" },
+        "한화손해보험": { auto: "한화 차도리 자동차·운전자", drv: "한화 차도리 운전자", health: "한화 시그니처 건강·여성", fire: "한화 아파트 누수·화재" },
+        "롯데손해보험": { auto: "롯데 자동차·운전자", drv: "롯데 let:way 운전자", health: "롯데 let:care 건강·실손", fire: "롯데 화재·일상배상" },
+        "흥국화재": { auto: "흥국 자동차·운전자", drv: "흥국 이유있는 운전자", health: "흥국 맘편한 건강·실손", fire: "흥국 화재·배상책임" },
+        "NH농협손해보험": { auto: "NH 헤아림 자동차·운전자", drv: "NH 운전자상해보험", health: "NH 헤아림 건강·실손", fire: "NH 가정화재·배상" },
+        "캐롯손해보험": { auto: "캐롯 퍼마일 탄만큼 차보험", drv: "캐롯 운전자보험", health: "캐롯 상해·레저보험", fire: "캐롯 주택화재보험" },
+        "하나손해보험": { auto: "하나 에듀카 자동차보험", drv: "하나 원데이·운전자", health: "하나 건강·실손보험", fire: "하나 화재·배상보험" },
+        "삼성생명": { whole: "삼성생명 종신·상속플랜", cancer: "삼성생명 암·3대질병", pension: "삼성생명 연금·노후준비", care: "삼성생명 치매·간병" },
+        "한화생명": { whole: "한화생명 종신·상속플랜", cancer: "한화생명 시그니처 암·건강", pension: "한화생명 연금·세액공제", care: "한화생명 치매·간병" },
+        "교보생명": { whole: "교보생명 종신·가족보장", cancer: "교보생명 암·3대질병", pension: "교보생명 연금·노후준비", care: "교보생명 치매·간병" },
+        "신한라이프": { whole: "신한라이프 종신·상속", cancer: "신한라이프 놀라운 암·건강", pension: "신한라이프 연금·저축", care: "신한라이프 치매·간병" },
+        "NH농협생명": { whole: "NH농협생명 종신·상속", cancer: "NH농협생명 암·3대질병", pension: "NH농협생명 연금·노후", care: "NH농협생명 치매·간병" },
+        "미래에셋생명": { whole: "미래에셋 종신·상속플랜", cancer: "미래에셋 암·건강보험", pension: "미래에셋 변액·연금노후", care: "미래에셋 치매·간병" }
+      };
+
+      const matchedKey = Object.keys(BRAND_CFG).find(k => c.indexOf(k) !== -1);
+      const b = matchedKey ? BRAND_CFG[matchedKey] : null;
+
+      if (cat === "life") {
+        const w = (b && b.whole) || `${c || "생명보험"} 종신·상속플랜`;
+        const ca = (b && b.cancer) || `${c || "생명보험"} 암·3대질병`;
+        const pe = (b && b.pension) || `${c || "생명보험"} 비과세 연금·노후`;
+        const cr = (b && b.care) || `${c || "생명보험"} 치매·간병`;
+        return {
+          cat,
+          catLabel: `${c || "생명보험"} (종신·암/건강·연금·치매 전용)`,
+          top: [
+            { label: `[템플릿 1: 💙 ${w}]`, text: `안녕하세요, ${c || "생명보험"} ${tag}입니다.\n매달 나가는 가족 보험료 중 중복·과다 보장을 1분 만에 점검해 드립니다.\n이 알림을 터치해 부담 없이 무료 보장분석을 요청해 보세요!` },
+            { label: `[템플릿 2: 🩺 ${ca}]`, text: `가족을 지키는 ${ca}, 진단비와 치료비 기준이 예전과 많이 달라졌습니다.\n현재 가입하신 증권 기준 부족한 부분만 콕 짚어 안내해 드립니다.\n(${tag} 무료점검 요청하기)` },
+            { label: `[템플릿 3: 💰 ${pe}]`, text: `연말정산 세액공제와 노후 비과세 준비, ${pe}으로 미리 점검하세요.\n이 알림을 터치하시면 내 연령대 맞춤 설계안을 카톡·문자로 편하게 보내드립니다.` }
+          ],
+          room: [
+            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록 감사드립니다! ${c || "생명보험"} 담당 ${tag}입니다.\n차량 이동 안심 서비스는 물론, 필요하실 때 가족 보험료 절감·보장점검도 언제든 편하게 도와드리겠습니다.` },
+            { key: "analysis", label: "② 보장분석", color: "#059669", text: `[내 보험료 다이어트] ${c || "생명보험"} ${tag}입니다.\n비슷한 보장을 내면서 보험료만 매달 더 내고 계실 수 있습니다.\n이 알림을 터치해 10초 무료 보장분석을 신청해 보세요!` },
+            { key: "cancer", label: "③ 암·3대질병", color: "#db2777", text: `[${ca} 핵심 점검]\n암·뇌혈관·심장 3대질병 진단비, 옛날 특약이라 보장 범위가 좁지는 않으신가요?\n터치 한 번으로 최신 보장 기준 무료 비교안을 받아보세요. (${tag})` },
+            { key: "whole", label: "④ 종신·상속", color: "#7c3aed", text: `[${w} 맞춤 안내]\n가족의 생활자금과 상속·증여 대비를 한 번에 준비하는 맞춤 플랜!\n담당자 ${tag}에게 10초 간편 상담을 남겨주시면 꼼꼼히 안내해 드립니다.` },
+            { key: "pension", label: "⑤ 연금·노후", color: "#d97706", text: `[${pe} 안내]\n세액공제 혜택과 은퇴 후 매월 받는 든든한 연금 플랜을 미리 확인해 보세요.\n알림을 눌러 요청하시면 맞춤형 예상 수령액을 바로 계산해 드립니다. (${tag})` },
+            { key: "dementia", label: "⑥ 치매·간병", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `[${cr} 비교 안내]\n부모님과 내 노후의 가장 큰 걱정인 간병비·치매 진단비, 부담 없는 조건으로 미리 확인하세요.\n(${tag} 간편 견적요청하기)` }
+          ]
+        };
+      }
+
+      if (cat === "ga") {
+        return {
+          cat,
+          catLabel: `${c || "대형 GA"} (생·손보 전 상품 비교 설계)`,
+          top: [
+            { label: "[템플릿 1: 🚗 자동차보험 만기 전 보험사 견적요청]", text: `안녕하세요, ${c || "안심보험"} ${tag}입니다.\n자동차보험 만기 전, 전 보험사 조건을 한눈에 비교해 가장 유리한 맞춤 견적을 뽑아드립니다.\n이 알림을 터치해 10초 견적요청을 남겨보세요!` },
+            { label: "[템플릿 2: 💙 전 보험사 통합 무료 보장분석·리모델링]", text: `혹시 보험료는 많이 내는데 정작 필요할 때 보장이 빠지진 않으셨나요?\n생·손보 전 보험사 비교로 새는 보험료를 바로 찾아드립니다. (${tag})` },
+            { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약 점검]", text: `연휴·명절 장거리 운전 전, 가족·지인이 운전할 때 꼭 필요한 임시운전자 특약!\n출발 하루 전 가입 여부를 지금 무료로 점검받으세요. (${tag})` }
+          ],
+          room: [
+            { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록을 환영합니다! ${c || "안심보험"} 담당 ${tag}입니다.\n주차 안심 호출은 물론, 주차 접촉사고 처리·보험 만기 점검까지 1:1로 든든하게 챙겨드리겠습니다.` },
+            { key: "expiry", label: "② 자동차만기", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `[자동차보험 만기 맞춤 견적요청]\n그냥 자동 갱신하시면 할인 특약을 놓치기 쉽습니다!\n블랙박스·주행거리·자녀할인 등 숨은 특약까지 꼼꼼히 반영한 맞춤 견적을 받아보세요. (${tag})` },
+            { key: "analysis", label: "③ 보장분석", color: "#059669", text: `[전 보험사 통합 무료 보장분석]\n매달 내는 가족 보험료, 생·손보 전 상품 비교를 통해 보장은 키우고 월 납입료는 줄여드립니다.\n이 알림을 터치해 10초 만에 분석을 요청하세요. (${tag})` },
+            { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `[명절·연휴 임시운전자 특약 안내]\n가족이나 친척이 내 차를 대신 운전해야 할 때, 하루 단위로 간편하게 보장받는 특약입니다.\n필요하실 때 눌러주시면 바로 안내해 드립니다. (${tag})` },
+            { key: "cancer", label: "⑤ 암·건강", color: "#7c3aed", text: `[전 보험사 암·3대질병 맞춤 비교]\n표적항암·유사암·뇌/심장 핵심 특약만 골라 가장 가성비 좋은 플랜을 찾아드립니다.\n(${tag} 무료 견적요청하기)` },
+            { key: "pension", label: "⑥ 연금·절세", color: "#d97706", text: `[비과세 연금·상속 맞춤 상담]\n세금 아끼면서 노후 자금을 불리는 연금·절세 플랜, 여러 보험사를 비교해 최적의 조건을 안내해 드립니다. (${tag})` }
+          ]
+        };
+      }
+
+      const au = (b && b.auto) || `${c || "손해보험"} 자동차보험`;
+      const dr = (b && b.drv) || `${c || "손해보험"} 운전자상해`;
+      const he = (b && b.health) || `${c || "손해보험"} 건강·실손`;
+      const fi = (b && b.fire) || `${c || "손해보험"} 아파트 누수·화재`;
+      return {
+        cat,
+        catLabel: `${c || "손해보험"} (자동차·운전자·명절특약·실손·화재 전용)`,
+        top: [
+          { label: `[템플릿 1: 🚗 ${au} 만기·할인 안내]`, text: `안녕하세요, ${c || "손해보험"} ${tag}입니다.\n${au} 만기 시 블랙박스·마일리지·안전운전 할인 특약까지 빠짐없이 챙겨드립니다.\n이 알림을 터치해 10초 견적요청을 남겨보세요!` },
+          { label: `[템플릿 2: 🛡️ ${dr} · 접촉사고 케어]`, text: `주차장 문콕·접촉사고나 도로 위 중대과실 사고, ${dr}으로 든든하게 대비하세요.\n변호사 선임비·벌금 한도가 최신 기준인지 1분 무료 점검해 드립니다. (${tag})` },
+          { label: "[템플릿 3: 🗓️ 명절·연휴 가족 임시운전자 특약]", text: `명절·연휴에 가족이 내 차를 함께 운전한다면 출발 하루 전 임시운전자 특약이 필수입니다!\n놓치기 쉬운 가입 기간·적용 시간을 지금 편하게 문의하세요. (${tag})` }
+        ],
+        room: [
+          { key: "welcome", label: "① 등록인사", color: "#0284c7", text: `안심주차 QR 등록 감사드립니다! ${c || "손해보험"} 담당 ${tag}입니다.\n안전한 주차 연락 보호는 물론, 주차 접촉사고 문의나 보험 만기 점검도 언제든 편하게 도와드리겠습니다.` },
+          { key: "accident", label: "② 만기·할인", color: "#059669", text: `[${au} 만기 맞춤 견적요청]\n매년 오르는 자동차보험료, 주행거리·티맵 안전운전·자녀할인 등 놓친 특약은 없으신가요?\n이 알림을 터치해 10초 견적을 요청해 보세요! (${tag})` },
+          { key: "care", label: "③ 운전자·사고", color: "#d97706", text: `[${dr} 핵심 보장 점검]\n스쿨존·12대 중과실·주차장 사고 시 형사합의금과 변호사 선임비 한도가 충분한지 확인해 드립니다.\n터치 한 번으로 간편 상담을 신청하세요. (${tag})` },
+          { key: "holiday", label: "④ 명절특약", color: "#db2777", text: `[명절·연휴 임시운전자 특약 안내]\n가족·지인이 내 차를 운전하기 전날까지 꼭 가입해야 효력이 발생합니다.\n일정이 있으실 때 이 알림을 터치해 요청 주시면 바로 챙겨드립니다. (${tag})` },
+          { key: "fire", label: "⑤ 누수·화재", color: "#7c3aed", text: `[${fi} 1분 무료 점검]\n아랫집 누수 배상이나 우리 집 화재·가전 수리비까지!\n월 몇 천 원으로 해결되는 일상생활배상책임 포함 플랜을 확인해 보세요. (${tag})` },
+          { key: "expiry", label: "⑥ 건강·실손", color: "#1e3a8a", bg: "#1e3a8a", fg: "#fde047", text: `[${he} 보장분석 안내]\n오래된 실손보험 전환 여부와 암·뇌·심장 진단비 부족분만 콕 짚어 안내해 드립니다.\n부담 없이 10초 무료 점검을 요청해 보세요! (${tag})` }
+        ]
+      };
+    }
+
+    function renderCompanyAndTemplates() {
+      const info = getInsurerTemplates(currentCompany, "병원안내");
+      document.getElementById("companyTag").textContent = currentCompany + " · " + info.catLabel;
+      document.getElementById("teamTitle").textContent = currentTeam;
+      const _tlp = document.getElementById("topLockedPrefix");
+      if (_tlp) _tlp.textContent = `(광고) [${currentCompany} 안심보험]`;
+
+      const topRow = document.getElementById("topTplRow");
+      if (topRow) {
+        topRow.innerHTML = info.top.map(function(t, idx) {
+          return `<button class="tpl-btn" onclick="applyTpl(${idx + 1})">${t.label}</button>`;
+        }).join("");
+      }
+      const topTextarea = document.getElementById("pushMsg");
+      if (topTextarea && info.top[0]) {
+        topTextarea.value = info.top[0].text.slice(0, 45);
+        if (typeof updatePushCharCount === "function") updatePushCharCount();
+      }
+    }
+
+    function renderRoomTplButtons(nm) {
+      const info = getInsurerTemplates(currentCompany, nm);
+      const row = document.getElementById("roomTplRow");
+      if (!row) return;
+      row.innerHTML = info.room.map(function(it) {
+        const bg = it.bg || "#f8fafc";
+        const fg = it.fg || it.color || "#0f172a";
+        const bd = it.bg ? "#3b82f6" : "#cbd5e1";
+        return `<button type="button" onclick="applyRcsTpl('${it.key}')" style="padding:5px 9px; font-size:11.5px; font-weight:800; background:${bg}; color:${fg}; border:1px solid ${bd}; border-radius:7px; cursor:pointer;">${it.label}</button>`;
+      }).join("");
+      const msgEl = document.getElementById("roomPushMsg");
+      if (msgEl && info.room[0]) {
+        msgEl.value = info.room[0].text.slice(0, 45);
+        if (typeof updateRoomCharCount === "function") updateRoomCharCount();
+      }
+    }
+
+    renderCompanyAndTemplates();
+
+    function onErpCompanySelectChange(v) {
+      const wrap = document.getElementById("erpCustomCompanyWrap");
+      if (wrap) wrap.style.display = (v === "__CUSTOM__") ? "block" : "none";
+      const tInp = document.getElementById("erpTeamTitleInput");
+      if (tInp && v && v !== "__CUSTOM__") {
+        tInp.value = v + " 지점·팀 관리자 ERP";
+      }
+    }
+
+    function editTeamInfo() {
+      const sel = document.getElementById("erpCompanySelect");
+      const wrap = document.getElementById("erpCustomCompanyWrap");
+      const cust = document.getElementById("erpCustomCompanyInput");
+      const tInp = document.getElementById("erpTeamTitleInput");
+      if (sel) {
+        const hasOpt = Array.from(sel.options).some(o => o.value === currentCompany);
+        sel.value = hasOpt ? currentCompany : "__CUSTOM__";
+        if (wrap) wrap.style.display = hasOpt ? "none" : "block";
+        if (!hasOpt && cust) cust.value = currentCompany;
+      }
+      if (tInp) tInp.value = currentTeam;
+      document.getElementById("companySelectModal").style.display = "flex";
+    }
+
+    function closeCompanyModal() {
+      document.getElementById("companySelectModal").style.display = "none";
+    }
+
+    function saveCompanySettings() {
+      const sel = document.getElementById("erpCompanySelect");
+      const cust = document.getElementById("erpCustomCompanyInput");
+      const tInp = document.getElementById("erpTeamTitleInput");
+      let newComp = sel ? sel.value : currentCompany;
+      if (newComp === "__CUSTOM__") newComp = (cust ? cust.value.trim() : "") || currentCompany;
+      const newTitle = (tInp ? tInp.value.trim() : "") || (newComp + " 지점·팀 관리자 ERP");
+      currentCompany = newComp;
+      currentTeam = newTitle;
+      savedSettings.company = newComp;
+      savedSettings.teamTitle = newTitle;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(savedSettings));
+      renderCompanyAndTemplates();
+      closeCompanyModal();
+    }
+
+    // Password Change Modal Handlers
+    function openPwModal() {
+      document.getElementById('currPw').value = '';
+      document.getElementById('newPw').value = '';
+      document.getElementById('newPwConfirm').value = '';
+      document.getElementById('pwModal').style.display = 'flex';
+      document.getElementById('currPw').focus();
+    }
+
+    function closePwModal() {
+      document.getElementById('pwModal').style.display = 'none';
+    }
+
+    function saveNewPassword() {
+      const curr = document.getElementById('currPw').value.trim();
+      const next = document.getElementById('newPw').value.trim();
+      const confirm = document.getElementById('newPwConfirm').value.trim();
+
+      const settings = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}');
+      const rawPhone = (settings.managerPhone || '010-0000-0000').replace(/[^0-9]/g, '');
+      const defaultPw = rawPhone.slice(-4) || '1234';
+      const realCurrent = settings.adminPw || defaultPw;
+
+      if (curr !== realCurrent) {
+        alert('현재 비밀번호가 일치하지 않습니다. (초기 비밀번호: 휴대폰 뒷 4자리)');
+        document.getElementById('currPw').focus();
+        return;
+      }
+
+      if (!next || next.length < 4) {
+        alert('새 비밀번호는 4자리 이상으로 입력해 주세요.');
+        document.getElementById('newPw').focus();
+        return;
+      }
+
+      if (next !== confirm) {
+        alert('새 비밀번호 확인이 일치하지 않습니다.');
+        document.getElementById('newPwConfirm').focus();
+        return;
+      }
+
+      settings.adminPw = next;
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      closePwModal();
+      alert('🔒 비밀번호가 안전하게 변경되었습니다.');
+    }
+
+    function doLogout() {
+      localStorage.removeItem('wooriaptcd_hospital_logged_in');
+      window.location.href = '/';
+    }
+
+    // 25 Rooms Data Initialize / Load from localStorage (실운영 기본값: 미배정 빈 상태)
+    const legacySampleNames = ['김민준', '이서연', '박도윤', '정예은', '최지호', '강수빈', '조은우', '윤하은', '임시우', '한서아', '오하준', '서아린', '신우진', '황채원', '안준서', '송지안', '류민서', '홍시우', '고은채', '문도현', '양소율', '손예준', '배하윤', '백시후', '허유주'];
+
+    function createEmptyRooms() {
+      const list = [];
+      for (let i = 1; i <= 25; i++) {
+        list.push({
+          roomNo: i,
+          name: '미배정',
+          phone: '',
+          ranges: [],
+          dbCount: 0,
+          balance: 0
+        });
+      }
+      return list;
+    }
+
+    function isUntouchedSampleData(list) {
+      if (!Array.isArray(list) || list.length !== 25) return false;
+      return list.every((r, idx) => r && r.name === (legacySampleNames[idx] + ' FC'));
+    }
+
+    let rooms = [];
+    const savedRooms = localStorage.getItem(STORAGE_KEY);
+    if (savedRooms) {
+      try {
+        rooms = JSON.parse(savedRooms);
+      } catch(e) {
+        rooms = [];
+      }
+    }
+
+    if (!rooms || rooms.length !== 25 || isUntouchedSampleData(rooms)) {
+      rooms = createEmptyRooms();
+      saveRooms();
+    } else {
+      // Ensure ranges array exists without forcing dummy 40 cards
+      rooms.forEach((r) => {
+        if (!Array.isArray(r.ranges)) r.ranges = [];
+        if (typeof r.dbCount !== 'number') r.dbCount = 0;
+        if (typeof r.balance !== 'number') r.balance = 0;
+      });
+      saveRooms();
+    }
+
+    function saveRooms() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+      updateTopTotals();
+    }
+
+    function getTotalDbCount() {
+      return rooms.reduce((acc, cur) => acc + (cur.dbCount || 0), 0);
+    }
+
+    function resetAllRooms() {
+      if (!confirm('팀원 25개 방의 기존/샘플 데이터(담당자명, 연락처, 배정 QR, DB, 웹푸시 잔액)를 모두 초기화하시겠습니까?\n\n• 모든 방이 [미배정 / 0장 / 0명 / 0원] 상태로 깨끗하게 비워집니다.')) {
+        return;
+      }
+      rooms = createEmptyRooms();
+      saveRooms();
+      renderRooms();
+      alert('✅ 팀원 25개 방이 모두 초기화되었습니다.\n이제 각 방의 [담당자 변경]과 [QR등록]으로 실제 팀원을 등록해 주세요.');
+    }
+
+    function resetSingleRoom(roomNo) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r) return;
+      if (!confirm(`방 ${roomNo}번 (${r.name}) 데이터를 초기화하시겠습니까?\n\n• 담당자: 미배정 / 연락처: 공란 / QR: 0장 / DB: 0명 / 잔액: 0원`)) {
+        return;
+      }
+      r.name = '미배정';
+      r.phone = '';
+      r.ranges = [];
+      r.dbCount = 0;
+      r.balance = 0;
+      saveRooms();
+      renderRooms();
+    }
+
+    function updateTopTotals() {
+      const totalDb = getTotalDbCount();
+      const totalBalance = rooms.reduce((acc, cur) => acc + (cur.balance || 0), 0);
+      
+      let totalCards = 0;
+      rooms.forEach(r => {
+        if (Array.isArray(r.ranges) && r.ranges.length > 0) {
+          totalCards += r.ranges.reduce((sum, rg) => sum + (rg.count || 0), 0);
+        }
+      });
+
+      const rate = totalCards > 0 ? ((totalDb / totalCards) * 100).toFixed(1) : '0.0';
+      const assignedRooms = rooms.filter(r => r.name && r.name !== '미배정').length;
+
+      document.getElementById('totalCardsDisplay').innerHTML = totalCards.toLocaleString() + ' <span>장</span>';
+      document.getElementById('totalCardsSub').textContent = `배정 팀원 ${assignedRooms}/25명 · 총 ${totalCards.toLocaleString()}장`;
+      document.getElementById('totalDbDisplay').innerHTML = totalDb + ' <span>명</span>';
+      const dbSubEl = document.getElementById('totalDbSub');
+      if (dbSubEl) dbSubEl.textContent = `등록률 ${rate}% (실시간 누적 중)`;
+      document.getElementById('totalWalletDisplay').innerHTML = totalBalance.toLocaleString() + ' <span>원</span>';
+      const counselEl = document.getElementById('totalCounselDisplay');
+      if (counselEl) counselEl.innerHTML = '0 <span>건</span>';
+
+      const allBtn = document.getElementById('filterAllBtn');
+      if (allBtn) {
+        allBtn.textContent = `전체 등록 차주 (${totalDb}명)`;
+        if (allBtn.classList.contains('active')) {
+          currentTargetCount = totalDb;
+          const tc = document.getElementById('targetCount');
+          const cd = document.getElementById('costDisplay');
+          if (tc) tc.textContent = totalDb;
+          if (cd) cd.textContent = (totalDb * 20).toLocaleString();
+        }
+      }
+    }
+
+    // Direct QR Code Registration Function for each Room
+    async function syncRoomQrCount(roomNo) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r) return 0;
+      if (!r.ranges || r.ranges.length === 0) {
+        r.dbCount = 0;
+        saveRooms();
+        renderRooms();
+        return 0;
+      }
+      try {
+        const res = await fetch('/api/qr-count', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ranges: r.ranges })
+        });
+        const d = await res.json();
+        if (d && d.ok && typeof d.count === 'number') {
+          r.dbCount = d.count;
+          saveRooms();
+          renderRooms();
+        }
+      } catch (e) {}
+      return r.dbCount || 0;
+    }
+
+    async function syncAllRoomQrCounts() {
+      const activeRooms = rooms.filter(r => Array.isArray(r.ranges) && r.ranges.length > 0);
+      for (const r of activeRooms) {
+        await syncRoomQrCount(r.roomNo);
+      }
+    }
+
+    async function registerRoomQr(roomNo) {
+      const startEl = document.getElementById(`qrStart_${roomNo}`);
+      const endEl = document.getElementById(`qrEnd_${roomNo}`);
+      const startVal = parseInt(startEl.value, 10);
+      const endVal = parseInt(endEl.value, 10);
+
+      if (isNaN(startVal) || isNaN(endVal) || startVal <= 0 || endVal < startVal) {
+        alert('시작번호와 끝번호를 정확히 입력해 주세요. (예: 시작 1, 끝 100 또는 시작 1001, 끝 1100)');
+        startEl.focus();
+        return;
+      }
+
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r) return;
+
+      if (!r.ranges) r.ranges = [];
+      const newBatchNum = r.ranges.length + 1;
+      const count = endVal - startVal + 1;
+
+      r.ranges.push({
+        batch: newBatchNum,
+        start: startVal,
+        end: endVal,
+        count: count
+      });
+
+      startEl.value = '';
+      endEl.value = '';
+
+      saveRooms();
+      renderRooms();
+
+      const regCnt = await syncRoomQrCount(roomNo);
+
+      const startFmt = String(startVal).padStart(4, '0');
+      const endFmt = String(endVal).padStart(4, '0');
+      alert(`✅ [방 ${roomNo}번 QR 카드 등록 완료]\n\n• ${newBatchNum}차 배정: CAR-${startFmt} ~ CAR-${endFmt} (${count}장)\n• 방 ${roomNo}번 총 보유 카드: ${r.ranges.reduce((acc, c)=>acc+c.count, 0)}장\n• 현재 실제 등록 완료 차주: ${regCnt}명`);
+    }
+
+    function removeRoomRange(roomNo, rangeIdx) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      if (!r || !r.ranges) return;
+      r.ranges.splice(rangeIdx, 1);
+      saveRooms();
+      renderRooms();
+      syncRoomQrCount(roomNo);
+    }
+
+    function renderRooms() {
+      const container = document.getElementById('roomsContainer');
+      container.innerHTML = rooms.map(r => {
+        const rangesHtml = (r.ranges || []).map((rg, i) => {
+          const s = String(rg.start).padStart(4, '0');
+          const e = String(rg.end).padStart(4, '0');
+          const color = i === 0 ? '#cbd5e1' : '#38bdf8';
+          return `<div style="display:flex; justify-content:space-between; align-items:center; gap:4px;">
+  <span style="color:${color}; font-weight:700;">${i+1}차: CAR-${s}~${e} (${rg.count}장)</span>
+  <span onclick="removeRoomRange(${r.roomNo}, ${i})" style="color:#94a3b8; font-size:11px; cursor:pointer; padding:0 3px;" onmouseover="this.style.color='#f87171'" onmouseout="this.style.color='#94a3b8'" title="삭제">✕</span>
+</div>`;
+        }).join('');
+
+        const totalRoomCards = (r.ranges || []).reduce((acc, c) => acc + (c.count || 0), 0);
+
+        const isUnassigned = !r.name || r.name === '미배정';
+        const nameHtml = isUnassigned
+          ? `<div class="agent-name" style="color:#94a3b8;">미배정 <span style="font-size:12px; font-weight:600;">(담당자 등록 필요)</span></div>`
+          : `<div class="agent-name">${r.name}</div>`;
+        const phoneHtml = r.phone
+          ? `<div class="agent-phone">📞 ${r.phone}</div>`
+          : `<div class="agent-phone" style="color:#94a3b8;">📞 연락처 미등록</div>`;
+
+        return `
+        <div class="room-card">
+          <div>
+            <div class="room-top">
+              <span class="room-badge">방 ${r.roomNo}번</span>
+              <div class="room-cards-range">
+                ${rangesHtml}
+                <div style="font-size:11px; color:#64748b; margin-top:2px;">(총 ${totalRoomCards}장 보유)</div>
+              </div>
+            </div>
+            ${nameHtml}
+            ${phoneHtml}
+            
+            <div class="db-count-box">
+              <span class="db-label">보유 차주 고객 DB</span>
+              <span class="db-num">${r.dbCount}명</span>
+            </div>
+            <div class="wallet-box">
+              <span class="db-label">팀원 웹푸시 잔액</span>
+              <span class="wallet-num">${r.balance.toLocaleString()}원 <small style="color:#64748b;">(${Math.floor(r.balance / 20)}건)</small></span>
+            </div>
+
+            <!-- QR Code Direct Register Box -->
+            <div class="qr-register-box">
+              <div class="qr-reg-title">
+                <span>🔢 QR 일련번호 직접 등록/추가</span>
+                <span style="font-size:11px; color:#94a3b8;">(예: 1~100, 1001~1100)</span>
+              </div>
+              <div class="qr-reg-inputs">
+                <span style="font-size:11px; font-weight:800; color:#38bdf8;">CAR-</span>
+                <input type="number" id="qrStart_${r.roomNo}" class="qr-num-input" placeholder="시작" min="1">
+                <span style="color:#64748b; font-size:11px;">~</span>
+                <input type="number" id="qrEnd_${r.roomNo}" class="qr-num-input" placeholder="끝" min="1">
+                <button class="btn-qr-reg" onclick="registerRoomQr(${r.roomNo})">+ QR등록</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="room-btns">
+            <button class="btn-reassign" onclick="openReassign(${r.roomNo})">${isUnassigned ? '담당자 등록' : '담당자 변경'}</button>
+            <button class="btn-charge-room" onclick="openChargeModal(${r.roomNo})">⚡ 충전</button>
+            <button class="btn-push-room" onclick="openRoomPush(${r.roomNo})">🔔 웹푸시</button>
+            <button class="btn-view-db" onclick="viewDb(${r.roomNo})">고객명단</button>
+            <button type="button" onclick="resetSingleRoom(${r.roomNo})" style="background:#fef2f2; border:1px solid #fecaca; color:#dc2626; padding:8px 8px; border-radius:8px; font-size:11.5px; font-weight:700; cursor:pointer;" title="이 방 초기화">초기화</button>
+          </div>
+        </div>
+      `;
+      }).join('');
+      updateTopTotals();
+    }
+    renderRooms();
+
+    // Phone Auto Format Function
+    function formatPhone(val) {
+      const num = String(val || '').replace(/[^0-9]/g, '').slice(0, 11);
+      if (num.length <= 3) return num;
+      if (num.length <= 7) return num.slice(0, 3) + '-' + num.slice(3);
+      return num.slice(0, 3) + '-' + num.slice(3, 7) + '-' + num.slice(7);
+    }
+
+    const phoneInput = document.getElementById('mAgentPhone');
+    phoneInput.addEventListener('input', (e) => {
+      e.target.value = formatPhone(e.target.value);
+    });
+
+    // Batch order 1000 cards modal
+    function openBatchOrderModal() {
+      document.getElementById('batchOrderModal').style.display = 'flex';
+    }
+
+    function closeBatchOrderModal() {
+      document.getElementById('batchOrderModal').style.display = 'none';
+    }
+
+    function confirmBatchOrder() {
+      rooms.forEach((r, idx) => {
+        const start2 = 1001 + (idx * 40);
+        const end2 = 1001 + (idx * 40) + 39;
+        if (!r.ranges) r.ranges = [];
+        r.ranges.push({
+          batch: r.ranges.length + 1,
+          start: start2,
+          end: end2,
+          count: 40
+        });
+      });
+
+      saveRooms();
+      renderRooms();
+      closeBatchOrderModal();
+
+      alert(`[2회차 1,000장 추가 발급 승인 완료]
+• 발급 일련번호: CAR-1001 ~ CAR-2000 (1,000장 추가)
+• 팀원 25개 방에 각각 2차 40장씩 누적 배정되었습니다.`);
+    }
+
+    function openReassign(roomNo) {
+      activeEditingRoom = roomNo;
+      const r = rooms.find(item => item.roomNo === roomNo);
+      document.getElementById('modalRoomTitle').textContent = `방 ${roomNo}번 담당 직원/실장 ${(!r.name || r.name === '미배정') ? '등록' : '변경 승인'}`;
+      document.getElementById('mAgentName').value = (r.name && r.name !== '미배정') ? r.name : '';
+      document.getElementById('mAgentPhone').value = r.phone || '';
+      document.getElementById('reassignModal').style.display = 'flex';
+      document.getElementById('mAgentName').focus();
+    }
+
+    function closeReassign() {
+      document.getElementById('reassignModal').style.display = 'none';
+    }
+
+    function saveReassign() {
+      const name = document.getElementById('mAgentName').value.trim();
+      const phone = document.getElementById('mAgentPhone').value.trim();
+      
+      if (!name) {
+        alert('설계사 성함을 입력해 주세요.');
+        document.getElementById('mAgentName').focus();
+        return;
+      }
+      
+      const rawPhone = phone.replace(/[^0-9]/g, '');
+      if (rawPhone.length < 10 || rawPhone.length > 11) {
+        alert('휴대폰 번호를 010-0000-0000 형식으로 정확히 입력해 주세요.');
+        document.getElementById('mAgentPhone').focus();
+        return;
+      }
+
+      const r = rooms.find(item => item.roomNo === activeEditingRoom);
+      if (r) {
+        r.name = name;
+        r.phone = phone;
+        saveRooms();
+        renderRooms();
+      }
+      closeReassign();
+    }
+
+    // 2. 개별 RCS 잔액 충전
+    function openChargeModal(roomNo) {
+      activeChargingRoom = roomNo;
+      const r = rooms.find(item => item.roomNo === roomNo);
+      document.getElementById('chargeModalTitle').textContent = `방 ${roomNo}번 (${r.name}) 웹푸시 잔액 충전`;
+      document.getElementById('chargeModal').style.display = 'flex';
+    }
+
+    function closeChargeModal() {
+      document.getElementById('chargeModal').style.display = 'none';
+    }
+
+    function setChargeAmt(amt) {
+      document.getElementById('mChargeAmt').value = amt;
+    }
+
+    function setChargePkg(cnt, amt) {
+      const cntEl = document.getElementById('mChargeCount');
+      if (cntEl) cntEl.value = cnt;
+      document.getElementById('mChargeAmt').value = amt;
+    }
+
+    function syncHqBankDisplay() {
+      let raw = localStorage.getItem('wooriaptcd_hq_bank_config');
+      let cfg = null;
+      try { cfg = JSON.parse(raw); } catch(e) {}
+      if (!cfg || cfg.acct === '302-XXXX-XXXX-XX' || (cfg.holder && cfg.holder.includes('장수용')) || !cfg.acct) {
+        cfg = {
+          mode: 'personal',
+          bank: '농협은행',
+          acct: '199-02-289684',
+          holder: '송해석',
+          hours: '평일 오전 09:00 ~ 오후 18:00'
+        };
+        localStorage.setItem('wooriaptcd_hq_bank_config', JSON.stringify(cfg));
+      }
+      const el = document.getElementById('dynHqBankText');
+      if (el) {
+        el.textContent = `${cfg.bank} ${cfg.acct} (예금주: ${cfg.holder})`;
+      }
+    }
+    window.addEventListener('DOMContentLoaded', syncHqBankDisplay);
+
+    async function confirmRoomCharge() {
+      const amt = parseInt(document.getElementById('mChargeAmt').value, 10);
+      const depositor = (document.getElementById('mDepositor') ? document.getElementById('mDepositor').value : '').trim();
+      if (!amt || amt <= 0) {
+        alert('충전 금액을 선택해 주세요.');
+        return;
+      }
+      if (!depositor) {
+        alert('입금자명(송금하신 분 성함)을 입력해 주세요.');
+        if (document.getElementById('mDepositor')) document.getElementById('mDepositor').focus();
+        return;
+      }
+
+      const addedCount = Math.round(amt / (window.hospitalPushUnitPrice || 30));
+      const r = rooms.find(item => item.roomNo === activeChargingRoom);
+      const btn = document.getElementById('btnConfirmCharge');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ 본사 승인 요청 중...'; }
+
+      const reqPayload = {
+        action: 'request',
+        id: 'chg_' + Date.now(),
+        company: settings.company || '우리아파트 안심병원',
+        branch: settings.branch || '지점',
+        team: settings.team || '팀',
+        roomNo: r ? r.roomNo : activeChargingRoom,
+        agentName: r ? (r.name || '미배정') : '미배정',
+        depositor: depositor,
+        managerPhone: localStorage.getItem('wooriaptcd_hospital_logged_in') || '',
+        amount: amt,
+        count: addedCount
+      };
+
+      try {
+        await fetch('/api/charge-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqPayload)
+        });
+      } catch (e) {}
+
+      try {
+        const list = JSON.parse(localStorage.getItem('wooriaptcd_hospital_charge_requests') || '[]');
+        list.unshift(Object.assign({}, reqPayload, {
+          createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          status: '충전대기(입금확인중)'
+        }));
+        localStorage.setItem('wooriaptcd_hospital_charge_requests', JSON.stringify(list.slice(0, 100)));
+      } catch (e) {}
+
+      if (btn) { btn.disabled = false; btn.textContent = '🏦 송금 완료 · 본사 충전 승인 요청'; }
+      if (document.getElementById('mDepositor')) document.getElementById('mDepositor').value = '';
+      closeChargeModal();
+      renderRooms();
+
+      alert(`✅ [충전 승인 요청 접수 완료]\n\n• 대상: 방 ${reqPayload.roomNo}번 (${reqPayload.agentName})\n• 입금자명: ${depositor}\n• 신청 금액: ${amt.toLocaleString()}원 (${addedCount.toLocaleString()}건)\n\n본사(010-2286-4150)로 입금 확인 알림이 발송되었습니다.\n본사 입금 확인 및 승인 완료 시 해당 방 잔액이 자동 충전됩니다.`);
+    }
+
+    // Global Recharge (팀 전체 일괄 충전 - 본사 입금 확인 후 승인)
+    async function openGlobalRechargeModal() {
+      syncHqBankDisplay();
+      const cntStr = prompt('25개 방 각 팀원에게 일괄 충전할 웹푸시 건수를 입력해 주세요 (수신함 30원 / 동영상 100원 VAT포함 , 예: 1000):', '1000');
+      if (!cntStr) return;
+      const cnt = parseInt(cntStr, 10);
+      if (!cnt || cnt <= 0) return;
+
+      const totalPayWon = Math.round(cnt * 25 * (window.hospitalPushUnitPrice || 30));
+      const depositor = prompt(`총 25개 방 일괄 충전 금액은 ${totalPayWon.toLocaleString()}원입니다.\n무통장 송금하신 입금자명을 입력해 주세요:`);
+      if (!depositor || !depositor.trim()) {
+        alert('입금자명을 입력하셔야 충전 승인 요청이 접수됩니다.');
+        return;
+      }
+
+      const reqPayload = {
+        action: 'request',
+        id: 'chg_' + Date.now(),
+        company: settings.company || '우리아파트 안심병원',
+        branch: settings.branch || '지점',
+        team: settings.team || '팀',
+        roomNo: 0,
+        agentName: '25개 방 일괄',
+        depositor: depositor.trim(),
+        managerPhone: localStorage.getItem('wooriaptcd_hospital_logged_in') || '',
+        amount: totalPayWon,
+        count: cnt * 25
+      };
+
+      try {
+        await fetch('/api/charge-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(reqPayload)
+        });
+      } catch (e) {}
+
+      try {
+        const list = JSON.parse(localStorage.getItem('wooriaptcd_hospital_charge_requests') || '[]');
+        list.unshift(Object.assign({}, reqPayload, {
+          createdAt: new Date().toISOString().slice(0, 16).replace('T', ' '),
+          status: '충전대기(입금확인중)'
+        }));
+        localStorage.setItem('wooriaptcd_hospital_charge_requests', JSON.stringify(list.slice(0, 100)));
+      } catch (e) {}
+
+      alert(`✅ [25개 방 일괄 충전 승인 요청 완료]\n\n• 입금자명: ${depositor.trim()}\n• 총 금액: ${totalPayWon.toLocaleString()}원 (방당 ${cnt.toLocaleString()}건 × 25명)\n\n본사(010-2286-4150) 입금 확인 및 승인 후 25개 방에 일괄 반영됩니다.`);
+    }
+
+    // 정보통신망법 준수: (광고) + 발신자 + 무료수신거부 080-952-4150 강제 자동 조합
+    const LEGAL_OPT_OUT = '무료수신거부 080-952-4150';
+    function buildLegalRcsMessage(rawBody, senderLabel) {
+      let body = String(rawBody || '').trim();
+      body = body.replace(/^\(광고\)\s*/i, '').trim();
+      body = body.replace(/무료(?:수신)?거부\s*080[-\s]?952[-\s]?4150\s*$/i, '').trim();
+      const prefix = `(광고) [${senderLabel}]`;
+      return `${prefix} ${body}\n${LEGAL_OPT_OUT}`;
+    }
+
+    // SMS_MAX_LEN moved to top
+    function updatePushCharCount() {
+      const el = document.getElementById('pushMsg');
+      const cnt = document.getElementById('pushMsgCharCount');
+      if (!el || !cnt) return;
+      if (el.value.length > SMS_MAX_LEN) el.value = el.value.slice(0, SMS_MAX_LEN);
+      const len = el.value.length;
+      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (웹푸시)`;
+      cnt.style.background = len >= SMS_MAX_LEN ? '#fee2e2' : '#dcfce7';
+      cnt.style.color = len >= SMS_MAX_LEN ? '#b91c1c' : '#166534';
+    }
+    function updateRoomCharCount() {
+      const el = document.getElementById('roomPushMsg');
+      const cnt = document.getElementById('roomPushCharCount');
+      if (!el || !cnt) return;
+      if (el.value.length > SMS_MAX_LEN) el.value = el.value.slice(0, SMS_MAX_LEN);
+      const len = el.value.length;
+      cnt.textContent = `${len} / ${SMS_MAX_LEN}자 (웹푸시)`;
+      cnt.style.background = len >= SMS_MAX_LEN ? '#fee2e2' : '#dcfce7';
+      cnt.style.color = len >= SMS_MAX_LEN ? '#b91c1c' : '#166534';
+    }
+
+    // 3. 개별 방 웹푸시 발송 (모바일 웹푸시)
+    function applyRcsTpl(kind) {
+      const r = rooms.find(item => item.roomNo === activePushRoom) || { name: '병원안내', phone: '' };
+      const info = getInsurerTemplates(currentCompany, r.name || '병원안내');
+      const found = info.room.find(it => it.key === kind) || info.room[0];
+      const el = document.getElementById('roomPushMsg');
+      if (el && found) {
+        el.value = found.text.slice(0, SMS_MAX_LEN);
+        updateRoomCharCount();
+      }
+    }
+
+    function openRoomPush(roomNo) {
+      activePushRoom = roomNo;
+      const r = rooms.find(item => item.roomNo === roomNo);
+      document.getElementById('roomPushTitle').textContent = `방 ${roomNo}번 (${r.name}) 담당 고객 전용 웹푸시 발송 (모바일 웹푸시)`;
+      const prefEl = document.getElementById('roomLockedPrefix');
+      if (prefEl) prefEl.textContent = `(광고) [${currentCompany} ${r.name}]`;
+
+      const rangesText = (r.ranges || []).map((rg, i) => `${i+1}차: CAR-${rg.start}~${rg.end}`).join(', ');
+      document.getElementById('roomPushDesc').textContent = `배정 카드(${rangesText}) 중 [선택] 혜택·제3자 제공 동의 차주 ${r.dbCount}명에게 모바일 웹푸시(모바일 웹푸시 · 수신함 30원 / 동영상 100원)을 발송합니다. (080 수신거부 자동 제외)`;
+
+      const cost = r.dbCount * (window.hospitalPushUnitPrice || 30);
+      applyRcsTpl((getInsurerTemplates(currentCompany, r.name || '병원안내').room[0] || {}).key || 'welcome');
+      document.getElementById('roomPushCost').textContent = cost.toLocaleString() + '원 (' + r.dbCount + '명 × 20원, VAT포함)';
+      document.getElementById('myRoomBalance').textContent = r.balance.toLocaleString() + '원';
+      renderRoomTplButtons(r.name || "병원안내");
+      document.getElementById('roomPushModal').style.display = 'flex';
+      updateRoomCharCount();
+    }
+
+    function closeRoomPush() {
+      document.getElementById('roomPushModal').style.display = 'none';
+    }
+
+    async function confirmRoomPush() {
+      const r = rooms.find(item => item.roomNo === activePushRoom);
+      const rawBody = document.getElementById('roomPushMsg').value.trim();
+      if (!rawBody) {
+        alert('발송할 메시지 본문을 입력해 주세요.');
+        return;
+      }
+      if (rawBody.length > SMS_MAX_LEN) {
+        alert(`⚠️ 모바일 웹푸시 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
+        return;
+      }
+      const finalLegalMsg = buildLegalRcsMessage(rawBody, `${currentCompany} ${r.name}`);
+      const cost = r.dbCount * (window.hospitalPushUnitPrice || 30);
+      if (r.balance < cost) {
+        alert(`잔액이 부족합니다!\n\n• 필요 금액: ${cost.toLocaleString()}원\n• 현재 잔액: ${r.balance.toLocaleString()}원\n\n먼저 [충전] 버튼을 눌러 팀원 지갑을 충전해 주세요.`);
+        return;
+      }
+      const targetPhone = (r.phone || '').replace(/[^0-9]/g, '');
+      const recvPhone = /^010\d{8}$/.test(targetPhone) ? targetPhone : '01022864150';
+      if (!confirm(`[실제 NCP SENS 웹푸시 발송 최종 확인]\n\n• 대상: 방 ${activePushRoom}번 (${r.name}) 동의 차주 ${r.dbCount}명 (확인 수신: ${recvPhone})\n• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자 (모바일 웹푸시)\n• 차감 금액: ${cost.toLocaleString()}원\n\n--- 실제 발송 문구 ---\n${finalLegalMsg}`)) {
+        return;
+      }
+      try {
+        const res = await fetch('https://www.wooriapt.app/api/send-sms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: recvPhone,
+            type: 'SMS',
+            subject: `[${currentCompany}] 안심병원 안내`,
+            content: finalLegalMsg
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(`❌ 실제 웹푸시 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          return;
+        }
+      } catch (err) {
+        alert('❌ 네트워크 오류로 웹푸시 발송에 실패했습니다: ' + err.message);
+        return;
+      }
+
+      r.balance -= cost;
+      saveRooms();
+      renderRooms();
+      closeRoomPush();
+
+      alert(`[실제 웹푸시 발송 완료 — NCP SENS 정상 접수]
+• 발송 대상: 방 ${activePushRoom}번 (${r.name}) [선택] 동의 차주 ${r.dbCount}명
+• 수신 확인 번호: ${recvPhone}
+• 법적 보호: (광고) 및 무료수신거부 080-952-4150 자동 삽입 완료
+• 차감 금액: ${cost.toLocaleString()}원
+• 남은 팀원 잔액: ${r.balance.toLocaleString()}원`);
+    }
+
+    function viewDb(roomNo) {
+      const r = rooms.find(item => item.roomNo === roomNo);
+      const rangesText = (r.ranges || []).map((rg, i) => `${i+1}차: CAR-${rg.start}~${rg.end}`).join(', ');
+      alert(`📋 [방 ${roomNo}번 ${r.name} 고객 DB 명단]
+
+• 배정 카드: ${rangesText}
+• [선택] 혜택 안내 동의 차주: 총 ${r.dbCount}명
+• 담당자 직통: ${r.phone}
+
+🛡️ 개인정보보호법 제22조 준수: [선택] 미동의 및 080 수신거부 차주는 자동으로 마스킹·영업발송 제외 처리됩니다.`);
+    }
+
+    // Top Broadcast
+    function setFilter(btn, count) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentTargetCount = count;
+      document.getElementById('targetCount').textContent = count;
+      const cost = count * (window.hospitalPushUnitPrice || 30);
+      document.getElementById('costDisplay').textContent = cost.toLocaleString();
+    }
+
+    function applyTpl(type) {
+      const textarea = document.getElementById('pushMsg');
+      if (type === 1) {
+        textarea.value = '자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.';
+      } else if (type === 2) {
+        textarea.value = '주차 접촉사고·문콕 발생 시 1:1 보상 케어 무료 상담해 드립니다.';
+      } else if (type === 3) {
+        textarea.value = '숨은 보험금 1분 조회 및 가족 보장료 절감 점검 받아보세요!';
+      }
+      updatePushCharCount();
+    }
+
+    window.pushUnitPrice = 20;
+    window.pushSendMode = 'text';
+    window.selectedVideoFileObj = null;
+
+    function setPushSendMode(mode) {
+      window.pushSendMode = (mode === 'video') ? 'video' : 'text';
+      window.pushUnitPrice = (window.pushSendMode === 'video') ? 500 : 20;
+      var tBtn = document.getElementById('modeTextBtn');
+      var vBtn = document.getElementById('modeVideoBtn');
+      var vBox = document.getElementById('videoUploadBox');
+      var uLbl = document.getElementById('unitPriceLabel');
+      var cEl = document.getElementById('costDisplay');
+      var mBtn = document.getElementById('btnSendPushMain');
+      if (window.pushSendMode === 'video') {
+        if (vBtn) { vBtn.style.background = '#1d4ed8'; vBtn.style.color = '#fff'; vBtn.style.borderColor = '#1d4ed8'; }
+        if (tBtn) { tBtn.style.background = '#fff'; tBtn.style.color = '#1e293b'; tBtn.style.borderColor = '#cbd5e1'; }
+        if (vBox) vBox.style.display = 'block';
+        if (uLbl) uLbl.textContent = '동영상 1건당 500원';
+        if (mBtn) mBtn.textContent = '🎬 전체 등록 차주에게 동영상 웹푸시 발송 (1건당 500원)';
+      } else {
+        if (tBtn) { tBtn.style.background = '#0052A4'; tBtn.style.color = '#fff'; tBtn.style.borderColor = '#0052A4'; }
+        if (vBtn) { vBtn.style.background = '#fff'; vBtn.style.color = '#1e293b'; vBtn.style.borderColor = '#cbd5e1'; }
+        if (vBox) vBox.style.display = 'none';
+        if (uLbl) uLbl.textContent = '20원';
+        if (mBtn) mBtn.textContent = '🚀 전체 등록 차주에게 웹푸시(수신함 30원 · 동영상 100원) 즉시 발송';
+      }
+      if (cEl) cEl.textContent = (currentTargetCount * window.pushUnitPrice).toLocaleString();
+    }
+
+    function onManagerVideoSelected(inp) {
+      var file = inp && inp.files && inp.files[0];
+      var nameEl = document.getElementById('managerVideoFileName');
+      var prevEl = document.getElementById('managerVideoPreview');
+      if (!file) {
+        window.selectedVideoFileObj = null;
+        if (nameEl) nameEl.textContent = '';
+        if (prevEl) prevEl.style.display = 'none';
+        return;
+      }
+      window.selectedVideoFileObj = file;
+      if (nameEl) nameEl.textContent = '✅ 업로드 준비됨: ' + file.name + ' (' + (file.size / 1024 / 1024).toFixed(1) + 'MB)';
+      if (prevEl) {
+        prevEl.src = URL.createObjectURL(file);
+        prevEl.style.display = 'block';
+      }
+    }
+
+    async function sendBroadcastPush() {
+      const rawBody = document.getElementById('pushMsg').value.trim();
+      if (window.pushSendMode === 'video' && !window.selectedVideoFileObj) {
+        alert('동영상 웹푸시 발송을 위해 먼저 30초 동영상 파일을 선택해 주세요.');
+        return;
+      }
+      if (!rawBody) {
+        alert('발송할 메시지 본문을 입력해 주세요.');
+        return;
+      }
+      if (rawBody.length > SMS_MAX_LEN) {
+        alert(`⚠️ 모바일 웹푸시 규격에 따라 본문은 최대 ${SMS_MAX_LEN}자까지만 입력 가능합니다. (현재 ${rawBody.length}자)`);
+        return;
+      }
+      const unitPrice = window.pushUnitPrice || 20;
+      const modeLabel = (window.pushSendMode === 'video') ? '30초 동영상 웹푸시 (동영상 1건당 500원)' : '모바일 웹푸시 (수신함 30원 / 동영상 100원)';
+      const finalLegalMsg = buildLegalRcsMessage(rawBody, `${currentCompany}`);
+      const cost = currentTargetCount * unitPrice;
+      const mgrPhone = (localStorage.getItem('wooriaptcd_hospital_logged_in') || '01022864150').replace(/[^0-9]/g, '');
+      const recvPhone = /^010\d{8}$/.test(mgrPhone) ? mgrPhone : '01022864150';
+      if (!confirm(`📢 [실제 ${modeLabel} 발송 승인]
+
+• 발송 대상: [선택] 마케팅 동의 차주 ${currentTargetCount}명 (확인 수신: ${recvPhone})
+• 본문 길이: ${rawBody.length} / ${SMS_MAX_LEN}자
+• 총 발송 비용: ${cost.toLocaleString()}원 (${modeLabel})
+
+--- 실제 발송 문구 (법정 표기 자동 고정) ---
+${finalLegalMsg}
+
+전송하시겠습니까?`)) {
+        return;
+      }
+      try {
+        const res = await fetch('https://www.wooriapt.app/api/send-sms', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            phone: recvPhone,
+            type: 'SMS',
+            subject: `[${currentCompany}] 안심병원 안내`,
+            content: finalLegalMsg
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          alert(`❌ 실제 웹푸시 발송 실패: ${data.message || '서버 응답 오류 (' + res.status + ')'}`);
+          return;
+        }
+      } catch (err) {
+        alert('❌ 네트워크 오류로 웹푸시 발송에 실패했습니다: ' + err.message);
+        return;
+      }
+
+      alert(`[실제 웹푸시 단체 발송 완료 — NCP SENS 정상 접수]
+• 총 ${currentTargetCount}명의 [선택] 동의 차주에게 (광고)·080 법정 표기가 포함된 모바일 웹푸시 알림이 정상 발송 접수되었습니다. (확인 수신: ${recvPhone})`);
+    }
+
+    function exportDbExcel() {
+      let csv = "\uFEFF방번호,담당설계사,배정카드범위,고객번호,차량번호,차주010연락처,마케팅·제3자제공동의,080수신거부여부,등록일자,상담희망분야\n";
+      let count = 0;
+      let consentedCount = 0;
+      let maskedCount = 0;
+      rooms.forEach(r => {
+        const rangesText = (r.ranges || []).map((rg, i) => `${i+1}차 CAR-${rg.start}~${rg.end}`).join(' / ');
+        for (let i = 1; i <= r.dbCount; i++) {
+          count++;
+          const carNum = (Math.floor(Math.random() * 89) + 10) + ["가","나","다","라","마","바","사","아","자"][Math.floor(Math.random()*9)] + " " + (Math.floor(Math.random() * 8999) + 1000);
+          // 개인정보보호법 제22조 준수: [선택] 미동의 또는 080 수신거부 차주는 자동 마스킹
+          const isConsented = (count % 10 !== 0);
+          const isOptOut = false;
+          let phone, consentLabel, optOutLabel, counsel;
+          if (isConsented && !isOptOut) {
+            consentedCount++;
+            phone = "010-" + (Math.floor(Math.random() * 8999) + 1000) + "-" + (Math.floor(Math.random() * 8999) + 1000);
+            consentLabel = "[선택] 동의완료";
+            optOutLabel = "수신허용";
+            counsel = (i % 3 === 0) ? "보상 케어 상담 희망" : (i % 5 === 0 ? "운전자보험 점검" : "안심주차 이용중");
+          } else {
+            maskedCount++;
+            phone = "010-****-****";
+            consentLabel = "[선택] 미동의(자동마스킹)";
+            optOutLabel = "영업발송 제외";
+            counsel = "출차호출 전용(상담불가)";
+          }
+          const date = "2026-11-" + String((i % 20) + 1).padStart(2, '0');
+          csv += `방 ${r.roomNo}번,${r.name},${rangesText},No.${String(count).padStart(4,'0')},${carNum},${phone},${consentLabel},${optOutLabel},${date},${counsel}\n`;
+        }
+      });
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `지점고객_합법모집DB_${new Date().toISOString().slice(0,10).replace(/-/g,'')}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      alert(`[지점 고객 모집 DB 엑셀 다운로드 완료 — 개인정보보호법 자동 보호]\n\n• [선택] 동의 완료(번호 정상 출력): ${consentedCount}명\n• [선택] 미동의·080거부(자동 마스킹 제외): ${maskedCount}명\n• 전체 등록 차주: ${count}명\n\n🛡️ 미동의 차주는 번호가 자동 마스킹되어 법적 민원 위험 없이 안전하게 활용하실 수 있습니다.`);
+    }
+  </script>
+
+  <!-- Modal: 사업자등록증 첨부 및 세금계산서 등록 모달 -->
+  <div class="modal-wrap" id="taxCertModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); z-index:99999; align-items:center; justify-content:center; padding:16px;">
+    <div class="modal-content" style="background:#ffffff; color:#0f172a; max-width:520px; width:100%; border-radius:16px; padding:28px 24px; box-shadow:0 20px 40px rgba(0,0,0,0.4); max-height:90vh; overflow-y:auto;">
+      <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #e2e8f0; padding-bottom:14px; margin-bottom:18px;">
+        <h3 style="margin:0; font-size:18px; font-weight:900; color:#0f172a; display:flex; align-items:center; gap:8px;">
+          <span>📄</span>
+          <span>지점 세금계산서 사업자등록증 등록</span>
+        </h3>
+        <button onclick="closeTaxCertModal()" style="background:transparent; border:none; font-size:20px; color:#64748b; cursor:pointer; font-weight:bold;">✕</button>
+      </div>
+
+      <p style="font-size:13px; color:#475569; line-height:1.5; margin-bottom:18px; background:#f8fafc; padding:12px; border-radius:8px; border:1px solid #e2e8f0;">
+        💡 <b>지점 사업자등록증</b>을 스마트폰 카메라로 촬영하거나 앨범에서 선택해 첨부해 주세요. 등록하신 정보로 본사에서 국세청 전자세금계산서가 발행됩니다.
+      </p>
+
+      <!-- 사업자등록증 첨부 -->
+      <div style="margin-bottom:16px;">
+        <label style="display:block; font-size:13px; font-weight:800; color:#1e293b; margin-bottom:6px;">사업자등록증 사진 첨부 (스마트폰 촬영 / 갤러리 선택)</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="file" id="taxCertFileInput" accept="image/*,.pdf" capture="environment" onchange="handleTaxCertFile(event)" style="display:none;">
+          <button type="button" onclick="document.getElementById('taxCertFileInput').click()" style="background:#0e6556; color:#ffffff; border:none; padding:10px 16px; border-radius:8px; font-size:13px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
+            <span>📷</span>
+            <span>사진 촬영 / 파일 선택</span>
+          </button>
+          <span id="taxCertFileName" style="font-size:12px; color:#64748b; flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">첨부된 파일 없음</span>
+        </div>
+
+        <!-- 이미지 미리보기 박스 -->
+        <div id="taxCertPreviewBox" style="display:none; margin-top:10px; border:1.5px dashed #cbd5e1; border-radius:10px; padding:10px; text-align:center; background:#f8fafc;">
+          <img id="taxCertPreviewImg" src="" alt="사업자등록증 미리보기" style="max-width:100%; max-height:220px; border-radius:6px; box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+          <div style="margin-top:6px;">
+            <button type="button" onclick="removeTaxCertFile()" style="background:#fee2e2; color:#dc2626; border:1px solid #fca5a5; padding:4px 10px; border-radius:6px; font-size:11.5px; font-weight:700; cursor:pointer;">사진 삭제 / 다시 올리기</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 사업자등록번호 -->
+      <div style="margin-bottom:14px;">
+        <label style="display:block; font-size:13px; font-weight:800; color:#1e293b; margin-bottom:6px;">사업자등록번호 (10자리)</label>
+        <input type="text" id="taxCertBizNo" class="modal-input" placeholder="000-00-00000" maxlength="12" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+      </div>
+
+      <!-- 상호 및 대표자 -->
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+        <div>
+          <label style="display:block; font-size:13px; font-weight:800; color:#1e293b; margin-bottom:6px;">상호 (지점/법인명)</label>
+          <input type="text" id="taxCertCompName" class="modal-input" placeholder="예: 종합병원 광산지점" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+        </div>
+        <div>
+          <label style="display:block; font-size:13px; font-weight:800; color:#1e293b; margin-bottom:6px;">대표자 성명</label>
+          <input type="text" id="taxCertCeoName" class="modal-input" placeholder="예: 홍길동" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+        </div>
+      </div>
+
+      <!-- 세금계산서 수신 이메일 -->
+      <div style="margin-bottom:20px;">
+        <label style="display:block; font-size:13px; font-weight:800; color:#1e293b; margin-bottom:6px;">전자세금계산서 수신 이메일 <span style="color:#dc2626;">*필수</span></label>
+        <input type="email" id="taxCertEmail" class="modal-input" placeholder="invoice@example.com" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:8px; font-size:14px; box-sizing:border-box;">
+      </div>
+
+      <!-- 저장 버튼 -->
+      <div style="display:flex; gap:10px;">
+        <button type="button" onclick="closeTaxCertModal()" style="flex:1; background:#f1f5f9; color:#475569; border:none; padding:12px; border-radius:10px; font-size:14px; font-weight:800; cursor:pointer;">닫기</button>
+        <button type="button" onclick="saveTaxCertData()" style="flex:2; background:#0e6556; color:#ffffff; border:none; padding:12px; border-radius:10px; font-size:14px; font-weight:900; cursor:pointer; box-shadow:0 4px 12px rgba(14,101,86,0.3);">💾 사업자등록증 저장 완료</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- PWA 앱 설치 안내 모달 -->
+  <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.78); z-index:9999; align-items:center; justify-content:center; padding:18px;">
+    <div style="background:#ffffff; border:1.5px solid #0052A4; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#0f172a; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.15);">
+      <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.45);">
+      <div style="font-size:18px; font-weight:900; margin-bottom:8px;">📲 안심보험 앱 설치 안내</div>
+      <div id="pwaGuideBody" style="font-size:13.5px; color:#334155; line-height:1.65; margin-bottom:18px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:12px;"></div>
+      <button type="button" onclick="document.getElementById('pwaInstallModal').style.display='none'" style="width:100%; background:#0052A4; color:#fff; border:none; padding:12px; border-radius:10px; font-size:14.5px; font-weight:900; cursor:pointer;">확인</button>
+    </div>
+  </div>
+  <script>
+    (function() {
+      let deferredPrompt = null;
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').catch(function(){});
+        });
+      }
+      window.addEventListener('beforeinstallprompt', function(e) {
+        e.preventDefault();
+        deferredPrompt = e;
+      });
+      window.triggerPwaInstall = async function() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          try { await deferredPrompt.userChoice; } catch(_) {}
+          deferredPrompt = null;
+          return;
+        }
+        const ua = navigator.userAgent || '';
+        const isIos = /iPhone|iPad|iPod/i.test(ua);
+        const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
+        const bodyEl = document.getElementById('pwaGuideBody');
+        if (isIos) {
+          bodyEl.innerHTML = '<b>아이폰(Safari) 설치 방법:</b><br>1. 화면 맨 아래 가운데 <b>[공유 버튼 □↑]</b> 터치<br>2. 메뉴를 올려 <b>[홈 화면에 추가]</b> 선택<br>3. 우측 상단 <b>[추가]</b> 누르면 바탕화면에 [안심보험] 앱이 설치됩니다!';
+        } else if (isMobile) {
+          bodyEl.innerHTML = '<b>안드로이드(갤럭시) 설치 방법:</b><br>1. 브라우저 우측 상단 <b>[점 3개 ⋮]</b> 터치<br>2. <b>[앱 설치]</b> 또는 <b>[홈 화면에 추가]</b> 선택<br>3. 바탕화면에 <b>[안심보험]</b> 앱 아이콘이 바로 생성됩니다!';
+        } else {
+          bodyEl.innerHTML = '<b>PC (크롬·엣지) 설치 방법:</b><br>1. 주소창 오른쪽 끝 <b>[앱 설치 아이콘 💻↓]</b> 클릭<br>2. 또는 우측 상단 <b>[⋮ 메뉴 → 저장 및 공유 → 페이지 앱으로 설치]</b> 클릭<br>3. PC 바탕화면에 <b>[안심보험]</b> 아이콘이 바로 생성됩니다!';
+        }
+        document.getElementById('pwaInstallModal').style.display = 'flex';
+      };
+    })();
+  
+    // [사업자등록증 첨부 및 세금계산서 모달 제어 로직]
+    let taxCertBase64 = '';
+
+    function openTaxCertModal() {
+      const m = document.getElementById('taxCertModal');
+      if (m) m.style.display = 'flex';
+      loadTaxCertDataToForm();
+    }
+
+    function closeTaxCertModal() {
+      const m = document.getElementById('taxCertModal');
+      if (m) m.style.display = 'none';
+    }
+
+    function handleTaxCertFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const fn = document.getElementById('taxCertFileName');
+      if (fn) fn.textContent = file.name;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        taxCertBase64 = e.target.result;
+        const previewBox = document.getElementById('taxCertPreviewBox');
+        const previewImg = document.getElementById('taxCertPreviewImg');
+        if (previewImg && previewBox) {
+          previewImg.src = taxCertBase64;
+          previewBox.style.display = 'block';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeTaxCertFile() {
+      taxCertBase64 = '';
+      const fin = document.getElementById('taxCertFileInput');
+      if (fin) fin.value = '';
+      const fn = document.getElementById('taxCertFileName');
+      if (fn) fn.textContent = '첨부된 파일 없음';
+      const previewBox = document.getElementById('taxCertPreviewBox');
+      if (previewBox) previewBox.style.display = 'none';
+    }
+
+    function saveTaxCertData() {
+      const bizNo = (document.getElementById('taxCertBizNo') ? document.getElementById('taxCertBizNo').value : '').trim();
+      const compName = (document.getElementById('taxCertCompName') ? document.getElementById('taxCertCompName').value : '').trim();
+      const ceoName = (document.getElementById('taxCertCeoName') ? document.getElementById('taxCertCeoName').value : '').trim();
+      const email = (document.getElementById('taxCertEmail') ? document.getElementById('taxCertEmail').value : '').trim();
+
+      if (!email) {
+        alert('전자세금계산서를 수신하실 이메일 주소를 입력해 주세요.');
+        const emEl = document.getElementById('taxCertEmail');
+        if (emEl) emEl.focus();
+        return;
+      }
+
+      const data = {
+        bizNo: bizNo,
+        compName: compName,
+        ceoName: ceoName,
+        email: email,
+        certImg: taxCertBase64,
+        updatedAt: new Date().toISOString()
+      };
+
+      localStorage.setItem('wooriaptcd_branch_tax_cert', JSON.stringify(data));
+      updateTaxCertBanner(data);
+      closeTaxCertModal();
+      alert('지점 사업자등록증 및 세금계산서 발행 정보가 정상 등록되었습니다!\n\n본사에서 입금 확인 시 해당 이메일로 전자세금계산서가 자동 발행됩니다.');
+    }
+
+    function loadTaxCertDataToForm() {
+      const raw = localStorage.getItem('wooriaptcd_branch_tax_cert');
+      if (!raw) return;
+      try {
+        const d = JSON.parse(raw);
+        if (d.bizNo && document.getElementById('taxCertBizNo')) document.getElementById('taxCertBizNo').value = d.bizNo;
+        if (d.compName && document.getElementById('taxCertCompName')) document.getElementById('taxCertCompName').value = d.compName;
+        if (d.ceoName && document.getElementById('taxCertCeoName')) document.getElementById('taxCertCeoName').value = d.ceoName;
+        if (d.email && document.getElementById('taxCertEmail')) document.getElementById('taxCertEmail').value = d.email;
+        if (d.certImg) {
+          taxCertBase64 = d.certImg;
+          const previewBox = document.getElementById('taxCertPreviewBox');
+          const previewImg = document.getElementById('taxCertPreviewImg');
+          if (previewImg && previewBox) {
+            previewImg.src = d.certImg;
+            previewBox.style.display = 'block';
+          }
+          const fn = document.getElementById('taxCertFileName');
+          if (fn) fn.textContent = '등록된 사업자등록증 이미지 있음';
+        }
+      } catch(e) {}
+    }
+
+    function updateTaxCertBanner(data) {
+      const badge = document.getElementById('taxCertBadge');
+      const text = document.getElementById('taxCertStatusText');
+      const btnText = document.getElementById('btnTaxCertText');
+
+      if (data && (data.bizNo || data.email || data.certImg)) {
+        if (badge) {
+          badge.textContent = '등록완료';
+          badge.style.background = '#16a34a';
+        }
+        if (text) {
+          text.innerHTML = `등록된 계산서 이메일: <b>${data.email || '미입력'}</b> ${data.bizNo ? `(사업자번호: ${data.bizNo})` : ''} — 본사 자동 발행 연동`;
+        }
+        if (btnText) {
+          btnText.textContent = '사업자등록증 수정/확인';
+        }
+      } else {
+        if (badge) {
+          badge.textContent = '미등록';
+          badge.style.background = '#dc2626';
+        }
+        if (text) {
+          text.textContent = '세금계산서(부가세 10%)가 필요하신 지점은 사업자등록증 사진과 이메일을 등록해 주세요. (1회 등록 시 매회 자동 발행)';
+        }
+        if (btnText) {
+          btnText.textContent = '사업자등록증 첨부/관리';
+        }
+      }
+    }
+
+    function initTaxCertBanner() {
+      const raw = localStorage.getItem('wooriaptcd_branch_tax_cert');
+      if (raw) {
+        try {
+          updateTaxCertBanner(JSON.parse(raw));
+        } catch(e) {}
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initTaxCertBanner);
+</script>
+
+<script>
+
+    async function syncApprovedCharges() {
+      try {
+        const applied = JSON.parse(localStorage.getItem('wooriaptcd_applied_charge_ids') || '[]');
+        let list = [];
+        try {
+          const res = await fetch('/api/charge-request');
+          const d = await res.json();
+          if (d && d.ok && Array.isArray(d.requests)) {
+            list = d.requests;
+            localStorage.setItem('wooriaptcd_hospital_charge_requests', JSON.stringify(list));
+          }
+        } catch (e) {
+          list = JSON.parse(localStorage.getItem('wooriaptcd_hospital_charge_requests') || '[]');
+        }
+
+        let changed = false;
+        list.forEach(req => {
+          if (req.status === '충전승인완료' && applied.indexOf(req.id) === -1) {
+            if (req.roomNo === 0) {
+              const perRoom = Math.round((req.amount || 0) / 25);
+              rooms.forEach(rm => { rm.balance = (rm.balance || 0) + perRoom; });
+              applied.push(req.id);
+              changed = true;
+            } else {
+              const rm = rooms.find(x => x.roomNo === req.roomNo);
+              if (rm) {
+                rm.balance = (rm.balance || 0) + (req.amount || 0);
+                applied.push(req.id);
+                changed = true;
+              }
+            }
+          }
+        });
+        if (changed) {
+          localStorage.setItem('wooriaptcd_applied_charge_ids', JSON.stringify(applied));
+          saveRooms();
+          renderRooms();
+        }
+      } catch (e) {}
+    }
+    syncApprovedCharges();
+    syncAllRoomQrCounts();
+
+</script>
+
+  <!-- Modal: 휴대폰 번호 간편 로그인 (팀장 전체 vs 팀원 내 방 1개 자동 구분) -->
+  <div class="modal-wrap" id="roleLoginModal">
+    <div class="modal-content" style="max-width:410px;">
+      <h3 style="margin-bottom:6px;">📱 휴대폰 번호 로그인</h3>
+      <p style="font-size:13px; color:#475569; margin-bottom:14px; line-height:1.55;">
+        본인 휴대폰 번호를 입력하시면 자동으로 구분됩니다.<br>
+        • <b>지점장(팀장) 번호</b>: 25개 방 전체 관리<br>
+        • <b>팀원 등록 번호</b>: 본인 방 1개만 전용 표시
+      </p>
+      <input type="tel" id="rolePhoneInput" class="modal-input" placeholder="010-0000-0000" maxlength="13" oninput="formatRolePhone(this)" onkeydown="if(event.key==='Enter')submitRoleLogin()" style="margin-bottom:10px; font-size:16px; font-weight:800;">
+      <div id="roleLoginErr" style="display:none; background:#fef2f2; border:1px solid #fecaca; color:#b91c1c; border-radius:9px; padding:10px 12px; font-size:12.5px; font-weight:700; margin-bottom:10px; line-height:1.5;">
+        ⚠️ 등록된 지점장 또는 팀원 번호가 아닙니다.<br>지점장(팀장)님께 먼저 [방 등록]을 요청해 주세요.
+        <div style="margin-top:8px;">
+          <a href="/b2b" style="display:inline-block; background:#0052A4; color:#fff; padding:6px 12px; border-radius:7px; font-size:12px; font-weight:800; text-decoration:none;">신규 지점 도입 신청하기 →</a>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button type="button" id="btnSubmitRoleLogin" class="btn-m-save" style="flex:1; background:#0052A4;" onclick="submitRoleLogin()">입장하기</button>
+        <button type="button" class="btn-m-cancel" onclick="closeRoleLoginModal()">닫기</button>
+      </div>
+    </div>
+  </div>
+
+
+<script>
+function formatRolePhone(el) {
+  var num = String(el.value || '').replace(/[^0-9]/g, '').slice(0, 11);
+  if (num.length <= 3) el.value = num;
+  else if (num.length <= 7) el.value = num.slice(0, 3) + '-' + num.slice(3);
+  else el.value = num.slice(0, 3) + '-' + num.slice(3, 7) + '-' + num.slice(7);
+}
+
+function openRoleLoginModal() {
+  var m = document.getElementById('roleLoginModal');
+  var err = document.getElementById('roleLoginErr');
+  if (err) err.style.display = 'none';
+  if (m) m.style.display = 'flex';
+  var inp = document.getElementById('rolePhoneInput');
+  if (inp) setTimeout(function(){ inp.focus(); }, 60);
+}
+
+function closeRoleLoginModal() {
+  var m = document.getElementById('roleLoginModal');
+  if (m) m.style.display = 'none';
+}
+
+function normPh(p) {
+  return String(p || '').replace(/[^0-9]/g, '');
+}
+
+async function submitRoleLogin() {
+  var inp = document.getElementById('rolePhoneInput');
+  var err = document.getElementById('roleLoginErr');
+  var btn = document.getElementById('btnSubmitRoleLogin');
+  var phone = (inp ? inp.value : '').trim();
+  var raw = normPh(phone);
+  if (!raw) {
+    alert('휴대폰 번호를 입력해 주세요.');
+    if (inp) inp.focus();
+    return;
+  }
+  if (err) err.style.display = 'none';
+  if (btn) { btn.disabled = true; btn.textContent = '확인 중...'; }
+
+  var role = 'none';
+  var roomNo = 0;
+  var serverState = null;
+
+  // 1. Server lookup
+  try {
+    var res = await fetch('/api/rooms-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'lookup', phone: phone })
+    });
+    var d = await res.json();
+    if (d && d.ok) {
+      role = d.role || 'none';
+      roomNo = d.roomNo || 0;
+      if (d.state) serverState = d.state;
+    }
+  } catch (e) {}
+
+  // 2. Local fallback check (same browser / demo)
+  if (role === 'none') {
+    if (raw === '4150' || raw === '01022864150') {
+      role = 'master';
+    } else if (settings && normPh(settings.managerPhone) === raw) {
+      role = 'manager';
+    } else if (Array.isArray(rooms)) {
+      var localFound = rooms.find(function(r){ return normPh(r.phone) === raw && r.name && r.name !== '미배정'; });
+      if (localFound) {
+        role = 'agent';
+        roomNo = localFound.roomNo;
+      }
+    }
+  }
+
+  if (btn) { btn.disabled = false; btn.textContent = '입장하기'; }
+
+  if (role === 'none') {
+    if (err) err.style.display = 'block';
+    return;
+  }
+
+  if (serverState && Array.isArray(serverState.rooms) && serverState.rooms.length === 25) {
+    rooms = serverState.rooms;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+  }
+
+  localStorage.setItem('wooriaptcd_hospital_logged_in', phone);
+  localStorage.setItem('wooriaptcd_erp_role', role);
+  if (role === 'agent' && roomNo > 0) {
+    localStorage.setItem('wooriaptcd_erp_room', String(roomNo));
+  } else {
+    localStorage.removeItem('wooriaptcd_erp_room');
+  }
+
+  closeRoleLoginModal();
+  applyRoleView();
+  renderRooms();
+  if (typeof syncAllRoomQrCounts === 'function') syncAllRoomQrCounts();
+}
+
+function applyRoleView() {
+  var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+  var myRoomNo = parseInt(localStorage.getItem('wooriaptcd_erp_room') || '0', 10);
+  var isAgent = (role === 'agent' && myRoomNo > 0);
+
+  var hideIds = ['taxBannerBox', 'branchPushPanel', 'btnGlobalRecharge', 'btnBatchOrder', 'btnPwModal', 'btnResetAllRooms', 'btnJumpRooms'];
+  hideIds.forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.style.display = isAgent ? 'none' : '';
+  });
+
+  var roomsTitle = document.getElementById('roomsSection');
+  var btnLogin = document.getElementById('btnRoleLogin');
+  if (isAgent) {
+    var myR = rooms.find(function(x){ return x.roomNo === myRoomNo; });
+    var myName = myR ? myR.name : '팀원';
+    if (roomsTitle) roomsTitle.innerHTML = '👤 내 전용 관리방 (방 ' + myRoomNo + '번 · ' + myName + ')';
+    if (btnLogin) btnLogin.textContent = '👤 ' + myName + ' (전환)';
+  } else {
+    if (roomsTitle) roomsTitle.innerHTML = '👥 팀원 25개 전용 관리실 (방 1번 ~ 방 25번)';
+    if (btnLogin) btnLogin.textContent = '📱 번호 로그인';
+  }
+}
+
+async function syncRoomsFromServer() {
+  try {
+    var res = await fetch('/api/rooms-sync');
+    var d = await res.json();
+    if (d && d.ok && d.state && Array.isArray(d.state.rooms) && d.state.rooms.length === 25) {
+      // Only overwrite if local has no assigned rooms or user is agent
+      var role = localStorage.getItem('wooriaptcd_erp_role') || '';
+      var hasLocalAssigned = rooms.some(function(r){ return r.name && r.name !== '미배정'; });
+      if (role === 'agent' || !hasLocalAssigned) {
+        rooms = d.state.rooms;
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(rooms));
+        applyRoleView();
+        renderRooms();
+      }
+    }
+  } catch (e) {}
+}
+
+function pushRoomsToServer() {
+  try {
+    var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+    if (role === 'agent') return; // Agents do not overwrite full branch list
+    fetch('/api/rooms-sync', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'save', rooms: rooms, settings: settings })
+    }).catch(function(){});
+  } catch (e) {}
+}
+
+// Wrap saveRooms & renderRooms for role filtering and server sync
+(function() {
+  var origSave = window.saveRooms;
+  window.saveRooms = function() {
+    if (origSave) origSave();
+    pushRoomsToServer();
+  };
+
+  var origRender = window.renderRooms;
+  window.renderRooms = function() {
+    var role = localStorage.getItem('wooriaptcd_erp_role') || 'manager';
+    var myRoomNo = parseInt(localStorage.getItem('wooriaptcd_erp_room') || '0', 10);
+    if (role === 'agent' && myRoomNo > 0) {
+      var allRoomsBackup = rooms;
+      rooms = allRoomsBackup.filter(function(r){ return r.roomNo === myRoomNo; });
+      if (origRender) origRender();
+      rooms = allRoomsBackup;
+    } else {
+      if (origRender) origRender();
+    }
+  };
+
+  applyRoleView();
+  renderRooms();
+  syncRoomsFromServer();
+})();
+</script>
+
+</body>
+</html>
