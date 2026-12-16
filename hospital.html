@@ -235,7 +235,7 @@
       </div>
       <div class="nav-links" style="display:flex; gap:8px; flex-wrap:nowrap; align-items:center;">
         <a href="/72?view=caller" rel="nofollow" class="nav-btn" style="white-space:nowrap;">🚗 안심주차 체험</a>
-        <button onclick="openLoginModal()" class="nav-btn nav-btn-primary" style="white-space:nowrap;">👥 지점 ERP 로그인</button>
+        <button onclick="openLoginModal()" class="nav-btn nav-btn-primary" style="white-space:nowrap; background:#059669; border-color:#059669;">🏥 병원 ERP 로그인</button>
         <a href="/admin" class="nav-btn" style="white-space:nowrap; background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color:#000; border:none; font-weight:900; box-shadow:0 3px 8px rgba(245,158,11,0.4);">🏢 본사 관리자</a>
         <button type="button" onclick="triggerPwaInstall()" class="nav-btn" style="white-space:nowrap; background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; font-weight:900;">📲 앱 설치</button>
       </div>
@@ -730,12 +730,12 @@
         }
 
         if (role === 'none') {
-          alert('등록된 지점장 또는 팀원 휴대폰 번호가 아닙니다.\n지점 도입 신청 또는 지점장님의 방 등록 후 로그인해 주세요.');
+          alert('등록된 병원 관리자 휴대폰 번호가 아닙니다.\n병원 도입 신청 후 로그인해 주세요.');
           return;
         }
       }
 
-      localStorage.setItem('wooriaptcd_logged_in', phone);
+      localStorage.setItem('wooriaptcd_hospital_logged_in', phone);
       localStorage.setItem('wooriaptcd_erp_role', role);
       if (role === 'agent' && roomNo > 0) {
         localStorage.setItem('wooriaptcd_erp_room', String(roomNo));
@@ -749,8 +749,8 @@
   <!-- PWA 앱 설치 안내 모달 -->
   <div id="pwaInstallModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.6); backdrop-filter:blur(4px); z-index:9999; align-items:center; justify-content:center; padding:18px;">
     <div style="background:#ffffff; border:1.5px solid #0052A4; border-radius:18px; padding:24px 20px; max-width:380px; width:100%; color:#0f172a; text-align:center; box-shadow:0 20px 50px rgba(0,0,0,0.15);">
-      <img src="/icon-192.png" alt="안심보험" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.3);">
-      <div style="font-size:18px; font-weight:900; margin-bottom:8px; color:#0f172a;">📲 안심보험 앱 설치 안내</div>
+      <img src="/icon-192.png" alt="안심병원" style="width:68px; height:68px; border-radius:16px; margin-bottom:12px; box-shadow:0 6px 18px rgba(0,82,164,0.3);">
+      <div style="font-size:18px; font-weight:900; margin-bottom:8px; color:#0f172a;">📲 안심병원 앱 설치 안내</div>
       <div id="pwaGuideBody" style="font-size:13.5px; color:#334155; line-height:1.65; margin-bottom:18px; text-align:left; background:#f8fafc; border:1px solid #e2e8f0; padding:14px; border-radius:12px;"></div>
       <button type="button" onclick="document.getElementById('pwaInstallModal').style.display='none'" style="width:100%; background:#0052A4; color:#fff; border:none; padding:12px; border-radius:10px; font-size:14.5px; font-weight:900; cursor:pointer;">확인</button>
     </div>
