@@ -27,6 +27,22 @@
       "destination": "/api/cd-sitemap?name=:name"
     },
     {
+      "source": "/hospital-directory",
+      "destination": "/api/hospital-directory"
+    },
+    {
+      "source": "/hospital-region/:region",
+      "destination": "/api/hospital-directory?region=:region"
+    },
+    {
+      "source": "/hospital-seo/:region/:city/:kind",
+      "destination": "/api/hospital-page?mode=city-kind&region=:region&city=:city&kind=:kind"
+    },
+    {
+      "source": "/hospital-dong/:region/:city/:place",
+      "destination": "/api/hospital-page?mode=dong&region=:region&city=:city&place=:place"
+    },
+    {
       "source": "/directory",
       "destination": "/api/cd-directory"
     },

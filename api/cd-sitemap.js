@@ -14,7 +14,36 @@ const {
   enc,
 } = require("./cd-meta");
 
+const { HOSPITAL_KINDS } = require("./hospital-directory");
+
 const PAGE_SIZE = 2000;
+
+function getHospitalCoreUrls() {
+  const urls = [
+    `${SITE_ORIGIN}/hospital`,
+    `${SITE_ORIGIN}/hospital-directory`,
+  ];
+  for (const r of ["서울특별시", "경기도", "인천광역시", "부산광역시", "대구광역시", "광주광역시", "대전광역시", "울산광역시", "세종특별자치시", "강원특별자치도", "충청북도", "충청남도", "전북특별자치도", "전라남도", "경상북도", "경상남도", "제주특별자치도"]) {
+    urls.push(`${SITE_ORIGIN}/hospital-region/${enc(r)}`);
+  }
+  return urls;
+}
+
+function getHospitalCityUrls() {
+  const out = [];
+  for (const c of seoData.cities) {
+    const r = enc(c[0]);
+    const ct = enc(c[1]);
+    for (const k of HOSPITAL_KINDS) {
+      out.push(`${SITE_ORIGIN}/hospital-seo/${r}/${ct}/${k.slug}`);
+    }
+  }
+  return out;
+}
+
+function getHospitalDongUrls() {
+  return seoData.dongs.map(d => `${SITE_ORIGIN}/hospital-dong/${enc(d[0])}/${enc(d[1])}/${enc(d[2])}`);
+}
 
 function getAllCityInsurerUrls() {
   const out = [];
@@ -127,6 +156,10 @@ function buildSitemapIndex() {
   const children = [
     `${SITE_ORIGIN}/sitemaps/cd-core.xml`,
     `${SITE_ORIGIN}/sitemaps/cd-team.xml`,
+    `${SITE_ORIGIN}/sitemaps/cd-hospital-core.xml`,
+    `${SITE_ORIGIN}/sitemaps/cd-hospital-city-1.xml`,
+    `${SITE_ORIGIN}/sitemaps/cd-hospital-dong-1.xml`,
+    `${SITE_ORIGIN}/sitemaps/cd-hospital-dong-2.xml`,
   ];
   for (let i = 1; i <= dongPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-dong-${i}.xml`);
   for (let i = 1; i <= ckPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-kind-${i}.xml`);
@@ -142,6 +175,9 @@ function buildSitemapIndex() {
 
 async function runIndexNow(batchMode) {
   const priorityUrls = [
+    ...getHospitalCoreUrls(),
+    ...getHospitalCityUrls(),
+    ...getHospitalDongUrls(),
     ...getCoreUrls(),
     ...getAllTeamUrls(),
     ...getAllCityKindUrls(),
@@ -222,6 +258,18 @@ module.exports = async (req, res) => {
       xml = buildSitemapIndex();
     } else if (name === "core") {
       xml = buildUrlset(getCoreUrls(), "0.95", "daily");
+    } else if (name === "hospital-core") {
+      xml = buildUrlset(getHospitalCoreUrls(), "0.95", "daily");
+    } else if (/^hospital-city-(\d+)$/.test(name)) {
+      const p = Number(name.split("-")[2]);
+      const all = getHospitalCityUrls();
+      const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+      if (slice.length) xml = buildUrlset(slice, "0.85", "weekly");
+    } else if (/^hospital-dong-(\d+)$/.test(name)) {
+      const p = Number(name.split("-")[2]);
+      const all = getHospitalDongUrls();
+      const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+      if (slice.length) xml = buildUrlset(slice, "0.80", "weekly");
     } else if (name === "team") {
       xml = buildUrlset(getAllTeamUrls(), "0.80", "weekly");
     } else if (/^dong-(\d+)$/.test(name)) {
