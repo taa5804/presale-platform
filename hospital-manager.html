@@ -60,7 +60,8 @@
     <!-- 상단 바 -->
     <div class="topbar">
       <div class="brand">
-        <a href="/hospital" class="btn btn-outline">← 병원 홈</a>
+        <button type="button" class="btn btn-outline" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else{location.href='/hospital';}})()" aria-label="이전 화면으로 뒤로가기">← 뒤로</button>
+        <a href="/hospital" class="btn btn-outline">🏥 병원 홈</a>
         <select id="hospitalTypeSel" class="sel" style="width:auto; font-weight:900; color:#065f46; border-color:#34d399;" onchange="changeHospitalType(this.value)">
           <option value="종합병원">🏥 종합병원</option>
           <option value="치과">🦷 치과</option>
@@ -108,7 +109,7 @@
     <div class="card">
       <div class="card-title">📢 병원 통합 웹푸시 · 30초 동영상 발송 센터</div>
       <div class="card-sub">
-        25개 팀원방 구분 없이 우리 병원 등록 차주 전체에게 한 번에 발송합니다. (<b>웹푸시+수신함 30원/건</b> · <b>웹푸시 동영상 100원/건</b>, VAT 별도)
+        우리 병원 등록 차주 전체에게 한 번에 발송합니다. (<b>웹푸시+수신함 30원/건</b> · <b>웹푸시 동영상 100원/건</b>, VAT 별도)
       </div>
 
       <!-- 발송 방식 선택 -->
