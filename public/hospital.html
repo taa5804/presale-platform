@@ -42,7 +42,8 @@
     .hero-p { font-size: 16px; color: #475569; max-width: 720px; margin: 0 auto 30px; word-break: keep-all; line-height: 1.7; }
     .hero-p b { color: #0f172a; }
     
-    .demo-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
+    .demo-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+    .hero { padding: 14px 0 10px !important; }
     .btn-demo-main { background: linear-gradient(135deg, #0052A4, #0284c7); color: #fff; padding: 16px 30px; border-radius: 12px; font-size: 16px; font-weight: 900; text-decoration: none; box-shadow: 0 4px 16px rgba(0,82,164,0.3); }
     .btn-demo-main:hover { background: #00448a; }
     .btn-demo-sub { background: #ffffff; color: #1e293b; border: 1.5px solid #cbd5e1; padding: 16px 24px; border-radius: 12px; font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
@@ -53,7 +54,9 @@
     .sec-h2 { font-size: 24px; font-weight: 900; color: #0f172a; margin-bottom: 8px; text-align: center; }
     .sec-desc { font-size: 14px; color: #64748b; text-align: center; margin-bottom: 30px; }
     
-    .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .features-grid { grid-template-columns: 1fr; } }
     .feature-item { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px; }
     .feat-icon { font-size: 30px; margin-bottom: 12px; }
     .feat-title { font-size: 17px; font-weight: 800; color: #0f172a; margin-bottom: 8px; }
@@ -241,10 +244,9 @@
       </div>
     </nav>
 <!-- ROOM_SWITCHER_START -->
-    <div id="roomSwitcherBar" style="display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:8px 12px;margin:0 0 16px;">
-      <span style="font-size:12px;font-weight:900;color:#475569;margin-right:4px;">플랫폼 방 선택:</span>
-      <a href="/" style="padding:8px 16px;border-radius:10px;font-size:13.5px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;">🛡️ 안심보험 방</a>
-      <a href="/hospital" style="padding:8px 16px;border-radius:10px;font-size:13.5px;font-weight:900;text-decoration:none;background:#059669;color:#fff;border:1.5px solid #059669;">🏥 병원 방</a>
+    <div id="roomSwitcherBar" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:6px;margin:0 0 12px;">
+      <a href="/" style="display:flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;">🛡️ 안심보험 방</a>
+      <a href="/hospital" style="display:flex;align-items:center;justify-content:center;padding:9px 12px;border-radius:9px;font-size:13.5px;font-weight:900;text-decoration:none;background:#059669;color:#fff;border:1.5px solid #059669;">🏥 병원 방</a>
     </div>
     <!-- ROOM_SWITCHER_END -->
 
