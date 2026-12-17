@@ -441,6 +441,10 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 .qr-c-qrbox img{width:108px;height:108px;display:block}
 .qr-c-footer{position:relative;z-index:1;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8px;font-weight:800;letter-spacing:1.1px;opacity:0.65;margin-top:2px}
 .qrs-caption{margin-top:9px;font-size:11px;color:#64748b;text-align:center;line-height:1.45}
+.qrs-guide{margin-top:11px;display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:left}
+.qrs-gbox{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;font-size:11px;color:#334155;line-height:1.48}
+.qrs-gbox b{display:block;font-size:11.5px;color:#0f172a;margin-bottom:3px}
+@media(max-width:420px){.qrs-guide{grid-template-columns:1fr}}
 </style>
 
 
@@ -673,6 +677,20 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
     </div>
   </div>
   <div class="qrs-caption">※ 4면 끝 라운딩 메탈 실버/블랙 카드 예시입니다. 위 QR을 스캔해 체험해 보세요.</div>
+  <div class="qrs-guide">
+    <div class="qrs-gbox">
+      <b>📋 차주 등록 방법 (최초 1회)</b>
+      1. 폰 카메라로 카드 앞면 QR 스캔<br>
+      2. 차량번호 · 휴대폰번호 입력 후 [등록]<br>
+      3. 화면의 <b>[알림 허용]</b> 누르면 완료 (010 비노출)
+    </div>
+    <div class="qrs-gbox">
+      <b>🚗 차량이동 호출 사용 방법</b>
+      1. 주차 차량의 QR을 카메라로 스캔<br>
+      2. <b>[차량이동요청]</b> 터치 → 차주 폰 즉시 알림<br>
+      3. 3분 미응답 시 <b>[긴급통화]</b> 자동 활성화
+    </div>
+  </div>
 </div>
 
   <h1>차량이동 요청</h1>
