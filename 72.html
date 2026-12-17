@@ -398,39 +398,37 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
 
 
-/* 안심주차 체험용 QR 카드 샘플 쇼케이스 (45x60mm 4면 라운딩, 화이트/블랙 2타입) */
-#qrSampleShowcase{display:none;margin:0 0 18px;padding:14px 12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:16px;text-align:left}
+/* 안심주차 체험용 QR 카드 샘플 쇼케이스 (45x60mm 실물 3D 조명 + 실버/블랙 2타입) */
+#qrSampleShowcase{display:none;margin:0 0 18px;padding:15px 13px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:16px;text-align:left}
 .qrs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .qrs-title{font-size:13.5px;font-weight:900;color:#0f172a}
-.qrs-sub{font-size:11px;color:#64748b;font-weight:600}
+.qrs-sub{font-size:11px;color:#64748b;font-weight:700}
 .qrs-cat-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
 .qrs-cat-btn{min-height:36px!important;margin-top:0!important;padding:6px 8px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#475569!important;width:100%}
 .qrs-cat-btn.active{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}
 .qrs-theme-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
-.qrs-theme-btn{min-height:34px!important;margin-top:0!important;padding:5px 8px!important;border-radius:8px!important;font-size:12px!important;font-weight:800!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#334155!important;width:100%}
-.qrs-theme-btn.active-white{background:#ffffff!important;color:#0f172a!important;border:2px solid #0284c7!important;box-shadow:0 2px 8px rgba(2,132,199,0.16)}
-.qrs-theme-btn.active-black{background:#0f172a!important;color:#f8fafc!important;border:2px solid #0f172a!important;box-shadow:0 2px 8px rgba(15,23,42,0.25)}
+.qrs-theme-btn{min-height:36px!important;margin-top:0!important;padding:6px 8px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#334155!important;width:100%}
+.qrs-theme-btn.active-silver{background:linear-gradient(135deg,#f8fafc,#cbd5e1)!important;color:#0f172a!important;border:2px solid #64748b!important;box-shadow:0 3px 10px rgba(100,116,139,0.28)}
+.qrs-theme-btn.active-black{background:linear-gradient(135deg,#1e293b,#020617)!important;color:#f8fafc!important;border:2px solid #0f172a!important;box-shadow:0 3px 10px rgba(15,23,42,0.35)}
 .qrs-brand-list{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
 .qrs-brand-chip{min-height:auto!important;width:auto!important;margin-top:0!important;padding:5px 10px!important;border-radius:999px!important;font-size:11.5px!important;font-weight:800!important;border:1px solid #cbd5e1!important;background:#fff!important;color:#334155!important}
-.qrs-brand-chip.active{color:#fff!important;border-color:transparent!important}
-.qrs-cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
-.qr-card-34{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(15,23,42,0.16);border:1px solid rgba(15,23,42,0.12);transition:all 0.2s}
-.qr-card-34.theme-white{background:#ffffff;color:#0f172a}
-.qr-card-34.theme-black{background:linear-gradient(160deg,#18181b 0%,#09090b 100%);color:#f8fafc;border:1px solid rgba(255,255,255,0.16)}
-.qr-c-header{padding:9px 8px 8px;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font-weight:900;font-size:11px;letter-spacing:-0.3px;min-height:36px}
-.qr-c-logo{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;background:#fff;font-size:8.5px;font-weight:900;letter-spacing:0.2px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,0.18)}
-.qr-c-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px 4px;text-align:center}
-.qr-c-msg{font-size:9.5px;font-weight:800;line-height:1.35;margin-bottom:6px;opacity:0.9}
-.qr-c-qrbox{background:#ffffff;padding:6px;border-radius:10px;border:1px solid rgba(15,23,42,0.1);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
-.qr-c-qrbox img{width:84px;height:84px;display:block}
-.qr-c-back-steps{flex:1;padding:10px 9px 4px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left}
-.qr-c-step{font-size:8.8px;line-height:1.38;font-weight:700;padding:5px 6px;border-radius:8px}
-.theme-white .qr-c-step{background:#f1f5f9;color:#1e293b}
-.theme-black .qr-c-step{background:rgba(255,255,255,0.08);color:#e2e8f0;border:1px solid rgba(255,255,255,0.08)}
-.qr-c-step b{font-weight:900;margin-right:2px}
-.qr-c-footer{padding:4px 8px 7px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:800;letter-spacing:0.6px;opacity:0.68}
-.qrs-caption{margin-top:8px;font-size:11px;color:#64748b;text-align:center;line-height:1.45}
-@media (max-width:380px){.qr-c-qrbox img{width:70px;height:70px}.qr-c-header{font-size:10px}.qr-c-step{font-size:8px}}
+.qrs-brand-chip.active{color:#fff!important;border-color:transparent!important;box-shadow:0 2px 6px rgba(15,23,42,0.2)}
+.qrs-stage{position:relative;padding:24px 16px 26px;border-radius:16px;background:radial-gradient(circle at 50% 18%,#334155 0%,#1e293b 48%,#090d16 100%);display:flex;justify-content:center;align-items:center;overflow:hidden;box-shadow:inset 0 2px 18px rgba(0,0,0,0.55)}
+.qrs-stage::before{content:"";position:absolute;top:-40px;left:50%;transform:translateX(-50%);width:240px;height:140px;background:radial-gradient(ellipse,rgba(255,255,255,0.22) 0%,rgba(255,255,255,0) 70%);pointer-events:none}
+.qr-card-34{position:relative;width:225px;aspect-ratio:3/4;border-radius:20px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transform:perspective(800px) rotateX(2deg);transition:all 0.25s ease}
+.qr-card-34::after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,rgba(255,255,255,0.42) 0%,rgba(255,255,255,0.12) 26%,rgba(255,255,255,0) 48%,rgba(255,255,255,0.08) 78%,rgba(255,255,255,0.22) 100%);pointer-events:none;border-radius:20px}
+.qr-card-34.theme-silver{background:linear-gradient(145deg,#ffffff 0%,#e2e8f0 24%,#cbd5e1 48%,#f8fafc 74%,#94a3b8 100%);color:#0f172a;border:1.5px solid rgba(255,255,255,0.9);box-shadow:0 22px 40px -8px rgba(0,0,0,0.72),0 5px 0 #94a3b8,inset 0 2px 3px rgba(255,255,255,0.95),inset 0 -2px 4px rgba(100,116,139,0.4)}
+.qr-card-34.theme-black{background:linear-gradient(145deg,#334155 0%,#0f172a 32%,#1e293b 58%,#020617 100%);color:#f8fafc;border:1.5px solid rgba(255,255,255,0.22);box-shadow:0 22px 40px -8px rgba(0,0,0,0.85),0 5px 0 #020617,inset 0 1.5px 2px rgba(255,255,255,0.35),inset 0 -2px 5px rgba(0,0,0,0.8)}
+.qr-c-header{position:relative;z-index:1;padding:12px 10px 10px;display:flex;align-items:center;justify-content:center;gap:6px;color:#fff;font-weight:900;font-size:13.5px;letter-spacing:-0.3px;min-height:46px;box-shadow:0 3px 10px rgba(0,0,0,0.18)}
+.qr-c-logo{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:999px;background:#fff;font-size:10px;font-weight:900;letter-spacing:0.2px;flex-shrink:0;box-shadow:0 2px 5px rgba(0,0,0,0.24)}
+.qr-c-body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px 14px 4px;text-align:center}
+.qr-c-msg{font-size:11.5px;font-weight:900;line-height:1.4;margin-bottom:10px;text-shadow:0 1px 2px rgba(0,0,0,0.12)}
+.theme-silver .qr-c-msg{color:#0f172a}
+.theme-black .qr-c-msg{color:#f1f5f9;text-shadow:0 1px 3px rgba(0,0,0,0.8)}
+.qr-c-qrbox{background:#ffffff;padding:8px;border-radius:12px;border:1.5px solid rgba(15,23,42,0.14);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(0,0,0,0.22)}
+.qr-c-qrbox img{width:118px;height:118px;display:block}
+.qr-c-footer{position:relative;z-index:1;padding:6px 10px 10px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;font-weight:800;letter-spacing:1px;opacity:0.78}
+.qrs-caption{margin-top:9px;font-size:11px;color:#64748b;text-align:center;line-height:1.45}
 </style>
 
 
@@ -636,39 +634,30 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
   <div id="qrSampleShowcase">
   <div class="qrs-head">
     <div class="qrs-title">🪪 실물 안심주차 QR 카드 샘플 (45×60mm 라운딩)</div>
-    <span class="qrs-sub">맞춤 제작 예시 · 화이트/블랙 2타입</span>
+    <span class="qrs-sub">실물 메탈·광택 시뮬레이션</span>
   </div>
   <div class="qrs-cat-row">
     <button type="button" id="qrsCatIns" class="qrs-cat-btn active" onclick="setQrShowcaseCat('ins')">🛡️ 보험사 · GA (7종)</button>
     <button type="button" id="qrsCatHos" class="qrs-cat-btn" onclick="setQrShowcaseCat('hos')">🏥 병원 (4종)</button>
   </div>
   <div class="qrs-theme-row">
-    <button type="button" id="qrsThemeWhite" class="qrs-theme-btn active-white" onclick="setQrShowcaseTheme('white')">⚪ 화이트 타입</button>
+    <button type="button" id="qrsThemeSilver" class="qrs-theme-btn active-silver" onclick="setQrShowcaseTheme('silver')">🪙 실버(은색) 타입</button>
     <button type="button" id="qrsThemeBlack" class="qrs-theme-btn" onclick="setQrShowcaseTheme('black')">⚫ 블랙 타입</button>
   </div>
   <div id="qrsBrandList" class="qrs-brand-list"></div>
-  <div class="qrs-cards-grid">
-    <div id="qrsFrontCard" class="qr-card-34 theme-white">
+  <div class="qrs-stage">
+    <div id="qrsFrontCard" class="qr-card-34 theme-silver">
       <div id="qrsFrontHeader" class="qr-c-header"></div>
       <div class="qr-c-body">
-        <div class="qr-c-msg">잠시 주차 중입니다<br>카메라로 QR을 스캔해 주세요</div>
+        <div class="qr-c-msg">잠시 주차 중입니다<br>스마트폰 카메라로 QR을 스캔해 주세요</div>
         <div class="qr-c-qrbox">
           <img id="qrsQrImg" src="" alt="안심주차 샘플 QR">
         </div>
       </div>
-      <div id="qrsFrontNum" class="qr-c-footer">NO. CAR-0001</div>
-    </div>
-    <div id="qrsBackCard" class="qr-card-34 theme-white">
-      <div id="qrsBackHeader" class="qr-c-header">안심주차 QR 등록 안내</div>
-      <div class="qr-c-back-steps">
-        <div class="qr-c-step"><b>①</b> 스마트폰 카메라로 앞면 QR을 스캔하세요.</div>
-        <div class="qr-c-step"><b>②</b> 차량번호와 휴대폰번호를 입력하고 등록하기 버튼을 누르세요.</div>
-        <div class="qr-c-step"><b>③</b> 화면의 [알림 허용]을 눌러주세요.</div>
-      </div>
-      <div id="qrsBackNum" class="qr-c-footer">NO. CAR-0001</div>
+      <div id="qrsFrontNum" class="qr-c-footer">NO. SM-0001</div>
     </div>
   </div>
-  <div class="qrs-caption">※ 4면 끝 라운딩 실물 PVC/코팅 카드 예시입니다. 위 QR을 폰으로 찍으면 아래 호출 체험이 연결됩니다.</div>
+  <div class="qrs-caption">※ 4면 끝 라운딩 · 실버/블랙 고급 실물 카드 예시입니다. 위 QR을 폰으로 스캔해 체험해 보세요.</div>
 </div>
 
   <h1>차량이동 요청</h1>
@@ -1800,7 +1789,7 @@ function submitInsLead() {
   };
   let qrsCat = "ins";
   let qrsIdx = 0;
-  let qrsTheme = "white";
+  let qrsTheme = "silver";
 
   function renderQrs() {
     const list = QRS_DATA[qrsCat];
@@ -1819,28 +1808,20 @@ function submitInsLead() {
     });
 
     const fCard = document.getElementById("qrsFrontCard");
-    const bCard = document.getElementById("qrsBackCard");
     const fHead = document.getElementById("qrsFrontHeader");
-    const bHead = document.getElementById("qrsBackHeader");
     const qrImg = document.getElementById("qrsQrImg");
     const fNum = document.getElementById("qrsFrontNum");
-    const bNum = document.getElementById("qrsBackNum");
 
-    const themeCls = (qrsTheme === "black") ? "qr-card-34 theme-black" : "qr-card-34 theme-white";
-    fCard.className = themeCls;
-    bCard.className = themeCls;
-
-    const headBg = (qrsTheme === "black") ? "linear-gradient(135deg, #111827, " + item.color + ")" : item.color;
+    fCard.className = (qrsTheme === "black") ? "qr-card-34 theme-black" : "qr-card-34 theme-silver";
+    const headBg = (qrsTheme === "black")
+      ? "linear-gradient(135deg, #090d16 0%, " + item.color + " 100%)"
+      : "linear-gradient(135deg, " + item.color + " 0%, #0f172a 160%)";
     fHead.style.background = headBg;
-    bHead.style.background = headBg;
-
     fHead.innerHTML = '<span class="qr-c-logo" style="color:' + item.markColor + ';">' + item.mark + '</span><span>' + item.title + '</span>';
-    bHead.textContent = item.name + " 안심주차 안내";
 
     const targetUrl = "https://www.wooriaptcd.com/c/" + item.code;
-    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(targetUrl);
+    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=4&data=" + encodeURIComponent(targetUrl);
     fNum.textContent = "NO. " + item.code;
-    bNum.textContent = "NO. " + item.code;
   }
 
   window.setQrShowcaseCat = function(cat) {
@@ -1853,9 +1834,9 @@ function submitInsLead() {
 
   window.setQrShowcaseTheme = function(theme) {
     qrsTheme = theme;
-    const wBtn = document.getElementById("qrsThemeWhite");
+    const sBtn = document.getElementById("qrsThemeSilver");
     const bBtn = document.getElementById("qrsThemeBlack");
-    wBtn.className = "qrs-theme-btn" + (theme === "white" ? " active-white" : "");
+    sBtn.className = "qrs-theme-btn" + (theme === "silver" ? " active-silver" : "");
     bBtn.className = "qrs-theme-btn" + (theme === "black" ? " active-black" : "");
     renderQrs();
   };
