@@ -1813,10 +1813,13 @@ function submitInsLead() {
     const fNum = document.getElementById("qrsFrontNum");
 
     fCard.className = (qrsTheme === "black") ? "qr-card-34 theme-black" : "qr-card-34 theme-silver";
-    const headBg = (qrsTheme === "black")
-      ? "linear-gradient(135deg, #090d16 0%, " + item.color + " 100%)"
-      : "linear-gradient(135deg, " + item.color + " 0%, #0f172a 160%)";
-    fHead.style.background = headBg;
+    if (qrsTheme === "black") {
+      fHead.style.background = "linear-gradient(135deg, rgba(15,23,42,0.96) 0%, " + item.color + "cc 100%)";
+      fHead.style.borderBottom = "1.5px solid " + item.color;
+    } else {
+      fHead.style.background = "linear-gradient(135deg, " + item.color + " 0%, " + item.color + "dd 100%)";
+      fHead.style.borderBottom = "1px solid rgba(255,255,255,0.35)";
+    }
     fHead.innerHTML = '<span class="qr-c-logo" style="color:' + item.markColor + ';">' + item.mark + '</span><span>' + item.title + '</span>';
 
     const targetUrl = "https://www.wooriaptcd.com/c/" + item.code;
