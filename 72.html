@@ -1,645 +1,1361 @@
 <!DOCTYPE html>
 
+
+
 <html lang="ko">
+
+
 
 <head>
 
+
+
 <meta charset="UTF-8">
+
+
 
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 
+
+
 <meta name="theme-color" content="#16a34a">
+
+
 
 <title>자동차 안심주차 QR</title>
 
+
+
 <link rel="preconnect" href="https://dcysjuxyjqtvkihdsjvv.supabase.co" crossorigin>
+
+
 
 <link rel="dns-prefetch" href="https://dcysjuxyjqtvkihdsjvv.supabase.co">
 
+
+
 <link rel="prefetch" href="/72-android.html">
+
+
 
 <link rel="prefetch" href="/72-iphone.html">
 
+
+
 <style>
+
+
 
 *{box-sizing:border-box}
 
+
+
 html,body{margin:0;min-height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:#f4f7fb;color:#111827}
+
+
 
 body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 
+
+
 .card{display:none;width:100%;max-width:420px;background:#fff;border-radius:18px;padding:28px 22px;text-align:center;box-shadow:0 10px 35px rgba(15,23,42,.1)}
+
+
 
 .card.active{display:block}
 
+
+
 h1{margin:0 0 14px;font-size:24px}
+
+
 
 p{color:#64748b;line-height:1.7}
 
+
+
 button{width:100%;min-height:54px;border:0;border-radius:11px;background:#16a34a;color:white;font-size:17px;font-weight:800;margin-top:10px;cursor:pointer}
+
+
 
 button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
+
+
 .emergency{background:#dc2626}
+
+
 
 .status{margin-top:14px;font-weight:700;line-height:1.6}
 
+
+
 .error{color:#dc2626}
+
+
 
 .success{color:#15803d}
 
+
+
 .countdown{margin-top:14px;color:#1d4ed8;font-weight:800}
 
+
+
 .owner-link-box{margin-top:20px;padding-top:14px;border-top:1px dashed #cbd5e1;font-size:13px;color:#64748b}
+
+
 
 .owner-link-box a{color:#16a34a;font-weight:700;text-decoration:underline;margin-left:4px}
 
 
 
+
+
+
+
 /* 현대해상 단독 제휴 배너 스타일 */
+
+
 
 .insurance-box{
 
+
+
   margin-top:22px;
+
+
 
   padding:16px;
 
+
+
   background:#f8fafc;
+
+
 
   border:1px solid #e2e8f0;
 
+
+
   border-radius:14px;
+
+
 
   text-align:left;
 
+
+
 }
+
+
 
 .ins-badge-row{
 
+
+
   display:flex;
+
+
 
   align-items:center;
 
+
+
   justify-content:space-between;
+
+
 
   margin-bottom:10px;
 
+
+
 }
+
+
 
 .ins-badge{
 
+
+
   display:inline-block;
+
+
 
   padding:4px 9px;
 
+
+
   border-radius:6px;
+
+
 
   background:#ffedd5;
 
+
+
   color:#c2410c;
+
+
 
   font-size:11.5px;
 
+
+
   font-weight:800;
 
+
+
 }
+
+
 
 .ins-subtext{
 
+
+
   font-size:11.5px;
 
+
+
   color:#64748b;
+
+
 
   font-weight:600;
 
+
+
 }
+
+
 
 .hi-direct-cta{
 
+
+
   display:block;
+
+
 
   padding:14px;
 
+
+
   background:#fff;
+
+
 
   border:1.5px solid #ea580c;
 
+
+
   border-radius:11px;
+
+
 
   text-decoration:none;
 
+
+
   margin-bottom:10px;
+
+
 
   box-shadow:0 2px 8px rgba(234,88,12,0.1);
 
+
+
   transition:all 0.2s;
 
+
+
 }
+
+
 
 .hi-direct-cta:hover{
 
+
+
   background:#fff7ed;
+
+
 
   border-color:#c2410c;
 
+
+
 }
+
+
 
 .hi-btn-badge{
 
+
+
   padding:7px 12px;
+
+
 
   background:#ea580c;
 
+
+
   color:#fff;
+
+
 
   border-radius:8px;
 
+
+
   font-size:12px;
 
+
+
   font-weight:800;
+
+
 
   white-space:nowrap;
 
+
+
 }
+
+
 
 .ins-info-card{
 
+
+
   padding:11px 13px;
+
+
 
   background:#fff;
 
+
+
   border:1px solid #cbd5e1;
+
+
 
   border-radius:10px;
 
+
+
   margin-bottom:8px;
 
+
+
 }
+
+
 
 .ins-info-title{
 
+
+
   font-size:13px;
+
+
 
   font-weight:800;
 
+
+
   color:#0f172a;
 
+
+
 }
+
+
 
 .ins-info-desc{
 
+
+
   font-size:11.5px;
+
+
 
   color:#64748b;
 
+
+
   margin-top:3px;
+
+
 
   line-height:1.5;
 
+
+
 }
 
+
+
+/* 안심주차 체험용 QR 카드 샘플 쇼케이스 (45x60mm 4면 라운딩, 화이트/블랙 2타입) */
+#qrSampleShowcase{display:none;margin:0 0 18px;padding:14px 12px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:16px;text-align:left}
+.qrs-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.qrs-title{font-size:13.5px;font-weight:900;color:#0f172a}
+.qrs-sub{font-size:11px;color:#64748b;font-weight:600}
+.qrs-cat-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
+.qrs-cat-btn{min-height:36px!important;margin-top:0!important;padding:6px 8px!important;border-radius:9px!important;font-size:12px!important;font-weight:800!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#475569!important;width:100%}
+.qrs-cat-btn.active{background:#0f172a!important;color:#fff!important;border-color:#0f172a!important}
+.qrs-theme-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}
+.qrs-theme-btn{min-height:34px!important;margin-top:0!important;padding:5px 8px!important;border-radius:8px!important;font-size:12px!important;font-weight:800!important;border:1.5px solid #cbd5e1!important;background:#fff!important;color:#334155!important;width:100%}
+.qrs-theme-btn.active-white{background:#ffffff!important;color:#0f172a!important;border:2px solid #0284c7!important;box-shadow:0 2px 8px rgba(2,132,199,0.16)}
+.qrs-theme-btn.active-black{background:#0f172a!important;color:#f8fafc!important;border:2px solid #0f172a!important;box-shadow:0 2px 8px rgba(15,23,42,0.25)}
+.qrs-brand-list{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+.qrs-brand-chip{min-height:auto!important;width:auto!important;margin-top:0!important;padding:5px 10px!important;border-radius:999px!important;font-size:11.5px!important;font-weight:800!important;border:1px solid #cbd5e1!important;background:#fff!important;color:#334155!important}
+.qrs-brand-chip.active{color:#fff!important;border-color:transparent!important}
+.qrs-cards-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch}
+.qr-card-34{position:relative;aspect-ratio:3/4;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(15,23,42,0.16);border:1px solid rgba(15,23,42,0.12);transition:all 0.2s}
+.qr-card-34.theme-white{background:#ffffff;color:#0f172a}
+.qr-card-34.theme-black{background:linear-gradient(160deg,#18181b 0%,#09090b 100%);color:#f8fafc;border:1px solid rgba(255,255,255,0.16)}
+.qr-c-header{padding:9px 8px 8px;display:flex;align-items:center;justify-content:center;gap:5px;color:#fff;font-weight:900;font-size:11px;letter-spacing:-0.3px;min-height:36px}
+.qr-c-logo{display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;background:#fff;font-size:8.5px;font-weight:900;letter-spacing:0.2px;flex-shrink:0;box-shadow:0 1px 3px rgba(0,0,0,0.18)}
+.qr-c-body{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 10px 4px;text-align:center}
+.qr-c-msg{font-size:9.5px;font-weight:800;line-height:1.35;margin-bottom:6px;opacity:0.9}
+.qr-c-qrbox{background:#ffffff;padding:6px;border-radius:10px;border:1px solid rgba(15,23,42,0.1);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.qr-c-qrbox img{width:84px;height:84px;display:block}
+.qr-c-back-steps{flex:1;padding:10px 9px 4px;display:flex;flex-direction:column;justify-content:center;gap:6px;text-align:left}
+.qr-c-step{font-size:8.8px;line-height:1.38;font-weight:700;padding:5px 6px;border-radius:8px}
+.theme-white .qr-c-step{background:#f1f5f9;color:#1e293b}
+.theme-black .qr-c-step{background:rgba(255,255,255,0.08);color:#e2e8f0;border:1px solid rgba(255,255,255,0.08)}
+.qr-c-step b{font-weight:900;margin-right:2px}
+.qr-c-footer{padding:4px 8px 7px;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:8.5px;font-weight:800;letter-spacing:0.6px;opacity:0.68}
+.qrs-caption{margin-top:8px;font-size:11px;color:#64748b;text-align:center;line-height:1.45}
+@media (max-width:380px){.qr-c-qrbox img{width:70px;height:70px}.qr-c-header{font-size:10px}.qr-c-step{font-size:8px}}
 </style>
+
+
+
+
 
 
 
   <!-- Vercel Web Analytics -->
 
+
+
   <script>
+
+
 
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
 
+
+
   </script>
+
+
 
   <script defer src="/_vercel/insights/script.js"></script>
 
+
+
 </head>
 
+
+
 <body>
+
 <a href="javascript:void(0)" id="platform-back-btn" onclick="(function(){if(document.referrer&&document.referrer.indexOf(location.host)!==-1&&history.length>1){history.back();}else if(location.pathname!=='/'&&location.pathname!=='/index.html'){location.href='/';}else if(history.length>1){history.back();}})()" style="position:fixed;top:12px;left:12px;z-index:9999;background:rgba(15,23,42,0.82);color:#fff;border:1px solid rgba(255,255,255,0.28);padding:7px 13px;border-radius:999px;font-size:12.5px;font-weight:800;text-decoration:none;backdrop-filter:blur(6px);box-shadow:0 4px 12px rgba(0,0,0,0.2);display:inline-flex;align-items:center;gap:4px;">← 뒤로</a>
+
+
+
+
+
 
 
 
 
 <section id="loading" class="card active">
 
+
+
   <h1>자동차 QR 확인 중</h1>
+
+
 
   <p>잠시만 기다려 주세요.</p>
 
+
+
 </section>
+
+
+
+
 
 
 
 <!-- [차주 전용 알림 수신 화면]: 알림을 터치해 들어온 차주에게 표시 -->
 
+
+
 <section id="ownerNotice" class="card">
+
+
 
   <div style="font-size:48px;margin-bottom:10px;">🚗</div>
 
+
+
   <h1 style="color:#0f172a;font-size:22px;margin-bottom:8px;">차량 이동 요청 도착</h1>
+
+
 
   <p style="font-size:15px;color:#334155;line-height:1.7;margin-bottom:20px;">
 
+
+
     고객님의 주차 차량에<br>
+
+
 
     <strong style="color:#1e40af;">차량 이동 요청</strong>이 도착했습니다.<br>
 
+
+
     다른 차량의 출차를 위해<br>
+
+
 
     이동 주차를 부탁드립니다.
 
+
+
   </p>
+
+
 
   <button id="ownerAckBtn" type="button" style="background:#16a34a;padding:16px;font-size:17px;font-weight:900;">
 
+
+
     🏃 지금 차 빼러 갑니다 (확인 완료)
+
+
 
   </button>
 
+
+
   <div id="ownerAckStatus" class="status success" style="display:none;margin-top:14px;font-size:15px;">
+
+
 
     ✅ 호출자에게 차 빼러 이동 중임을 즉시 전달했습니다.
 
+
+
   </div>
+
+
+
+
 
 
 
     <!-- 안심주차 차주 호출 방법 안내 -->
+
   <div class="insurance-box" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px; margin-top:20px; text-align:left;">
+
     <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
+
       <span>📞 안심주차 차주 호출 방법 안내</span>
+
       <span style="font-size:11px; color:#16a34a; background:#dcfce7; padding:3px 8px; border-radius:999px; font-weight:800;">010 번호 비노출</span>
+
     </div>
+
     <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155; line-height:1.55;">
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#16a34a;">① [차량이동요청] 버튼 터치</b><br>
+
         차주 전화번호가 노출되지 않고 즉시 차주 휴대폰 상단으로 이동 요청 알림이 발송됩니다.
+
       </div>
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#0284c7;">② 차주 즉시 확인 · 이동 응답</b><br>
+
         알림을 받은 차주가 바로 확인하고 차량 이동을 진행합니다.
+
       </div>
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#dc2626;">③ 3분 미응답 시 [긴급통화] 자동 활성화</b><br>
+
         요청 후 3분 동안 응답이 없을 때만 [긴급통화] 버튼이 열려 직접 통화가 가능합니다.
+
       </div>
+
     </div>
+
   </div>
 
+
+
 </section>
+
+
+
+
 
 
 
 <!-- [호출자 전용 화면]: 차 앞유리 QR을 찍은 사람이 차주를 호출하는 화면 -->
 
+
+
 <section id="request" class="card">
+
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px; background:#f1f5f9; padding:5px; border-radius:11px;">
+
   <span style="background:#16a34a; color:#fff; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-align:center;">📱 차주 호출 체험</span>
+
   <a href="/register" style="background:#fff; color:#0f172a; border:1px solid #cbd5e1; padding:9px 6px; border-radius:8px; font-size:13px; font-weight:800; text-decoration:none; text-align:center;">📋 안심주차 등록 체험</a>
+
 </div>
 
 
+
+
+
+  <div id="qrSampleShowcase">
+  <div class="qrs-head">
+    <div class="qrs-title">🪪 실물 안심주차 QR 카드 샘플 (45×60mm 라운딩)</div>
+    <span class="qrs-sub">맞춤 제작 예시 · 화이트/블랙 2타입</span>
+  </div>
+  <div class="qrs-cat-row">
+    <button type="button" id="qrsCatIns" class="qrs-cat-btn active" onclick="setQrShowcaseCat('ins')">🛡️ 보험사 · GA (7종)</button>
+    <button type="button" id="qrsCatHos" class="qrs-cat-btn" onclick="setQrShowcaseCat('hos')">🏥 병원 (4종)</button>
+  </div>
+  <div class="qrs-theme-row">
+    <button type="button" id="qrsThemeWhite" class="qrs-theme-btn active-white" onclick="setQrShowcaseTheme('white')">⚪ 화이트 타입</button>
+    <button type="button" id="qrsThemeBlack" class="qrs-theme-btn" onclick="setQrShowcaseTheme('black')">⚫ 블랙 타입</button>
+  </div>
+  <div id="qrsBrandList" class="qrs-brand-list"></div>
+  <div class="qrs-cards-grid">
+    <div id="qrsFrontCard" class="qr-card-34 theme-white">
+      <div id="qrsFrontHeader" class="qr-c-header"></div>
+      <div class="qr-c-body">
+        <div class="qr-c-msg">잠시 주차 중입니다<br>카메라로 QR을 스캔해 주세요</div>
+        <div class="qr-c-qrbox">
+          <img id="qrsQrImg" src="" alt="안심주차 샘플 QR">
+        </div>
+      </div>
+      <div id="qrsFrontNum" class="qr-c-footer">NO. CAR-0001</div>
+    </div>
+    <div id="qrsBackCard" class="qr-card-34 theme-white">
+      <div id="qrsBackHeader" class="qr-c-header">안심주차 QR 등록 안내</div>
+      <div class="qr-c-back-steps">
+        <div class="qr-c-step"><b>①</b> 스마트폰 카메라로 앞면 QR을 스캔하세요.</div>
+        <div class="qr-c-step"><b>②</b> 차량번호와 휴대폰번호를 입력하고 등록하기 버튼을 누르세요.</div>
+        <div class="qr-c-step"><b>③</b> 화면의 [알림 허용]을 눌러주세요.</div>
+      </div>
+      <div id="qrsBackNum" class="qr-c-footer">NO. CAR-0001</div>
+    </div>
+  </div>
+  <div class="qrs-caption">※ 4면 끝 라운딩 실물 PVC/코팅 카드 예시입니다. 위 QR을 폰으로 찍으면 아래 호출 체험이 연결됩니다.</div>
+</div>
+
   <h1>차량이동 요청</h1>
+
+
 
   <p>차주에게 차량이동 요청을 전달합니다.</p>
 
+
+
   <button id="moveBtn">📢 차량이동요청</button>
+
+
 
   <div id="countdown" class="countdown"></div>
 
+
+
   <button id="emergencyBtn" class="emergency" disabled>긴급통화</button>
+
+
 
   <div id="status" class="status"></div>
 
 
 
+
+
+
+
   <div class="owner-link-box">
+
+
 
     차주 본인이신가요? 
 
+
+
     <a id="reregisterLink" href="#">차량번호 / 알림 재등록하기</a>
 
+
+
   </div>
+
+
+
+
 
 
 
     <!-- 안심주차 차주 호출 방법 안내 -->
+
   <div class="insurance-box" style="background:#f8fafc; border:1.5px solid #cbd5e1; border-radius:14px; padding:16px; margin-top:20px; text-align:left;">
+
     <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between;">
+
       <span>📞 안심주차 차주 호출 방법 안내</span>
+
       <span style="font-size:11px; color:#16a34a; background:#dcfce7; padding:3px 8px; border-radius:999px; font-weight:800;">010 번호 비노출</span>
+
     </div>
+
     <div style="display:flex; flex-direction:column; gap:8px; font-size:12.5px; color:#334155; line-height:1.55;">
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#16a34a;">① [차량이동요청] 버튼 터치</b><br>
+
         차주 전화번호가 노출되지 않고 즉시 차주 휴대폰 상단으로 이동 요청 알림이 발송됩니다.
+
       </div>
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#0284c7;">② 차주 즉시 확인 · 이동 응답</b><br>
+
         알림을 받은 차주가 바로 확인하고 차량 이동을 진행합니다.
+
       </div>
+
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
+
         <b style="color:#dc2626;">③ 3분 미응답 시 [긴급통화] 자동 활성화</b><br>
+
         요청 후 3분 동안 응답이 없을 때만 [긴급통화] 버튼이 열려 직접 통화가 가능합니다.
+
       </div>
+
     </div>
+
   </div>
+
 </section>
+
+
+
+
 
 
 
 <!-- [기본 안내 화면]: 올바른 주소 아닐 때도 친절한 안내 표시 -->
 
+
+
 <section id="error" class="card">
+
+
 
   <div style="font-size:42px;margin-bottom:10px;">🚗</div>
 
+
+
   <h1>우리아파트CD 안심주차</h1>
+
+
 
   <p id="errorText">차량에 부착된 안심주차 QR 코드를 스마트폰 카메라로 스캔해 주세요.</p>
 
+
+
   <div style="margin-top:16px;">
+
+
 
     <button onclick="location.href='/72-android.html?qr=CAR-0001'" style="background:#16a34a;font-size:16px;">
 
+
+
       📋 내 차량 안심주차 등록하기
+
+
 
     </button>
 
+
+
   </div>
+
+
 
 </section>
 
 
 
+
+
+
+
 <script>
+
+
 
 "use strict";
 
+
+
 const API_URL = 'https://dcysjuxyjqtvkihdsjvv.supabase.co/functions/v1/send-vehicle-push';
+
+
 
 const SUPABASE_KEY = 'sb_publishable_RZBX7u1v8MLBCfEJT0-eRg_jPcIulG2';
 
+
+
 const params = new URLSearchParams(location.search);
+
 let pathQr = "";
+
 const pathMatch = location.pathname.match(/\/(?:c|register|qr)\/([A-Za-z0-9_-]+)/i);
+
 if (pathMatch && pathMatch[1]) { pathQr = pathMatch[1]; }
+
 let rawQr = String(params.get("qr") || pathQr || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
+
 let qr = rawQr ? (rawQr.endsWith("-V2") ? rawQr : rawQr + "-V2") : "";
+
 const view = String(params.get("view") || "").trim().toLowerCase();
+
+
+
+
 
 
 
 const loading = document.getElementById("loading");
 
+
+
 const ownerNotice = document.getElementById("ownerNotice");
+
+
 
 const request = document.getElementById("request");
 
+
+
 const errorCard = document.getElementById("error");
 
+
+
 const ownerAckBtn = document.getElementById("ownerAckBtn");
+
+
 
 const ownerAckStatus = document.getElementById("ownerAckStatus");
 
 
 
+
+
+
+
 const moveBtn = document.getElementById("moveBtn");
+
+
 
 const emergencyBtn = document.getElementById("emergencyBtn");
 
+
+
 const countdown = document.getElementById("countdown");
+
+
 
 const status = document.getElementById("status");
 
+
+
 const errorText = document.getElementById("errorText");
 
+
+
 const reregisterLink = document.getElementById("reregisterLink");
+
+
 
 let timer = null;
 
 
 
+
+
+
+
 function show(el){
+
+
 
   [loading, ownerNotice, request, errorCard].forEach(x => { if(x) x.classList.remove("active"); });
 
+
+
   if(el) el.classList.add("active");
 
+
+
 }
+
+
+
+
 
 
 
 function callerSession(){
 
+
+
   let id = sessionStorage.getItem("wooriapt_vehicle_caller_session");
+
+
 
   if(!id){
 
+
+
     id = "caller_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 10);
+
+
 
     sessionStorage.setItem("wooriapt_vehicle_caller_session", id);
 
+
+
   }
+
+
 
   return id;
 
+
+
 }
+
+
+
+
 
 
 
 async function api(payload){
 
+
+
   const r = await fetch(API_URL, {
+
+
 
     method: "POST",
 
+
+
     headers: {
+
+
 
       "Content-Type": "application/json",
 
+
+
       Authorization: "Bearer " + SUPABASE_KEY,
+
+
 
       apikey: SUPABASE_KEY
 
+
+
     },
+
+
 
     body: JSON.stringify(payload)
 
+
+
   });
+
+
 
   const d = await r.json().catch(() => ({}));
 
+
+
   if(!r.ok || d.ok === false || d.success === false){
+
+
 
     const e = new Error(d.message || "서버 처리에 실패했습니다.");
 
+
+
     e.data = d;
+
+
 
     throw e;
 
+
+
   }
+
+
 
   return d;
 
+
+
 }
+
+
+
+
 
 
 
 function getRegUrl(){
 
+
+
   const ua = navigator.userAgent || "";
+
+
 
   const ios = /iphone|ipad|ipod/i.test(ua);
 
+
+
   const target = ios ? "/72-iphone.html" : "/72-android.html";
+
+
 
   return target + "?qr=" + encodeURIComponent(qr || "CAR-0001");
 
+
+
 }
+
+
+
+
 
 
 
 function routeRegistration(){
 
+
+
   location.replace(getRegUrl());
 
+
+
 }
+
+
+
+
 
 
 
 let hasRequestedInThisScan = false;
+
 function applyState(d){
+
   if (!hasRequestedInThisScan) {
+
     emergencyBtn.disabled = true;
+
     countdown.textContent = "";
+
     moveBtn.disabled = false;
+
     moveBtn.textContent = "📢 차량이동요청";
+
     return;
+
   }
+
   const count = Number(d.request_count || 0);
+
   emergencyBtn.disabled = d.emergency_enabled !== true;
+
   if(d.next_allowed_at){
+
     const target = new Date(d.next_allowed_at).getTime();
+
     if(target > Date.now()){
+
       startCountdown(target);
+
       return;
+
     }
+
   }
+
   countdown.textContent = "";
+
   moveBtn.disabled = false;
+
   moveBtn.textContent = "📢 차량이동요청";
+
 }
+
+
+
+
 
 
 
 function startCountdown(target){
 
+
+
   if(timer) clearInterval(timer);
+
+
 
   const tick = () => {
 
+
+
     const remain = target - Date.now();
+
+
 
     if(remain <= 0){
 
+
+
       clearInterval(timer);
+
+
 
       timer = null;
 
+
+
       countdown.textContent = "";
+
+
 
       refresh();
 
+
+
       return;
+
+
 
     }
 
+
+
     const sec = Math.ceil(remain / 1000), m = Math.floor(sec / 60), s = String(sec % 60).padStart(2, "0");
+
+
 
     countdown.textContent = "다음 요청까지 " + m + ":" + s;
 
+
+
     moveBtn.disabled = true;
+
+
 
   };
 
+
+
   tick();
+
+
 
   timer = setInterval(tick, 1000);
 
+
+
 }
+
+
+
+
 
 
 
 async function refresh(){
 
+
+
   try{
+
+
 
     const d = await api({ action: "status", qr_code: qr, caller_session_id: callerSession() });
 
+
+
     applyState(d);
+
+
 
   }catch(e){}
 
+
+
 }
+
+
+
+
 
 
 
 if(ownerAckBtn){
 
+
+
   ownerAckBtn.onclick = function(){
+
+
 
     ownerAckBtn.disabled = true;
 
+
+
     ownerAckBtn.style.background = "#059669";
+
+
 
     ownerAckBtn.textContent = "✅ 차 빼러 이동 중입니다";
 
+
+
     if(ownerAckStatus) ownerAckStatus.style.display = "block";
+
+
 
     if(qr){
 
+
+
       api({ action: "ack", qr_code: qr }).catch(() => {});
+
+
 
     }
 
+
+
   };
+
+
 
 }
 
 
 
+
+
+
+
 async function start(){
+
+
 
   if(view === "owner"){
 
+
+
     show(ownerNotice);
+
+
 
     return;
 
+
+
   }
+
+
+
+
 
 
 
   if(view === "caller" || params.get("preview") === "caller" || params.get("test") === "1"){
 
+
+
     show(request);
+
+
 
     return;
 
+
+
   }
+
+
+
+
 
 
 
   if(!qr){
 
+
+
     errorText.textContent = "차량에 부착된 안심주차 QR 코드를 스마트폰 카메라로 스캔해 주세요.";
+
+
 
     show(errorCard);
 
+
+
     return;
 
+
+
   }
+
+
+
+
 
 
 
@@ -647,213 +1363,522 @@ async function start(){
 
 
 
+
+
+
+
   try{
+
+
 
     const d = await api({ action: "status", qr_code: qr, caller_session_id: callerSession() });
 
+
+
     if(d.registered === true){
+
+
 
       applyState(d);
 
+
+
       show(request);
+
+
 
       return;
 
+
+
     }
 
+
+
     routeRegistration();
+
+
 
   }catch(e){
 
+
+
     routeRegistration();
 
+
+
   }
+
+
 
 }
 
 
 
+
+
+
+
 moveBtn.onclick = async () => {
+
   hasRequestedInThisScan = true;
+
+
 
   moveBtn.disabled = true;
 
+
+
   status.textContent = "차량이동요청을 처리하고 있습니다...";
+
+
 
   status.className = "status";
 
+
+
   try{
+
+
 
     const d = await api({ action: "request", qr_code: qr, caller_session_id: callerSession() });
 
+
+
     status.textContent = d.message || "차량이동요청이 접수되었습니다.";
+
+
 
     status.className = "status success";
 
+
+
     applyState(d);
+
+
 
   }catch(e){
 
+
+
     let emsg = e.message || "차량이동요청 처리 중 오류가 발생했습니다.";
+
+
 
     if(/token|device|unregistered|fcm|valid/i.test(emsg)){
 
+
+
       emsg = "차주 알림 전송이 지연되고 있습니다. 즉시 아래 [긴급통화] 버튼으로 직접 통화하실 수 있습니다.";
+
+
 
       emergencyBtn.disabled = false;
 
+
+
     }
+
+
 
     status.textContent = emsg;
 
+
+
     status.className = "status error";
+
+
 
     if(e.data) applyState(e.data);
 
+
+
     else moveBtn.disabled = false;
+
+
 
   }
 
+
+
 };
+
+
+
+
 
 
 
 emergencyBtn.onclick = async () => {
 
+
+
   emergencyBtn.disabled = true;
+
+
 
   try{
 
+
+
     const d = await api({ action: "emergency", qr_code: qr, caller_session_id: callerSession() });
+
+
 
     const pNum = d.owner_phone || d.phone;
 
+
+
     if(pNum) location.href = "tel:" + String(pNum).replace(/[^0-9]/g, "");
+
+
 
     else status.textContent = d.message || "긴급통화가 활성화되었습니다.";
 
+
+
   }catch(e){
+
+
 
     status.textContent = e.message;
 
+
+
     status.className = "status error";
+
+
 
     emergencyBtn.disabled = false;
 
+
+
   }
+
+
 
 };
 
 
 
+
+
+
+
 start();
 
+
+
 </script>
+
+
+
 
 
 <!-- 3대 보험 & 숨은 보험금 찾기 인터랙티브 연결 모달 -->
+
 <div id="insConnectModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(15,23,42,0.78);z-index:99999;align-items:center;justify-content:center;padding:16px;">
+
   <div style="background:#fff;width:100%;max-width:410px;border-radius:18px;padding:24px 20px;box-shadow:0 20px 50px rgba(0,0,0,0.45);text-align:left;position:relative;">
+
     <button type="button" onclick="closeInsModal()" style="position:absolute;top:14px;right:14px;width:32px;height:32px;min-height:32px;margin:0;border-radius:50%;background:#f1f5f9;color:#334155;font-size:16px;font-weight:900;border:none;cursor:pointer;">✕</button>
+
     
+
     <div id="insModalBadge" style="display:inline-block;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:800;background:#ffedd5;color:#c2410c;margin-bottom:8px;">현대해상 공식 다이렉트</div>
+
     <h2 id="insModalTitle" style="margin:0 0 8px;font-size:20px;font-weight:900;color:#0f172a;word-break:keep-all;">🚗 현대해상 하이카 다이렉트 최저가 조회</h2>
+
     <p id="insModalDesc" style="margin:0 0 16px;font-size:13.5px;color:#475569;line-height:1.55;word-break:keep-all;"></p>
+
+
 
     <div id="insModalFeatures" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin-bottom:16px;font-size:12.5px;color:#1e293b;line-height:1.6;"></div>
 
+
+
     <div style="margin-bottom:12px;">
+
       <label style="display:block;font-size:12.5px;font-weight:800;color:#334155;margin-bottom:4px;">휴대폰 번호 (조회 결과 및 안내 수신)</label>
+
       <input type="tel" id="insModalPhone" placeholder="010-0000-0000" maxlength="13" style="width:100%;height:46px;padding:0 14px;border:1.5px solid #cbd5e1;border-radius:10px;font-size:16px;font-weight:700;box-sizing:border-box;">
+
     </div>
 
+
+
     <button type="button" id="insModalSubmitBtn" onclick="submitInsLead()" style="width:100%;min-height:50px;margin-top:4px;border:none;border-radius:11px;background:#ea580c;color:#fff;font-size:16px;font-weight:900;cursor:pointer;">
+
       🚀 1분 최저가 조회 & 바로 연결하기
+
     </button>
 
+
+
     <a id="insModalDirectLink" href="https://m.hi.co.kr" target="_blank" style="display:block;text-align:center;margin-top:10px;padding:11px;border-radius:10px;background:#f1f5f9;color:#0f172a;font-size:13px;font-weight:800;text-decoration:none;border:1px solid #cbd5e1;">
+
       🌐 공식 홈페이지 조회 화면으로 바로 이동 ➔
+
     </a>
+
   </div>
+
 </div>
 
+
+
 <script>
+
 let currentInsType = "car";
+
 function openInsModal(type) {
+
   currentInsType = type;
+
   const modal = document.getElementById("insConnectModal");
+
   const badge = document.getElementById("insModalBadge");
+
   const title = document.getElementById("insModalTitle");
+
   const desc = document.getElementById("insModalDesc");
+
   const feat = document.getElementById("insModalFeatures");
+
   const btn = document.getElementById("insModalSubmitBtn");
+
   const link = document.getElementById("insModalDirectLink");
+
   const phoneInput = document.getElementById("insModalPhone");
 
+
+
   const savedPhone = localStorage.getItem("wooriapt_my_phone") || "";
+
   if (savedPhone && phoneInput && !phoneInput.value) {
+
     phoneInput.value = savedPhone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
+
   }
+
+
 
   if (type === "car") {
+
     badge.style.background = "#ffedd5";
+
     badge.style.color = "#c2410c";
+
     badge.textContent = "현대해상 공식 하이카 다이렉트";
+
     title.textContent = "🚗 현대해상 다이렉트 자동차보험 1분 조회";
+
     desc.textContent = "내 차량번호 기준으로 마일리지·블랙박스·무사고·자녀할인 특약을 반영한 다이렉트 최저가 보험료를 즉시 산출합니다.";
+
     feat.innerHTML = "• 오프라인 대비 평균 <b>17.3% 다이렉트 할인</b><br>• 주행거리 마일리지 특약 최대 <b>36~42% 환급</b><br>• 티맵·커넥티드카 안전운전 추가 특약 할인";
+
     btn.style.background = "#ea580c";
+
     btn.textContent = "🚗 다이렉트 자동차보험 최저가 바로 확인";
+
     link.href = "https://direct.hi.co.kr";
+
     link.textContent = "🌐 현대해상 다이렉트 공식 사이트 바로가기 ➔";
+
   } else if (type === "driver") {
+
     badge.style.background = "#dbeafe";
+
     badge.style.color = "#1d4ed8";
+
     badge.textContent = "현대해상 운전자·상해보험 & 보상 케어 상담";
+
     title.textContent = "🛡️ 현대해상 운전자보험 & 주차사고 보상 케어";
+
     desc.textContent = "자동차보험으로 해결되지 않는 12대 중과실·스쿨존 사고 형사합의금과 변호사 선임비용을 월 1만원대로 완벽하게 대비합니다.";
+
     feat.innerHTML = "• 교통사고처리지원금(형사합의금) <b>최대 2억원 보장</b><br>• 경찰조사 단계부터 <b>변호사 선임비용 최대 5,000만원</b><br>• 사고 발생 시 <b>전담 보상전문가 1:1 주차사고 보상 케어</b>";
+
     btn.style.background = "#2563eb";
+
     btn.textContent = "🛡️ 운전자보험 1분 견적 & 무료 상담 신청";
+
     link.href = "https://direct.hi.co.kr";
+
     link.textContent = "🌐 현대해상 다이렉트 운전자보험 계산하기 ➔";
+
   } else if (type === "hidden") {
+
     badge.style.background = "#dcfce7";
+
     badge.style.color = "#15803d";
+
     badge.textContent = "전 금융사 통합 숨은 보험금 찾기";
+
     title.textContent = "💰 내 숨은 보험금 찾기 & 보험료 다이어트";
+
     desc.textContent = "찾아가지 않은 휴면·만기·중도 미청구 숨은 보험금(1인 평균 80만원)을 전수 조회하고 중복된 월 보험료를 줄여드립니다.";
+
     feat.innerHTML = "• 전 보험사 <b>미청구·휴면 숨은 보험금 1분 통합 조회</b><br>• 가족 중복 특약 정리로 <b>월 보험료 평균 15~30% 절감</b><br>• 전담 설계사 무료 보장 분석 리포트 제공";
+
     btn.style.background = "#059669";
+
     btn.textContent = "💰 무료 보장다이어트 신청 & 숨은보험금 찾기";
+
     link.href = "https://cont.insure.or.kr";
+
     link.textContent = "🌐 내보험찾아줌(금감원·보험협회 공식) 바로가기 ➔";
+
   }
+
+
 
   modal.style.display = "flex";
+
 }
+
+
 
 function closeInsModal() {
+
   document.getElementById("insConnectModal").style.display = "none";
+
 }
+
+
 
 function submitInsLead() {
+
   const phoneEl = document.getElementById("insModalPhone");
+
   const ph = (phoneEl ? phoneEl.value : "").replace(/[^0-9]/g, "");
+
   if (!/^01[016789][0-9]{7,8}$/.test(ph)) {
+
     alert("안내받으실 휴대폰 번호(010)를 정확히 입력해 주세요.");
+
     if (phoneEl) phoneEl.focus();
+
     return;
+
   }
+
   localStorage.setItem("wooriapt_my_phone", ph);
+
   const link = document.getElementById("insModalDirectLink").href;
+
   alert("✅ 신청이 정상 접수되었습니다!\n\n담당 안심케어 매니저 배정 및 공식 조회 화면으로 즉시 이동합니다.");
+
   closeInsModal();
+
   window.open(link, "_blank");
+
 }
+
 </script>
 
+
+
+<script>
+(function(){
+  const QRS_DATA = {
+    ins: [
+      { id: "samsung", name: "삼성화재", mark: "SAMSUNG", markColor: "#0052A4", color: "#0052A4", title: "삼성화재 안심주차", code: "SM-0001" },
+      { id: "db", name: "DB손해보험", mark: "DB", markColor: "#008B45", color: "#008B45", title: "DB손보 안심주차", code: "DB-0001" },
+      { id: "hyundai", name: "현대해상", mark: "현대해상", markColor: "#EA580C", color: "#EA580C", title: "현대해상 안심주차", code: "HD-0001" },
+      { id: "kb", name: "KB손해보험", mark: "KB", markColor: "#B45309", color: "#D97706", title: "KB손보 안심주차", code: "KB-0001" },
+      { id: "meritz", name: "메리츠화재", mark: "meritz", markColor: "#DC2626", color: "#DC2626", title: "메리츠 안심주차", code: "MR-0001" },
+      { id: "hanwha", name: "한화손해보험", mark: "한화", markColor: "#EA580C", color: "#F97316", title: "한화손보 안심주차", code: "HW-0001" },
+      { id: "authentic", name: "어센틱", mark: "AUTHENTIC", markColor: "#111827", color: "#1E293B", title: "어센틱 안심주차", code: "AT-0001" }
+    ],
+    hos: [
+      { id: "dental", name: "우리바른치과", mark: "🦷 치과", markColor: "#0284C7", color: "#0284C7", title: "우리바른치과 안심주차", code: "DT-0001" },
+      { id: "skin", name: "맑은피부과", mark: "✨ 피부과", markColor: "#0D9488", color: "#0D9488", title: "맑은피부과 안심주차", code: "SK-0001" },
+      { id: "ortho", name: "튼튼정형외과", mark: "🦴 정형외과", markColor: "#2563EB", color: "#2563EB", title: "튼튼정형외과 안심주차", code: "OR-0001" },
+      { id: "oriental", name: "경희한방병원", mark: "🌿 한방병원", markColor: "#059669", color: "#059669", title: "경희한방병원 안심주차", code: "KM-0001" }
+    ]
+  };
+  let qrsCat = "ins";
+  let qrsIdx = 0;
+  let qrsTheme = "white";
+
+  function renderQrs() {
+    const list = QRS_DATA[qrsCat];
+    const item = list[qrsIdx] || list[0];
+    const listEl = document.getElementById("qrsBrandList");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    list.forEach(function(b, i) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "qrs-brand-chip" + (i === qrsIdx ? " active" : "");
+      if (i === qrsIdx) btn.style.setProperty("background", b.color, "important");
+      btn.textContent = b.name;
+      btn.onclick = function() { qrsIdx = i; renderQrs(); };
+      listEl.appendChild(btn);
+    });
+
+    const fCard = document.getElementById("qrsFrontCard");
+    const bCard = document.getElementById("qrsBackCard");
+    const fHead = document.getElementById("qrsFrontHeader");
+    const bHead = document.getElementById("qrsBackHeader");
+    const qrImg = document.getElementById("qrsQrImg");
+    const fNum = document.getElementById("qrsFrontNum");
+    const bNum = document.getElementById("qrsBackNum");
+
+    const themeCls = (qrsTheme === "black") ? "qr-card-34 theme-black" : "qr-card-34 theme-white";
+    fCard.className = themeCls;
+    bCard.className = themeCls;
+
+    const headBg = (qrsTheme === "black") ? "linear-gradient(135deg, #111827, " + item.color + ")" : item.color;
+    fHead.style.background = headBg;
+    bHead.style.background = headBg;
+
+    fHead.innerHTML = '<span class="qr-c-logo" style="color:' + item.markColor + ';">' + item.mark + '</span><span>' + item.title + '</span>';
+    bHead.textContent = item.name + " 안심주차 안내";
+
+    const targetUrl = "https://www.wooriaptcd.com/c/" + item.code;
+    qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=4&data=" + encodeURIComponent(targetUrl);
+    fNum.textContent = "NO. " + item.code;
+    bNum.textContent = "NO. " + item.code;
+  }
+
+  window.setQrShowcaseCat = function(cat) {
+    qrsCat = cat;
+    qrsIdx = 0;
+    document.getElementById("qrsCatIns").classList.toggle("active", cat === "ins");
+    document.getElementById("qrsCatHos").classList.toggle("active", cat === "hos");
+    renderQrs();
+  };
+
+  window.setQrShowcaseTheme = function(theme) {
+    qrsTheme = theme;
+    const wBtn = document.getElementById("qrsThemeWhite");
+    const bBtn = document.getElementById("qrsThemeBlack");
+    wBtn.className = "qrs-theme-btn" + (theme === "white" ? " active-white" : "");
+    bBtn.className = "qrs-theme-btn" + (theme === "black" ? " active-black" : "");
+    renderQrs();
+  };
+
+  const qp = new URLSearchParams(location.search);
+  const v = (qp.get("view") || "").trim().toLowerCase();
+  if (v === "caller" || qp.get("preview") === "caller" || qp.get("test") === "1") {
+    const box = document.getElementById("qrSampleShowcase");
+    if (box) box.style.display = "block";
+    if (document.referrer && document.referrer.indexOf("/hospital") !== -1) {
+      qrsCat = "hos";
+      document.getElementById("qrsCatIns").classList.remove("active");
+      document.getElementById("qrsCatHos").classList.add("active");
+    }
+    renderQrs();
+  }
+})();
+</script>
 </body>
 
+
+
 </html>
+
+
 
