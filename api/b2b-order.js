@@ -95,7 +95,38 @@ module.exports = async function handler(req, res) {
         smsOk = smsRes.ok;
       } catch (e) {}
 
-      return res.status(200).json({ ok: true, dbSaved, smsOk, order });
+      // If this is an 안심찾기 order, also send store code SMS/LMS to the ordering owner (010 only)
+      let customerSmsOk = false;
+      const cleanCustPhone = String(order.managerPhone || "").replace(/[^0-9]/g, "");
+      if (String(order.company || "").startsWith("[안심찾기]") && /^010\d{8}$/.test(cleanCustPhone)) {
+        try {
+          const custMsg = [
+            "[안심찾기 QR] 발주 및 매장코드 발급 안내",
+            "■ 매장명: " + (order.branch || "-"),
+            "■ 발급 매장코드: " + (order.team || "-"),
+            "• 신청 수량: " + order.qty,
+            "• 입금계좌: 농협은행 199-02-289684 (예금주: 송해석)",
+            "▶ 매장코드 입력 및 웹푸시 발송: https://www.wooriaptcd.com/lost-found",
+            "※ 무료수신거부 080-952-4150"
+          ].join("\n");
+          const cRes = await fetch("https://www.wooriapt.app/api/send-sms", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              to: cleanCustPhone,
+              phone: cleanCustPhone,
+              from: "0629524150",
+              subject: "[안심찾기] 매장코드 발급 안내",
+              content: custMsg,
+              message: custMsg,
+              type: "LMS"
+            })
+          });
+          customerSmsOk = cRes.ok;
+        } catch (e) {}
+      }
+
+      return res.status(200).json({ ok: true, dbSaved, smsOk, customerSmsOk, order });
     } catch (err) {
       return res.status(500).json({ ok: false, error: String(err.message || err) });
     }
