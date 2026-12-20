@@ -11,6 +11,8 @@ const {
   KIND_BY_SLUG,
   TEAM_ROLES,
   ROLE_BY_SLUG,
+  LOST_BIZ_KINDS,
+  LOST_BIZ_BY_SLUG,
   escHtml,
   enc,
   shortRegion,
@@ -429,6 +431,80 @@ function handleCityKind(region, city, kindSlug) {
   });
 }
 
+function handleCityFind(region, city, bizSlug) {
+  const c = CITY_MAP.get(`${region}|${city}`);
+  const biz = LOST_BIZ_BY_SLUG[bizSlug];
+  if (!c || !biz) return null;
+
+  const [reg, cty, aptCnt, hh] = c;
+  const sReg = shortRegion(reg);
+  const loc = `${sReg} ${cty}`;
+  const canonical = `${SITE_ORIGIN}/find/${enc(reg)}/${enc(cty)}/${biz.slug}`;
+  const localDongs = CITY_DONGS.get(`${reg}|${cty}`) || [];
+
+  const titleMain = `${loc} ${biz.name} 분실방지 QR · 20원 단골 웹푸시`;
+  const desc = `${loc} ${biz.name} 전용 25×32mm 명함형 반칼 분실방지 QR 스티커. 전원 꺼져도 스캔 1초 알림 + 건당 20원(VAT포함) 단골 웹푸시.`;
+  const keywords = `안심찾기, 분실물 찾아주기 QR, ${loc} ${biz.name}, ${cty} 단골 DB, ${biz.keywords}`;
+
+  const bodyHtml = `
+    <section class="stats-grid">
+      <div class="stat-card"><div class="stat-label">${escHtml(cty)} 대상 세대</div><div class="stat-val">${numFmt(hh)}세대</div><div class="stat-sub">${escHtml(numFmt(aptCnt))}개 단지 생활권</div></div>
+      <div class="stat-card"><div class="stat-label">스티커 규격</div><div class="stat-val">25×32mm</div><div class="stat-sub">명함형 반칼 방수 유포지</div></div>
+      <div class="stat-card"><div class="stat-label">웹푸시 단가</div><div class="stat-val" style="color:#059669;">건당 20원</div><div class="stat-sub">VAT 포함 · 문자+전단 이미지</div></div>
+      <div class="stat-card"><div class="stat-label">선결제 패키지</div><div class="stat-val">15만 원~</div><div class="stat-sub">1,000장 15만 · 2,000장 28만 · 3,000장 39만</div></div>
+    </section>
+
+    <article class="card">
+      <h2>1. 왜 기존 ‘내 폰 찾기’로는 끝내 못 찾을까요?</h2>
+      <p>기존 찾는 방법은 지도 위치밖에 안 나오고, 습득자가 분실물 센터 가기 싫어 전원을 꺼버리면 추적이 끝납니다. <strong>안심찾기 QR</strong>은 <strong>전원이 꺼져도, 지갑·가방처럼 배터리가 없어도</strong> 카메라 스캔 1초면 위치와 습득자 연락처까지 연결해 바로 되찾습니다.</p>
+    </article>
+
+    <article class="card">
+      <h2>2. ${escHtml(loc)} ${escHtml(biz.name)} 단골 DB &amp; 매출 활용</h2>
+      <p>${escHtml(biz.angle)}</p>
+      <div class="grid3" style="margin-top:14px;">
+        <div class="box"><h3>STEP 1. 명함형 반칼 발주</h3><p>1,000장 15만 / 2,000장 28만 / 3,000장 39만 원(VAT별도) 선결제 후 매장코드(LF-XXXX) 즉시 발급.</p></div>
+        <div class="box"><h3>STEP 2. 손님 자발적 등록</h3><p>카운터 비치 또는 배달·택배 상자 동봉만으로 손님이 스스로 떼어 붙이고 [알림 허용] 완료.</p></div>
+        <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 건당 20원 웹푸시</h3><p>모아 둔 ${escHtml(cty)} 단골에게 원하는 인원만큼 건당 20원(VAT포함)으로 문자·전단을 즉시 발송합니다.</p></div>
+      </div>
+      <div class="cta-banner">
+        <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(biz.name)} 전용 안심찾기 QR 패키지</div>
+        <div style="font-size:14px; color:#cbd5e1; margin-bottom:16px;">초기 가입비·월 고정비 0원 · 발주 즉시 매장코드 문자 발송</div>
+        <a href="/lost-found" class="btn-big btn-gold">🔍 ${escHtml(cty)} 선결제 발주 및 샘플 보기 →</a>
+      </div>
+    </article>`;
+
+  const faqs = [
+    [`${loc} ${biz.name} 직원이 손님께 일일이 설명해야 하나요?`, `아닙니다. 90×50mm 명함 대지에 25×32mm 반칼 스티커와 등록·사용 방법이 모두 인쇄되어 있어 카운터 비치나 상자 동봉만으로 끝납니다.`],
+    [`웹푸시 단가는 얼마이며 고정비가 있나요?`, `초기 가입비와 월 회비는 0원이며, 실제로 단골 고객에게 문자·전단 이미지를 보낼 때만 건당 20원(VAT 포함)이 차감됩니다.`],
+    [`기존 문자(LMS/MMS)와 비교하면 어떤 점이 좋나요?`, `기존 장문·이미지 문자(40~200원) 대비 최대 80% 이상 저렴하며, 고객이 직접 [알림 허용]을 누른 기기 상단에 즉시 도달합니다.`],
+  ];
+
+  const links = [
+    `<a href="/lost-found" class="link-chip">🔍 안심찾기 메인 · 선결제 발주</a>`,
+    `<a href="/lost-qr?qr=DEMO-0001&amp;store=${enc(cty + ' ' + biz.name)}" class="link-chip">📱 QR 등록 체험</a>`,
+    `<a href="/region/${enc(reg)}" class="link-chip">🗺️ ${escHtml(sReg)} 전체 시군구 보기</a>`,
+    ...LOST_BIZ_KINDS.filter(b => b.slug !== biz.slug).map(b => `<a href="/find/${enc(reg)}/${enc(cty)}/${b.slug}" class="link-chip">🔍 ${escHtml(cty)} ${escHtml(b.name)}</a>`),
+    ...localDongs.slice(0, 6).map(d => `<a href="/dong/${enc(d[0])}/${enc(d[1])}/${enc(d[2])}" class="link-chip">📍 ${escHtml(d[2])}</a>`),
+  ].join("\n");
+
+  return renderShell({
+    titleMain, desc, keywords, canonical,
+    accent: "#0052A4",
+    badge: `${cty} ${biz.name}`,
+    pill: `🔍 ${loc} ${biz.name} · 분실방지 QR & 20원 단골 웹푸시`,
+    h1: `${escHtml(loc)} ${escHtml(biz.name)}:<br>손님 폰에 붙는 분실방지 QR &amp; 20원 단골 DB`,
+    lead: `버려지는 물티슈·전단지 대신 ${loc} 고객 휴대폰에 평생 남는 분실방지 QR 스티커로 자발적 단골 DB를 모으세요.`,
+    breadcrumbs: [
+      { name: "홈", url: `${SITE_ORIGIN}/` },
+      { name: "안심찾기", url: `${SITE_ORIGIN}/lost-found` },
+      { name: sReg, url: `${SITE_ORIGIN}/region/${enc(reg)}` },
+      { name: `${cty} ${biz.name}`, url: canonical },
+    ],
+    bodyHtml, faqs, linksHtml: links,
+  });
+}
+
 function handleDong(region, city, place) {
   const d = DONG_MAP.get(`${region}|${city}|${place}`);
   if (!d) return null;
@@ -567,6 +643,8 @@ module.exports = (req, res) => {
       htmlOut = handleCityInsurer(decParam(q.region), decParam(q.city), decParam(q.insurer));
     } else if (mode === "city-kind") {
       htmlOut = handleCityKind(decParam(q.region), decParam(q.city), decParam(q.kind));
+    } else if (mode === "city-find") {
+      htmlOut = handleCityFind(decParam(q.region), decParam(q.city), decParam(q.biz));
     } else if (mode === "dong") {
       htmlOut = handleDong(decParam(q.region), decParam(q.city), decParam(q.place));
     } else if (mode === "team") {

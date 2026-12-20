@@ -9,41 +9,13 @@ const {
   INSURERS,
   INSURANCE_KINDS,
   TEAM_ROLES,
+  LOST_BIZ_KINDS,
   CORE_STATIC_PATHS,
   escXml,
   enc,
 } = require("./cd-meta");
 
-const { HOSPITAL_KINDS } = require("./hospital-directory");
-
 const PAGE_SIZE = 2000;
-
-function getHospitalCoreUrls() {
-  const urls = [
-    `${SITE_ORIGIN}/hospital`,
-    `${SITE_ORIGIN}/hospital-directory`,
-  ];
-  for (const r of ["서울특별시", "경기도", "인천광역시", "부산광역시", "대구광역시", "광주광역시", "대전광역시", "울산광역시", "세종특별자치시", "강원특별자치도", "충청북도", "충청남도", "전북특별자치도", "전라남도", "경상북도", "경상남도", "제주특별자치도"]) {
-    urls.push(`${SITE_ORIGIN}/hospital-region/${enc(r)}`);
-  }
-  return urls;
-}
-
-function getHospitalCityUrls() {
-  const out = [];
-  for (const c of seoData.cities) {
-    const r = enc(c[0]);
-    const ct = enc(c[1]);
-    for (const k of HOSPITAL_KINDS) {
-      out.push(`${SITE_ORIGIN}/hospital-seo/${r}/${ct}/${k.slug}`);
-    }
-  }
-  return out;
-}
-
-function getHospitalDongUrls() {
-  return seoData.dongs.map(d => `${SITE_ORIGIN}/hospital-dong/${enc(d[0])}/${enc(d[1])}/${enc(d[2])}`);
-}
 
 function getAllCityInsurerUrls() {
   const out = [];
@@ -85,12 +57,25 @@ function getAllTeamUrls() {
   return out;
 }
 
+function getAllCityFindUrls() {
+  const out = [];
+  for (const c of seoData.cities) {
+    const r = enc(c[0]);
+    const ct = enc(c[1]);
+    for (const b of LOST_BIZ_KINDS) {
+      out.push(`${SITE_ORIGIN}/find/${r}/${ct}/${b.slug}`);
+    }
+  }
+  return out;
+}
+
 function getCoreUrls() {
   return CORE_STATIC_PATHS.filter(p => p !== "/b2b").map(p => `${SITE_ORIGIN}${p}`);
 }
 
 function buildRssXml() {
   const rssItems = [
+    { path: "/lost-found", title: "안심찾기 · 분실물 찾아주기 QR & 20원 단골 웹푸시", desc: "기존 내 폰 찾기는 위치만 나오고 전원이 꺼지면 끝! 전원이 꺼져도, 지갑·가방도 스캔 1초면 습득자 연락처+위치 확인 및 매장 건당 20원 웹푸시 단골 DB 구축." },
     { path: "/", title: "우리아파트 안심보험 · 안심주차 QR & 보험 차주 DB", desc: "010 노출 없는 안심주차 QR 판촉물. 보험사·GA 200·500·1,000장 정찰제, 차주 DB ERP, 20원 모바일 웹푸시." },
     { path: "/directory", title: "우리아파트 안심보험 · 전국 지역·보험사 디렉토리", desc: "전국 16개 시·도 250개 시군구, 2,940개 동과 30대 보험사·GA 안심주차 QR 전체 안내." },
     { path: "/qr-parking-plate", title: "안심주차번호판 QR 제작 가이드 | 우리아파트 안심보험", desc: "일반 주차번호판 vs 050 안심번호 vs QR 안심주차번호판 비교 및 10초 등록 안내." },
@@ -152,15 +137,13 @@ function buildSitemapIndex() {
   const ciPages = Math.ceil((seoData.cities.length * INSURERS.length) / PAGE_SIZE);
   const ckPages = Math.ceil((seoData.cities.length * INSURANCE_KINDS.length) / PAGE_SIZE);
   const dongPages = Math.ceil(seoData.dongs.length / PAGE_SIZE);
+  const findPages = Math.ceil((seoData.cities.length * LOST_BIZ_KINDS.length) / PAGE_SIZE);
 
   const children = [
     `${SITE_ORIGIN}/sitemaps/cd-core.xml`,
     `${SITE_ORIGIN}/sitemaps/cd-team.xml`,
-    `${SITE_ORIGIN}/sitemaps/cd-hospital-core.xml`,
-    `${SITE_ORIGIN}/sitemaps/cd-hospital-city-1.xml`,
-    `${SITE_ORIGIN}/sitemaps/cd-hospital-dong-1.xml`,
-    `${SITE_ORIGIN}/sitemaps/cd-hospital-dong-2.xml`,
   ];
+  for (let i = 1; i <= findPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-find-${i}.xml`);
   for (let i = 1; i <= dongPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-dong-${i}.xml`);
   for (let i = 1; i <= ckPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-kind-${i}.xml`);
   for (let i = 1; i <= ciPages; i++) children.push(`${SITE_ORIGIN}/sitemaps/cd-ins-${i}.xml`);
@@ -175,10 +158,8 @@ function buildSitemapIndex() {
 
 async function runIndexNow(batchMode) {
   const priorityUrls = [
-    ...getHospitalCoreUrls(),
-    ...getHospitalCityUrls(),
-    ...getHospitalDongUrls(),
     ...getCoreUrls(),
+    ...getAllCityFindUrls(),
     ...getAllTeamUrls(),
     ...getAllCityKindUrls(),
     ...getAllDongUrls(),
@@ -258,18 +239,6 @@ module.exports = async (req, res) => {
       xml = buildSitemapIndex();
     } else if (name === "core") {
       xml = buildUrlset(getCoreUrls(), "0.95", "daily");
-    } else if (name === "hospital-core") {
-      xml = buildUrlset(getHospitalCoreUrls(), "0.95", "daily");
-    } else if (/^hospital-city-(\d+)$/.test(name)) {
-      const p = Number(name.split("-")[2]);
-      const all = getHospitalCityUrls();
-      const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
-      if (slice.length) xml = buildUrlset(slice, "0.85", "weekly");
-    } else if (/^hospital-dong-(\d+)$/.test(name)) {
-      const p = Number(name.split("-")[2]);
-      const all = getHospitalDongUrls();
-      const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
-      if (slice.length) xml = buildUrlset(slice, "0.80", "weekly");
     } else if (name === "team") {
       xml = buildUrlset(getAllTeamUrls(), "0.80", "weekly");
     } else if (/^dong-(\d+)$/.test(name)) {
@@ -282,6 +251,11 @@ module.exports = async (req, res) => {
       const all = getAllCityKindUrls();
       const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
       if (slice.length) xml = buildUrlset(slice, "0.80", "weekly");
+    } else if (/^find-(\d+)$/.test(name)) {
+      const p = Number(name.split("-")[1]);
+      const all = getAllCityFindUrls();
+      const slice = all.slice((p - 1) * PAGE_SIZE, p * PAGE_SIZE);
+      if (slice.length) xml = buildUrlset(slice, "0.90", "daily");
     } else if (/^ins-(\d+)$/.test(name)) {
       const p = Number(name.split("-")[1]);
       const all = getAllCityInsurerUrls();

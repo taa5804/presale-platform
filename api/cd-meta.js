@@ -82,8 +82,22 @@ const TEAM_ROLES = [
 
 const ROLE_BY_SLUG = Object.fromEntries(TEAM_ROLES.map(x => [x.slug, x]));
 
+const LOST_BIZ_KINDS = [
+  { slug: "delivery", name: "배달·포장 음식점", short: "배달앱 수수료 절감 단골 DB", angle: "배달 박스 안에 버려지는 종이 쿠폰 대신 손님 휴대폰에 붙는 25×32mm 분실방지 QR을 동봉해 자체 포장·전화 단골 DB를 모으고 비 오는 날 건당 20원 웹푸시로 직접 주문을 끌어옵니다.", keywords: "배달음식점 단골 DB, 배달앱 수수료 절감, 포장 할인 웹푸시" },
+  { slug: "online", name: "온라인 쇼핑몰·셀러", short: "택배 동봉 사은품·재구매 푸시", angle: "폰케이스·지갑·가방·반려용품 택배 상자에 명함형 반칼 QR 스티커를 1장 동봉하면 폐기율 없이 자발적 [알림 허용]을 유도해 신상품·재입고 알림을 건당 20원에 발송합니다.", keywords: "쇼핑몰 동봉 사은품, 스마트스토어 단골 관리, 택배 사은품 추천" },
+  { slug: "cafe", name: "대형 카페·베이커리", short: "평일 타임세일·단골 확보", angle: "카운터 비치만으로 손님이 무료 분실방지 QR을 스스로 가져가 등록하며, 평일 비수기 타임세일·마감 할인·신메뉴 소식을 건당 20원 웹푸시로 즉시 발송해 재고 폐기를 줄입니다.", keywords: "카페 단골 모으는 법, 베이커리 타임세일 알림, 카페 판촉물" },
+  { slug: "kids", name: "키즈카페·테마파크", short: "아이 소지품 분실 예방·재방문", angle: "아이 가방·물병·지갑·휴대폰 분실이 잦은 키즈카페에서 무료 분실방지 QR을 증정해 프런트 분실 민원을 줄이고, 방학·주말 할인 이벤트를 건당 20원 웹푸시로 알립니다.", keywords: "키즈카페 분실물 예방, 키즈카페 판촉물, 학부모 단골 DB" },
+  { slug: "golf", name: "골프연습장·스크린골프", short: "거리측정기·파우치 분실 예방", angle: "거리측정기·파우치·골프백 분실이 잦은 골프연습장 회원에게 분실방지 QR을 제공해 프런트 업무를 줄이고, 이용권 만료·야간 할인 알림을 건당 20원 웹푸시로 보냅니다.", keywords: "골프연습장 판촉물, 스크린골프 회원 관리, 거리측정기 분실방지" },
+  { slug: "phone", name: "휴대폰 대리점·판매점", short: "개통 사은품·MMS 문자비 절감", angle: "개통·케이스 장착 시 1초 만에 붙여 등록률이 가장 높으며, 신폰 사전예약과 약정 만료 안내를 건당 100~200원 MMS 대신 건당 20원 이미지 웹푸시로 대체합니다.", keywords: "휴대폰 대리점 사은품, 대리점 MMS 문자비 절감, 기기변경 단골 DB" },
+  { slug: "restaurant", name: "식당·호프·외식매장", short: "물티슈 대체 단골 DB 확보", angle: "손님이 휴대폰·지갑을 가장 많이 두고 가는 식당·주점에서 버려지는 물티슈 대신 분실방지 QR을 제공해 자발적 단골 DB를 모으고 건당 20원 웹푸시로 재방문을 유도합니다.", keywords: "식당 판촉물 추천, 물티슈 대체 홍보물, 음식점 단골 관리" },
+];
+
+const LOST_BIZ_BY_SLUG = Object.fromEntries(LOST_BIZ_KINDS.map(x => [x.slug, x]));
+
 const CORE_STATIC_PATHS = [
   "/",
+  "/lost-found",
+  "/lost-qr",
   "/directory",
   "/qr-parking-plate",
   "/insurance-promotional-gifts",
@@ -170,6 +184,8 @@ module.exports = {
   KIND_BY_SLUG,
   TEAM_ROLES,
   ROLE_BY_SLUG,
+  LOST_BIZ_KINDS,
+  LOST_BIZ_BY_SLUG,
   CORE_STATIC_PATHS,
   escHtml,
   escXml,
