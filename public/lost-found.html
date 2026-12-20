@@ -328,11 +328,11 @@
             <option value="휴대폰 대리점·기타">휴대폰 대리점·기타</option>
           </select>
 
-          <label>패키지 수량 (VAT 별도 · 1,000장당 150,000원)</label>
+          <label>패키지 수량 (VAT 별도 · 대량 할인 적용)</label>
           <div class="pkg-list" id="pkgList">
             <div class="pkg-opt active" data-qty="1000" data-price="150000">1,000장<br>150,000원</div>
-            <div class="pkg-opt" data-qty="2000" data-price="300000">2,000장<br>300,000원</div>
-            <div class="pkg-opt" data-qty="3000" data-price="450000">3,000장<br>450,000원</div>
+            <div class="pkg-opt" data-qty="2000" data-price="280000">2,000장 (할인)<br>280,000원</div>
+            <div class="pkg-opt" data-qty="3000" data-price="390000">3,000장 (최대할인)<br>390,000원</div>
           </div>
 
           <label>상호명 (매장·쇼핑몰 이름)</label>
@@ -343,6 +343,16 @@
 
           <label>택배 받으실 주소</label>
           <input type="text" id="orderAddress" placeholder="도로명 주소 및 상세주소">
+
+          <label>세금계산서 발행용 사업자등록증 첨부 (선택)</label>
+          <div class="file-box">
+            <input type="file" id="orderBizCertInput" accept="image/*,.pdf">
+            <div id="orderBizCertName" style="margin-top:6px; font-size:12px; color:#475569;"></div>
+            <img id="orderBizCertPreview" class="preview-img" alt="사업자등록증 미리보기">
+          </div>
+
+          <label>세금계산서 수신 이메일 (선택)</label>
+          <input type="text" id="orderTaxEmail" placeholder="예: tax@company.co.kr">
 
           <label>매장 로고 / 참고 파일 업로드 (선택)</label>
           <div class="file-box">
@@ -368,7 +378,10 @@
         <section class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
             <h2 style="margin:0;">2. 매장 전용 20원 웹푸시 발송기</h2>
-            <button type="button" class="btn-sm" style="background:#059669; color:#fff; border-color:#059669;" onclick="openChargeModal()">⚡ 건수 충전하기</button>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn-sm" style="background:#0052A4; color:#fff; border-color:#0052A4;" onclick="document.getElementById('pushSendBtn').click()">🚀 발송하기</button>
+              <button type="button" class="btn-sm" style="background:#059669; color:#fff; border-color:#059669;" onclick="openChargeModal()">⚡ 건수 충전</button>
+            </div>
           </div>
           <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
             글자 수 압박 없이 자연스러운 문장으로 발송! (<b>건당 20원 VAT 포함</b>)
@@ -561,6 +574,7 @@
       });
     }
 
+    bindImagePreview(document.getElementById("orderBizCertInput"), document.getElementById("orderBizCertPreview"), document.getElementById("orderBizCertName"));
     bindImagePreview(document.getElementById("orderFileInput"), document.getElementById("orderFilePreview"));
     bindImagePreview(document.getElementById("pushFileInput"), document.getElementById("pushFilePreview"), document.getElementById("pushFileName"));
 
