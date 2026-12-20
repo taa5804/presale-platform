@@ -420,15 +420,19 @@
             <span style="font-size:13px; font-weight:800; color:#334155;">명 발송</span>
           </div>
 
-          <label>발송할 매장 코드 / 매장명</label>
-          <input type="text" id="pushStoreId" value="STORE-001" placeholder="매장 코드 또는 매장명 입력" oninput="document.getElementById('lockedStoreLabel').textContent = this.value.trim() || '우리매장';">
+          <label>발송할 매장 코드 (발주 시 자동 발급된 코드)</label>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <input type="text" id="pushStoreId" value="LF-DEMO" placeholder="예: LF-1234" oninput="document.getElementById('lockedStoreLabel').textContent = this.value.trim() || '우리매장';" style="flex:1;">
+            <button type="button" class="btn-sm" onclick="lookupStoreCode()" style="white-space:nowrap;">🔍 매장코드 확인</button>
+          </div>
+          <div id="storeLookupMsg" style="font-size:12px; color:#0369a1; font-weight:800; margin-top:4px;"></div>
 
           <label>푸시 제목</label>
           <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
 
           <label>문자(내용) 입력 (최대 500자)</label>
           <div style="background:#fefce8; border:1px solid #fef08a; border-bottom:none; border-radius:10px 10px 0 0; padding:7px 12px; font-size:11.5px; color:#854d0e; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-            <span>🔒 자동 고정 머리말: <b>(광고) [<span id="lockedStoreLabel">STORE-001</span>]</b></span>
+            <span>🔒 자동 고정 머리말: <b>(광고) [<span id="lockedStoreLabel">LF-DEMO</span>]</b></span>
             <span id="pushCharCount" style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:900;">0 / 500자</span>
           </div>
           <textarea id="pushBody" maxlength="500" oninput="updatePushCharCount()" style="border-radius:0; margin:0; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8;" placeholder="고객 휴대폰 상단 알림과 화면에 표시될 안내 문구를 입력하세요."></textarea>
@@ -573,9 +577,10 @@
     function selectChargePkg(cnt, won) {
       document.getElementById("chargeAmountInput").value = won;
     }
-    function confirmChargeRequest() {
+    async function confirmChargeRequest() {
       const dep = document.getElementById("chargeDepositor").value.trim();
       const won = Number(document.getElementById("chargeAmountInput").value || 0);
+      const storeId = document.getElementById("pushStoreId").value.trim() || "LF-DEMO";
       const st = document.getElementById("chargeStatus");
       if (!dep || won < 1000) {
         st.className = "status-msg err";
@@ -583,7 +588,58 @@
         return;
       }
       st.className = "status-msg ok";
-      st.textContent = "✅ [" + dep + "] " + won.toLocaleString() + "원 충전 신청이 접수되었습니다.";
+      st.textContent = "⏳ 충전 승인 요청 전송 중...";
+      try {
+        const res = await fetch("/api/charge-request", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "request",
+            company: "[안심찾기]",
+            branch: storeId,
+            team: storeId,
+            roomNo: 1,
+            agentName: storeId,
+            depositor: dep,
+            amount: won,
+            count: Math.floor(won / UNIT_PRICE)
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok !== false) {
+          st.className = "status-msg ok";
+          st.textContent = "✅ [" + storeId + " · " + dep + "] " + won.toLocaleString() + "원 충전 요청이 접수되었습니다. (본사 알림 전송 완료)";
+        } else {
+          throw new Error(data.message || "충전 요청 실패");
+        }
+      } catch (err) {
+        st.className = "status-msg err";
+        st.textContent = "⚠️ 충전 요청 오류: " + err.message;
+      }
+    }
+
+    async function lookupStoreCode() {
+      const code = document.getElementById("pushStoreId").value.trim().toUpperCase();
+      const msgEl = document.getElementById("storeLookupMsg");
+      if (!code) {
+        msgEl.textContent = "매장 코드를 입력해 주세요.";
+        return;
+      }
+      msgEl.textContent = "⏳ 매장 코드 확인 중...";
+      try {
+        const res = await fetch("/api/b2b-order");
+        const data = await res.json().catch(() => ({}));
+        const orders = Array.isArray(data.orders) ? data.orders : [];
+        const found = orders.find((o) => String(o.team || "").toUpperCase() === code);
+        if (found) {
+          document.getElementById("lockedStoreLabel").textContent = found.branch || code;
+          msgEl.textContent = "✅ 확인됨: " + (found.branch || code) + " (" + (found.status || "접수") + ")";
+        } else {
+          msgEl.textContent = "ℹ️ 신규/체험 코드입니다. 발주 시 발급된 LF-XXXX 코드를 입력해 주세요.";
+        }
+      } catch (e) {
+        msgEl.textContent = "⚠️ 조회 중 오류가 발생했습니다.";
+      }
     }
     function setPushTargetCount(n) {
       const maxDb = Number(document.getElementById("dbCount").textContent || 320);
@@ -646,11 +702,14 @@
       });
     });
 
-    document.getElementById("orderSubmitBtn").addEventListener("click", () => {
+    document.getElementById("orderSubmitBtn").addEventListener("click", async () => {
+      const bizType = document.getElementById("orderBizType").value;
       const store = document.getElementById("orderStoreName").value.trim();
       const phone = document.getElementById("orderPhone").value.trim();
       const addr = document.getElementById("orderAddress").value.trim();
       const depositor = document.getElementById("orderDepositor").value.trim();
+      const taxEmail = document.getElementById("orderTaxEmail").value.trim();
+      const btn = document.getElementById("orderSubmitBtn");
       const st = document.getElementById("orderStatus");
       if (!store || !phone || !addr || !depositor) {
         st.className = "status-msg err";
@@ -658,8 +717,41 @@
         return;
       }
       const vatIncluded = Math.round(selectedPkg.price * 1.1);
+      const issuedCode = "LF-" + String(Math.floor(1000 + Math.random() * 9000));
+      btn.disabled = true;
       st.className = "status-msg ok";
-      st.textContent = "✅ [" + store + "] " + selectedPkg.qty.toLocaleString() + "장 (입금액 " + vatIncluded.toLocaleString() + "원, 입금자: " + depositor + ") 발주 신청이 접수되었습니다.";
+      st.textContent = "⏳ 발주 접수 및 매장코드 발급 중...";
+      try {
+        const res = await fetch("/api/b2b-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            company: "[안심찾기] " + bizType,
+            branch: store,
+            team: issuedCode,
+            managerName: depositor,
+            managerPhone: phone,
+            qty: selectedPkg.qty.toLocaleString() + "장 (" + vatIncluded.toLocaleString() + "원 VAT포함)",
+            qrRange: issuedCode + " (1~" + selectedPkg.qty + "번)",
+            address: addr + (taxEmail ? " | 세금계산서:" + taxEmail : ""),
+            status: "입금대기(발주접수)"
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.message || "발주 접수 실패");
+        }
+        document.getElementById("pushStoreId").value = issuedCode;
+        document.getElementById("lockedStoreLabel").textContent = store;
+        localStorage.setItem("lost_found_store_code", issuedCode);
+        st.className = "status-msg ok";
+        st.innerHTML = "✅ <b>발주 접수 완료!</b><br>• 자동 발급 매장코드: <b style='color:#0052A4;font-size:15px;'>" + issuedCode + "</b><br>• 입금 확인 후 우측 발송기에 매장코드를 입력해 바로 사용하실 수 있습니다.";
+      } catch (err) {
+        st.className = "status-msg err";
+        st.textContent = "⚠️ 발주 접수 오류: " + err.message;
+      } finally {
+        btn.disabled = false;
+      }
     });
 
     document.getElementById("pushSendBtn").addEventListener("click", () => {
