@@ -382,13 +382,11 @@
             <span>충전 잔액: <b id="creditWon">50,000</b>원</span>
           </div>
 
-          <label>발송 인원 선택 (등록 단골 320명 중 원하는 인원만 발송)</label>
-          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+          <label>발송 인원 선택 (등록 단골 중 원하는 인원만 입력)</label>
+          <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
             <button type="button" class="btn-sm" onclick="setPushTargetCount(320)">전체(320명)</button>
-            <button type="button" class="btn-sm" onclick="setPushTargetCount(100)">100명</button>
-            <button type="button" class="btn-sm" onclick="setPushTargetCount(200)">200명</button>
-            <input type="number" id="pushTargetInput" min="1" max="320" value="320" oninput="updatePushCostBox()" style="width:110px; padding:8px 10px;">
-            <span style="font-size:13px; font-weight:800; color:#334155;">명</span>
+            <input type="number" id="pushTargetInput" min="1" max="320" value="320" oninput="updatePushCostBox()" style="width:120px; padding:8px 10px;">
+            <span style="font-size:13px; font-weight:800; color:#334155;">명 발송</span>
           </div>
 
           <label>발송할 매장 코드 / 매장명</label>
