@@ -12,7 +12,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
     }
-    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 64px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 18px 16px 72px; }
     .nav {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       padding: 12px 0 18px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap;
@@ -27,15 +27,60 @@
     .btn-sm.primary { background: #0052A4; color: #fff; border-color: #00448a; }
     .hero {
       margin-top: 20px; background: linear-gradient(135deg, #0052A4, #0369a1);
-      color: #fff; border-radius: 20px; padding: 28px 22px;
+      color: #fff; border-radius: 20px; padding: 32px 24px;
       box-shadow: 0 14px 34px rgba(0, 82, 164, 0.18);
     }
     .pill {
       display: inline-block; background: rgba(255,255,255,0.18); color: #fef08a;
-      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+      font-size: 12.5px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
     }
-    .hero h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.35; font-weight: 900; }
-    .hero p { margin: 0; font-size: 15px; color: #e0f2fe; }
+    .hero h1 { margin: 0 0 10px; font-size: 27px; line-height: 1.35; font-weight: 900; }
+    .hero p { margin: 0 0 18px; font-size: 15.5px; color: #e0f2fe; }
+    .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-btn {
+      padding: 12px 20px; border-radius: 11px; font-size: 15px; font-weight: 900;
+      text-decoration: none; border: 0; cursor: pointer;
+    }
+    .hero-btn.yellow { background: #facc15; color: #0f172a; }
+    .hero-btn.ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1.5px solid rgba(255,255,255,0.45); }
+
+    .sec { margin-top: 34px; }
+    .sec-title { font-size: 22px; font-weight: 900; color: #0f172a; margin: 0 0 6px; text-align: center; }
+    .sec-sub { font-size: 14.5px; color: #475569; margin: 0 0 18px; text-align: center; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+    .benefit-card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 20px 18px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .benefit-icon { font-size: 26px; margin-bottom: 8px; }
+    .benefit-card h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; color: #0052A4; }
+    .benefit-card p { margin: 0; font-size: 13.5px; color: #475569; line-height: 1.6; }
+
+    .table-wrap { overflow-x: auto; background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; }
+    table { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 13.5px; }
+    th, td { padding: 12px 14px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+    th { background: #f1f5f9; color: #0f172a; font-weight: 900; }
+    td.hi { background: #eff6ff; color: #0052A4; font-weight: 800; }
+
+    .biz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .biz-card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 18px;
+    }
+    .biz-card h3 { margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #0f172a; }
+    .biz-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: #475569; line-height: 1.65; }
+
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .step-box {
+      background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 18px;
+    }
+    .step-num {
+      display: inline-block; background: #0052A4; color: #fff; font-size: 12px;
+      font-weight: 900; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    }
+    .step-box h3 { margin: 0 0 6px; font-size: 16px; font-weight: 900; }
+    .step-box p { margin: 0; font-size: 13.5px; color: #475569; }
+
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
     .card {
       background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 22px 20px;
@@ -84,6 +129,14 @@
       cursor: pointer; background: #fff; font-size: 12.5px; font-weight: 800;
     }
     .pkg-opt.active { border-color: #0052A4; background: #eff6ff; color: #0052A4; }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 14px; padding: 16px 18px;
+    }
+    .faq-q { font-size: 15px; font-weight: 900; color: #0f172a; margin-bottom: 6px; }
+    .faq-a { font-size: 13.5px; color: #475569; line-height: 1.6; }
+
     @media (max-width: 600px) { .pkg-list { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -106,96 +159,263 @@
       <span class="pill">VAT 포함 건당 20원 웹푸시 · 선결제 셀프 발주 · 전국 비대면</span>
       <h1>버려지는 물티슈·전단지 대신<br>손님 휴대폰에 붙는 단골 DB QR</h1>
       <p>고객에게는 <b>무료 분실물 찾아주기 스티커</b>를 선물하고, 매장에는 <b>재방문 단골 DB</b>를 쌓아 <b>건당 20원(VAT 포함)</b>으로 문자와 전단 이미지를 즉시 보내세요.</p>
+      <div class="hero-cta">
+        <a href="#orderSection" class="hero-btn yellow">📦 지금 바로 발주하기</a>
+        <button type="button" class="hero-btn ghost" onclick="openQrSampleModal()">🃏 명함형 반칼 QR 샘플 보기</button>
+      </div>
     </section>
 
-    <div class="grid-2">
-      <!-- 1. 매장 선결제 발주 -->
-      <section class="card">
-        <h2>1. 분실방지 QR 패키지 선결제 주문</h2>
-        <div class="tag-row">
-          <span class="tag">배달·포장 음식점</span>
-          <span class="tag">온라인 셀러</span>
-          <span class="tag">대형 카페</span>
-          <span class="tag">키즈카페·골프장</span>
+    <!-- 1. 왜 사용해야 하나요 (4대 핵심 효과) -->
+    <section class="sec">
+      <h2 class="sec-title">사장님 매장에 왜 꼭 필요한가요?</h2>
+      <p class="sec-sub">단순 판촉물이 아니라, 한 번 온 손님을 내 단골 DB로 묶어 두는 가장 저렴한 재방문 무기입니다.</p>
+      <div class="grid-4">
+        <div class="benefit-card">
+          <div class="benefit-icon">📱</div>
+          <h3>버려지지 않고 폰에 평생 부착</h3>
+          <p>종이 쿠폰·물티슈는 받자마자 버리지만, 분실방지 QR은 손님이 자기 휴대폰·지갑·가방에 직접 붙여 오래 유지됩니다.</p>
         </div>
-        <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
-          25×32mm 방수 가변 QR 스티커(명함 크기 반칼 낱장 + 옆면 설명서)와 매장 연결 마스터 QR을 택배로 보내드립니다.
-        </p>
-
-        <label>업종 선택</label>
-        <select id="orderBizType">
-          <option value="배달·포장 음식점">배달·포장 음식점</option>
-          <option value="온라인 셀러(폰케이스·지갑·가방)">온라인 셀러(폰케이스·지갑·가방)</option>
-          <option value="대형 카페·베이커리">대형 카페·베이커리</option>
-          <option value="키즈카페·테마파크">키즈카페·테마파크</option>
-          <option value="골프연습장·스크린골프">골프연습장·스크린골프</option>
-          <option value="휴대폰 대리점·기타">휴대폰 대리점·기타</option>
-        </select>
-
-        <label>패키지 수량 (VAT 별도 · 1,000장당 150,000원)</label>
-        <div class="pkg-list" id="pkgList">
-          <div class="pkg-opt active" data-qty="1000" data-price="150000">1,000장<br>150,000원</div>
-          <div class="pkg-opt" data-qty="2000" data-price="300000">2,000장<br>300,000원</div>
-          <div class="pkg-opt" data-qty="3000" data-price="450000">3,000장<br>450,000원</div>
+        <div class="benefit-card">
+          <div class="benefit-icon">💸</div>
+          <h3>건당 20원 (문자비 80% 절감)</h3>
+          <p>기존 장문(LMS 40~50원)·이미지 문자(MMS 100~200원) 대신 <b>건당 20원(VAT 포함)</b>으로 행사 문자와 전단 이미지를 보냅니다.</p>
         </div>
-
-        <label>상호명 (매장·쇼핑몰 이름)</label>
-        <input type="text" id="orderStoreName" placeholder="예: 우리동네 베이커리 / 럭키폰케이스">
-
-        <label>사장님 연락처</label>
-        <input type="tel" id="orderPhone" inputmode="numeric" placeholder="010-0000-0000">
-
-        <label>택배 받으실 주소</label>
-        <input type="text" id="orderAddress" placeholder="도로명 주소 및 상세주소">
-
-        <label>매장 로고 / 참고 파일 업로드 (선택)</label>
-        <div class="file-box">
-          <input type="file" id="orderFileInput" accept="image/*,.pdf">
-          <img id="orderFilePreview" class="preview-img" alt="주문 첨부 이미지 미리보기">
+        <div class="benefit-card">
+          <div class="benefit-icon">🔔</div>
+          <h3>010 거부감 없이 자발적 등록</h3>
+          <p>"번호 적어 주세요"나 카톡 친구추가 강요 없이, 손님이 분실 방지용으로 스스로 QR을 스캔해 <b>[알림 허용]</b>을 누릅니다.</p>
         </div>
-
-        <div class="cost-box" id="orderSummary">선택 패키지: 1,000장 · 150,000원 (VAT 별도)</div>
-        <button type="button" class="btn-main" id="orderSubmitBtn">선결제 발주 신청하기</button>
-        <div id="orderStatus" class="status-msg"></div>
-      </section>
-
-      <!-- 2. 사장님 전용 20원 웹푸시 발송기 -->
-      <section class="card">
-        <h2>2. 매장 전용 20원 웹푸시 발송기</h2>
-        <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
-          단골 DB 고객에게 문자와 전단 이미지를 즉시 보냅니다. (기존 문자·MMS 대신 <b>건당 20원 VAT 포함</b>)
-        </p>
-
-        <div class="cost-box" style="background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a;">
-          현재 등록 단골: <b id="dbCount">320</b>명 &nbsp;|&nbsp; 충전 잔액: <b id="creditWon">50,000</b>원
+        <div class="benefit-card">
+          <div class="benefit-icon">⚡</div>
+          <h3>매장 직원 설명 인력 0명</h3>
+          <p>명함 크기 대지 안에 반칼 스티커와 사용법이 다 인쇄되어 있어, 계산대 비치나 배달·택배 상자 동봉만으로 끝납니다.</p>
         </div>
+      </div>
+    </section>
 
-        <label>발송할 매장 코드 / ID</label>
-        <input type="text" id="pushStoreId" value="STORE-001" placeholder="매장 코드 입력">
+    <!-- 2. 기존 방식 비교표 -->
+    <section class="sec">
+      <h2 class="sec-title">기존 홍보 · 문자 방식과 한눈에 비교</h2>
+      <p class="sec-sub">같은 비용을 쓰더라도 남는 것은 '단골 DB'입니다.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>비교 항목</th>
+              <th>종이 전단지 · 물티슈</th>
+              <th>대행사 문자 (LMS / MMS)</th>
+              <th>안심찾기 QR + 20원 웹푸시</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>고객 보존성</b></td>
+              <td>90% 이상 즉시 폐기</td>
+              <td>스팸함 직행 · 차단 다수</td>
+              <td class="hi">휴대폰·지갑에 직접 부착 (장기 보관)</td>
+            </tr>
+            <tr>
+              <td><b>발송 단가</b></td>
+              <td>매회 인쇄·배포 인건비 발생</td>
+              <td>LMS 40~50원 / MMS 100~200원</td>
+              <td class="hi">문자 + 전단 이미지 모두 건당 20원 (VAT 포함)</td>
+            </tr>
+            <tr>
+              <td><b>DB 수집 난이도</b></td>
+              <td>DB 수집 불가</td>
+              <td>010 번호 적기 거부감 큼</td>
+              <td class="hi">분실방지 무료 증정으로 자발적 [알림 허용]</td>
+            </tr>
+            <tr>
+              <td><b>스팸 차단 위험</b></td>
+              <td>-</td>
+              <td>광고 문구 포함 시 스팸 필터링</td>
+              <td class="hi">고객 동의 웹푸시로 상단 알림 100% 도달</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-        <label>푸시 제목</label>
-        <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
-
-        <label>문자(내용) 입력</label>
-        <textarea id="pushBody" placeholder="고객 휴대폰 상단 알림과 화면에 표시될 안내 문구를 입력하세요."></textarea>
-
-        <label>전단 · 쿠폰 이미지 파일 업로드 (선택)</label>
-        <div class="file-box">
-          <input type="file" id="pushFileInput" accept="image/*">
-          <div id="pushFileName" style="margin-top:6px; font-size:12px; color:#475569;"></div>
-          <img id="pushFilePreview" class="preview-img" alt="웹푸시 전단 이미지 미리보기">
+    <!-- 3. 업종별 활용 효과 -->
+    <section class="sec">
+      <h2 class="sec-title">업종별 이렇게 매출을 올립니다</h2>
+      <p class="sec-sub">하루 유입이 많은 매장일수록 스티커 소진과 단골 DB 누적 속도가 빠릅니다.</p>
+      <div class="biz-grid">
+        <div class="biz-card">
+          <h3>🍗 배달 · 포장 전문 음식점</h3>
+          <ul>
+            <li>배달 박스 안에 종이 쿠폰 대신 명함형 QR 1장 동봉 (추가 인력 0)</li>
+            <li>비 오는 날·주말 저녁 <b>"포장 주문 시 사이드 무료"</b> 20원 푸시로 직접 주문 유도</li>
+            <li>배달앱 수수료 아끼는 자체 단골 DB 확보</li>
+          </ul>
         </div>
-
-        <label>연결 링크 또는 매장 전화번호 (선택)</label>
-        <input type="text" id="pushLink" placeholder="예: 062-000-0000 또는 https://...">
-
-        <div class="cost-box" id="pushCostBox">
-          예상 발송 비용: 320명 × 20원 = <b>6,400원</b> (VAT 포함)
+        <div class="biz-card">
+          <h3>📦 온라인 셀러 (폰케이스 · 지갑 · 가방)</h3>
+          <ul>
+            <li>판매하는 상품 자체가 부착 대상이라 택배 동봉 사은품으로 궁합 100%</li>
+            <li>신상품 출시·재구매 시즌에 광고비 없이 건당 20원 알림 발송</li>
+            <li>리뷰 이벤트 참여율과 재방문율 동시 상승</li>
+          </ul>
         </div>
-        <button type="button" class="btn-main green" id="pushSendBtn">🔔 20원 웹푸시 즉시 발송하기</button>
-        <div id="pushStatus" class="status-msg"></div>
-      </section>
-    </div>
+        <div class="biz-card">
+          <h3>☕ 대형 카페 · 베이커리</h3>
+          <ul>
+            <li>카운터에 놓기만 해도 손님이 무료 분실방지 QR을 스스로 가져감</li>
+            <li>평일 한가한 시간대 <b>타임세일 · 마감 할인 · 신메뉴</b> 전단 즉시 발송</li>
+            <li>당일 재고 폐기 줄이고 평일 매출 보완</li>
+          </ul>
+        </div>
+        <div class="biz-card">
+          <h3>⛳ 골프연습장 · 키즈카페 · 휴대폰 대리점</h3>
+          <ul>
+            <li>거리측정기·아이 가방·새 휴대폰 분실 민원을 줄이는 운영 필수품</li>
+            <li>이용권 만료 안내, 방학 특강, 신폰 사전예약까지 20원 푸시로 재등록 연결</li>
+            <li>프런트·개통 시 바로 배포해 높은 등록률 확보</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 도입 및 운영 3단계 -->
+    <section class="sec">
+      <h2 class="sec-title">도입부터 단골 발송까지 딱 3단계</h2>
+      <p class="sec-sub">복잡한 프로그램 설치나 대면 영업 없이 전국 어디서나 바로 시작할 수 있습니다.</p>
+      <div class="steps">
+        <div class="step-box">
+          <span class="step-num">STEP 1</span>
+          <h3>선결제 발주 &amp; 택배 수령</h3>
+          <p>아래에서 수량(1,000~3,000장)을 선택해 주문하시면, 명함형 반칼 QR 스티커와 매장 연결용 마스터 QR을 택배로 보내드립니다.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 2</span>
+          <h3>카운터 비치 또는 택배 동봉</h3>
+          <p>손님이 스티커를 떼어 휴대폰·지갑에 붙이고 QR을 등록하면, 우리 매장 전용 단골 DB에 자동으로 쌓입니다.</p>
+        </div>
+        <div class="step-box">
+          <span class="step-num">STEP 3</span>
+          <h3>건당 20원 문자 · 전단 발송</h3>
+          <p>필요할 때마다 아래 발송기에서 문구와 전단 이미지를 올려 누르면 등록 고객에게 즉시 알림이 전송됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 주문 및 웹푸시 발송기 -->
+    <section class="sec" id="orderSection">
+      <h2 class="sec-title">지금 바로 신청 및 20원 웹푸시 체험</h2>
+      <p class="sec-sub">선결제 발주와 매장 전용 웹푸시 발송기를 한 화면에서 바로 확인하세요.</p>
+      <div class="grid-2">
+        <!-- 1. 매장 선결제 발주 -->
+        <section class="card">
+          <h2>1. 분실방지 QR 패키지 선결제 주문</h2>
+          <div class="tag-row">
+            <span class="tag">배달·포장 음식점</span>
+            <span class="tag">온라인 셀러</span>
+            <span class="tag">대형 카페</span>
+            <span class="tag">키즈카페·골프장</span>
+          </div>
+          <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
+            25×32mm 방수 가변 QR 스티커(명함 크기 반칼 낱장 + 옆면 설명서)와 매장 연결 마스터 QR을 택배로 보내드립니다.
+          </p>
+
+          <label>업종 선택</label>
+          <select id="orderBizType">
+            <option value="배달·포장 음식점">배달·포장 음식점</option>
+            <option value="온라인 셀러(폰케이스·지갑·가방)">온라인 셀러(폰케이스·지갑·가방)</option>
+            <option value="대형 카페·베이커리">대형 카페·베이커리</option>
+            <option value="키즈카페·테마파크">키즈카페·테마파크</option>
+            <option value="골프연습장·스크린골프">골프연습장·스크린골프</option>
+            <option value="휴대폰 대리점·기타">휴대폰 대리점·기타</option>
+          </select>
+
+          <label>패키지 수량 (VAT 별도 · 1,000장당 150,000원)</label>
+          <div class="pkg-list" id="pkgList">
+            <div class="pkg-opt active" data-qty="1000" data-price="150000">1,000장<br>150,000원</div>
+            <div class="pkg-opt" data-qty="2000" data-price="300000">2,000장<br>300,000원</div>
+            <div class="pkg-opt" data-qty="3000" data-price="450000">3,000장<br>450,000원</div>
+          </div>
+
+          <label>상호명 (매장·쇼핑몰 이름)</label>
+          <input type="text" id="orderStoreName" placeholder="예: 우리동네 베이커리 / 럭키폰케이스">
+
+          <label>사장님 연락처</label>
+          <input type="tel" id="orderPhone" inputmode="numeric" placeholder="010-0000-0000">
+
+          <label>택배 받으실 주소</label>
+          <input type="text" id="orderAddress" placeholder="도로명 주소 및 상세주소">
+
+          <label>매장 로고 / 참고 파일 업로드 (선택)</label>
+          <div class="file-box">
+            <input type="file" id="orderFileInput" accept="image/*,.pdf">
+            <img id="orderFilePreview" class="preview-img" alt="주문 첨부 이미지 미리보기">
+          </div>
+
+          <div class="cost-box" id="orderSummary">선택 패키지: 1,000장 · 150,000원 (VAT 별도)</div>
+          <button type="button" class="btn-main" id="orderSubmitBtn">선결제 발주 신청하기</button>
+          <div id="orderStatus" class="status-msg"></div>
+        </section>
+
+        <!-- 2. 사장님 전용 20원 웹푸시 발송기 -->
+        <section class="card">
+          <h2>2. 매장 전용 20원 웹푸시 발송기</h2>
+          <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
+            단골 DB 고객에게 문자와 전단 이미지를 즉시 보냅니다. (기존 문자·MMS 대신 <b>건당 20원 VAT 포함</b>)
+          </p>
+
+          <div class="cost-box" style="background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a;">
+            현재 등록 단골: <b id="dbCount">320</b>명 &nbsp;|&nbsp; 충전 잔액: <b id="creditWon">50,000</b>원
+          </div>
+
+          <label>발송할 매장 코드 / ID</label>
+          <input type="text" id="pushStoreId" value="STORE-001" placeholder="매장 코드 입력">
+
+          <label>푸시 제목</label>
+          <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
+
+          <label>문자(내용) 입력</label>
+          <textarea id="pushBody" placeholder="고객 휴대폰 상단 알림과 화면에 표시될 안내 문구를 입력하세요."></textarea>
+
+          <label>전단 · 쿠폰 이미지 파일 업로드 (선택)</label>
+          <div class="file-box">
+            <input type="file" id="pushFileInput" accept="image/*">
+            <div id="pushFileName" style="margin-top:6px; font-size:12px; color:#475569;"></div>
+            <img id="pushFilePreview" class="preview-img" alt="웹푸시 전단 이미지 미리보기">
+          </div>
+
+          <label>연결 링크 또는 매장 전화번호 (선택)</label>
+          <input type="text" id="pushLink" placeholder="예: 062-000-0000 또는 https://...">
+
+          <div class="cost-box" id="pushCostBox">
+            예상 발송 비용: 320명 × 20원 = <b>6,400원</b> (VAT 포함)
+          </div>
+          <button type="button" class="btn-main green" id="pushSendBtn">🔔 20원 웹푸시 즉시 발송하기</button>
+          <div id="pushStatus" class="status-msg"></div>
+        </section>
+      </div>
+    </section>
+
+    <!-- 6. FAQ -->
+    <section class="sec">
+      <h2 class="sec-title">자주 묻는 질문 (FAQ)</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-q">Q1. 매장 직원이 손님한테 일일이 설명하고 붙여 줘야 하나요?</div>
+          <div class="faq-a">아닙니다. 명함 크기(90×50mm) 대지 안에 25×32mm 반칼 스티커와 등록·사용 방법이 모두 적혀 있어서, 카운터에 비치하거나 배달·택배 상자에 1장씩 넣기만 하면 손님이 알아서 떼어 붙이고 등록합니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q2. 기존 문자 대행사(LMS/MMS)보다 왜 더 잘 보나요?</div>
+          <div class="faq-a">일반 광고 문자는 통신사 스팸함으로 걸러지는 경우가 많지만, 웹푸시는 고객이 직접 [알림 허용]을 누른 기기 상단에 바로 뜨며 전단 이미지까지 건당 20원(VAT 포함)으로 보낼 수 있습니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q3. 우리 매장이 모은 고객 DB는 다른 곳과 섞이지 않나요?</div>
+          <div class="faq-a">네, 매장별로 고유한 마스터 QR 묶음이 배정되므로 우리 매장에서 나간 스티커로 등록된 고객은 오직 해당 매장의 단골 DB로만 쌓입니다.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q4. 손님이 물건을 잃어버렸을 때 발생하는 300원 비용은 매장이 내나요?</div>
+          <div class="faq-a">아닙니다. 매장은 추가 부담이 전혀 없으며, 실제 분실 사고 시 물건을 잃어버린 고객(가족)이 습득자 연락처와 대략 위치를 확인할 때만 소액 이용료(300원)를 직접 결제합니다.</div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <div id="qrSampleModal" style="display:none; position:fixed; inset:0; background:rgba(15,23,42,0.75); z-index:9999; align-items:center; justify-content:center; padding:18px;" onclick="if(event.target===this) closeQrSampleModal()">
