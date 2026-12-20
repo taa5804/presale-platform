@@ -373,6 +373,15 @@
             <span>충전 잔액: <b id="creditWon">50,000</b>원</span>
           </div>
 
+          <label>발송 인원 선택 (등록 단골 320명 중 원하는 인원만 발송)</label>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <button type="button" class="btn-sm" onclick="setPushTargetCount(320)">전체(320명)</button>
+            <button type="button" class="btn-sm" onclick="setPushTargetCount(100)">100명</button>
+            <button type="button" class="btn-sm" onclick="setPushTargetCount(200)">200명</button>
+            <input type="number" id="pushTargetInput" min="1" max="320" value="320" oninput="updatePushCostBox()" style="width:110px; padding:8px 10px;">
+            <span style="font-size:13px; font-weight:800; color:#334155;">명</span>
+          </div>
+
           <label>발송할 매장 코드 / 매장명</label>
           <input type="text" id="pushStoreId" value="STORE-001" placeholder="매장 코드 또는 매장명 입력" oninput="document.getElementById('lockedStoreLabel').textContent = this.value.trim() || '우리매장';">
 
@@ -499,6 +508,22 @@
       st.className = "status-msg ok";
       st.textContent = "✅ [" + dep + "] " + won.toLocaleString() + "원 충전 신청이 접수되었습니다.";
     }
+    function setPushTargetCount(n) {
+      const maxDb = Number(document.getElementById("dbCount").textContent || 320);
+      const val = Math.max(1, Math.min(maxDb, Number(n) || 1));
+      document.getElementById("pushTargetInput").value = val;
+      updatePushCostBox();
+    }
+    function updatePushCostBox() {
+      const maxDb = Number(document.getElementById("dbCount").textContent || 320);
+      const inp = document.getElementById("pushTargetInput");
+      let cnt = Number(inp.value || 0);
+      if (cnt > maxDb) { cnt = maxDb; inp.value = cnt; }
+      if (cnt < 0) { cnt = 0; inp.value = 0; }
+      const won = cnt * UNIT_PRICE;
+      document.getElementById("pushCostBox").innerHTML =
+        "발송 대상: <b>" + cnt.toLocaleString() + "</b>명 × 20원 = <b>" + won.toLocaleString() + "원</b> (충전 잔액에서 차감 · VAT 포함)";
+    }
     function updatePushCharCount() {
       const len = (document.getElementById("pushBody").value || "").length;
       document.getElementById("pushCharCount").textContent = len + " / 500자";
@@ -560,8 +585,14 @@
       const title = document.getElementById("pushTitle").value.trim();
       const body = document.getElementById("pushBody").value.trim();
       const st = document.getElementById("pushStatus");
-      const count = Number(document.getElementById("dbCount").textContent || 0);
+      const maxDb = Number(document.getElementById("dbCount").textContent || 0);
+      const count = Number(document.getElementById("pushTargetInput").value || 0);
       const totalWon = count * UNIT_PRICE;
+      if (count < 1 || count > maxDb) {
+        st.className = "status-msg err";
+        st.textContent = "발송 인원은 1명 ~ " + maxDb + "명 사이로 입력해 주세요.";
+        return;
+      }
       if (!title || !body) {
         st.className = "status-msg err";
         st.textContent = "푸시 제목과 문자 내용을 입력해 주세요.";
@@ -569,7 +600,7 @@
       }
       const hasFile = document.getElementById("pushFileInput").files.length > 0;
       st.className = "status-msg ok";
-      st.textContent = "✅ 발송 준비 완료: [" + title + "] / 대상 " + count + "명 (" + totalWon.toLocaleString() + "원, VAT 포함)" + (hasFile ? " · 전단 이미지 첨부됨" : "");
+      st.textContent = "✅ 발송 준비 완료: [" + title + "] / 대상 " + count.toLocaleString() + "명 (" + totalWon.toLocaleString() + "원, VAT 포함)" + (hasFile ? " · 전단 이미지 첨부됨" : "");
     });
   </script>
 </body>
