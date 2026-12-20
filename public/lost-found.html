@@ -90,7 +90,10 @@
 <body>
   <div class="wrap">
     <nav class="nav">
-      <a href="/" class="brand">🔍 안심찾기 · 분실물 찾아주기 QR</a>
+      <div style="display:flex; align-items:center; gap:8px;">
+        <button type="button" class="btn-sm" onclick="if(history.length>1){history.back();}else{location.href='/';}">← 뒤로</button>
+        <a href="/lost-found" class="brand">🔍 안심찾기 · 분실물 찾아주기 QR</a>
+      </div>
       <div class="nav-actions">
         <button type="button" class="btn-sm primary" onclick="openQrSampleModal()">🃏 QR 샘플보기</button>
         <a href="/lost-qr?qr=DEMO-0001&amp;store=안심찾기샘플" class="btn-sm">📱 등록 체험</a>

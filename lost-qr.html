@@ -71,11 +71,17 @@
       font-size: 13px; color: #475569;
     }
     .viral a { color: #0052A4; font-weight: 800; text-decoration: none; }
+    .top-back { display: flex; justify-content: flex-start; margin-bottom: 10px; }
+    .back-btn {
+      border: 1.5px solid #cbd5e1; background: #f8fafc; color: #334155;
+      font-size: 13px; font-weight: 800; border-radius: 8px; padding: 6px 12px; cursor: pointer;
+    }
   </style>
 </head>
 <body>
   <!-- 1. 최초 등록 화면 -->
   <section id="regView" class="card">
+    <div class="top-back"><button type="button" class="back-btn" onclick="goBack()">← 뒤로</button></div>
     <span class="badge" id="storeBadge">무료 분실방지 QR 등록</span>
     <h1>분실 시 바로 알림 받기</h1>
     <p class="sub">어디에 붙이실지 선택하고 알림 받을 번호를 등록해 주세요.</p>
@@ -115,6 +121,7 @@
 
   <!-- 2. 습득자 스캔 화면 -->
   <section id="finderView" class="card">
+    <div class="top-back"><button type="button" class="back-btn" onclick="goBack()">← 뒤로</button></div>
     <span class="badge" style="background:#ecfdf5; color:#059669;">분실물 스캔 완료</span>
     <h1>주인에게 즉시 알림이 전송되었습니다</h1>
     <p class="sub">소중한 물건을 주워 주셔서 감사합니다.<br>주인이 바로 연락드릴 수 있도록 아래 정보만 남겨 주시면 큰 도움이 됩니다. (선택)</p>
@@ -135,6 +142,7 @@
 
   <!-- 3. 분실자(가족) 결제 & 확인 화면 -->
   <section id="ownerView" class="card">
+    <div class="top-back"><button type="button" class="back-btn" onclick="goBack()">← 뒤로</button></div>
     <span class="badge" style="background:#fef3c7; color:#92400e;">분실물 스캔 알림 도착</span>
     <h1>누군가 분실물 QR을 스캔했습니다</h1>
     <div class="info-box">
@@ -154,6 +162,10 @@
 
   <script>
     "use strict";
+    function goBack() {
+      if (document.referrer && history.length > 1) history.back();
+      else location.href = "/lost-found";
+    }
     const params = new URLSearchParams(location.search);
     const view = String(params.get("view") || "reg").toLowerCase();
     const storeName = String(params.get("store") || "제휴 매장").trim();
