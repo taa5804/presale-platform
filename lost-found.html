@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>안심찾기 · 분실물 찾아주기 QR &amp; 20원 웹푸시</title>
+  <meta name="description" content="휴대폰·지갑·가방 분실물 찾아주기 QR 스티커로 단골 DB를 확보하고 VAT 포함 건당 20원 웹푸시로 전단·할인 알림을 보내세요.">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: #f8fafc; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 18px 16px 64px; }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 12px 0 18px; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap;
+    }
+    .brand { font-size: 19px; font-weight: 900; color: #0052A4; text-decoration: none; }
+    .nav-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 8px 13px; border-radius: 9px; border: 1.5px solid #cbd5e1;
+      background: #fff; color: #1e293b; font-size: 13px; font-weight: 800;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-sm.primary { background: #0052A4; color: #fff; border-color: #00448a; }
+    .hero {
+      margin-top: 20px; background: linear-gradient(135deg, #0052A4, #0369a1);
+      color: #fff; border-radius: 20px; padding: 28px 22px;
+      box-shadow: 0 14px 34px rgba(0, 82, 164, 0.18);
+    }
+    .pill {
+      display: inline-block; background: rgba(255,255,255,0.18); color: #fef08a;
+      font-size: 12px; font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: 25px; line-height: 1.35; font-weight: 900; }
+    .hero p { margin: 0; font-size: 15px; color: #e0f2fe; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-top: 22px; }
+    .card {
+      background: #fff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 22px 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 { margin: 0 0 12px; font-size: 19px; font-weight: 900; color: #0f172a; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .tag {
+      background: #eff6ff; color: #1d4ed8; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    label { display: block; font-size: 13px; font-weight: 800; color: #334155; margin: 12px 0 6px; }
+    input[type="text"], input[type="tel"], select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 14px; font-family: inherit; outline: none; background: #fff;
+    }
+    input:focus, select:focus, textarea:focus { border-color: #0052A4; }
+    textarea { min-height: 92px; resize: vertical; }
+    .file-box {
+      border: 2px dashed #93c5fd; background: #f8fafc; border-radius: 12px;
+      padding: 14px; text-align: center; margin-top: 6px;
+    }
+    .file-box input[type="file"] { width: 100%; font-size: 13px; }
+    .preview-img {
+      display: none; max-width: 100%; max-height: 220px; margin: 10px auto 0;
+      border-radius: 10px; border: 1px solid #cbd5e1;
+    }
+    .btn-main {
+      width: 100%; min-height: 50px; border: 0; border-radius: 12px; margin-top: 16px;
+      background: #0052A4; color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .btn-main.green { background: #059669; }
+    .cost-box {
+      margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #f0fdf4;
+      border: 1px solid #bbf7d0; color: #166534; font-size: 13.5px; font-weight: 800;
+    }
+    .status-msg {
+      display: none; margin-top: 12px; padding: 12px; border-radius: 10px;
+      font-size: 13.5px; font-weight: 800; line-height: 1.5;
+    }
+    .status-msg.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .status-msg.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+    .pkg-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .pkg-opt {
+      border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 6px; text-align: center;
+      cursor: pointer; background: #fff; font-size: 12.5px; font-weight: 800;
+    }
+    .pkg-opt.active { border-color: #0052A4; background: #eff6ff; color: #0052A4; }
+    @media (max-width: 600px) { .pkg-list { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="/" class="brand">🔍 안심찾기 · 분실물 찾아주기 QR</a>
+      <div class="nav-actions">
+        <a href="/lost-qr?qr=DEMO-0001&amp;store=안심찾기샘플" class="btn-sm">📱 등록 체험</a>
+        <a href="/lost-qr?qr=DEMO-0001&amp;view=finder" class="btn-sm">🔎 습득자 화면</a>
+        <a href="/lost-qr?qr=DEMO-0001&amp;view=owner" class="btn-sm">🔔 분실자 결제 화면</a>
+        <a href="/" class="btn-sm primary">안심보험 홈</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <span class="pill">VAT 포함 건당 20원 웹푸시 · 선결제 셀프 발주 · 전국 비대면</span>
+      <h1>버려지는 물티슈·전단지 대신<br>손님 휴대폰에 붙는 단골 DB QR</h1>
+      <p>고객에게는 <b>무료 분실물 찾아주기 스티커</b>를 선물하고, 매장에는 <b>재방문 단골 DB</b>를 쌓아 <b>건당 20원(VAT 포함)</b>으로 문자와 전단 이미지를 즉시 보내세요.</p>
+    </section>
+
+    <div class="grid-2">
+      <!-- 1. 매장 선결제 발주 -->
+      <section class="card">
+        <h2>1. 분실방지 QR 패키지 선결제 주문</h2>
+        <div class="tag-row">
+          <span class="tag">배달·포장 음식점</span>
+          <span class="tag">온라인 셀러</span>
+          <span class="tag">대형 카페</span>
+          <span class="tag">키즈카페·골프장</span>
+        </div>
+        <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
+          25×35mm 방수 가변 QR 스티커(명함 크기 반칼 낱장 + 옆면 설명서)와 매장 연결 마스터 QR을 택배로 보내드립니다.
+        </p>
+
+        <label>업종 선택</label>
+        <select id="orderBizType">
+          <option value="배달·포장 음식점">배달·포장 음식점</option>
+          <option value="온라인 셀러(폰케이스·지갑·가방)">온라인 셀러(폰케이스·지갑·가방)</option>
+          <option value="대형 카페·베이커리">대형 카페·베이커리</option>
+          <option value="키즈카페·테마파크">키즈카페·테마파크</option>
+          <option value="골프연습장·스크린골프">골프연습장·스크린골프</option>
+          <option value="휴대폰 대리점·기타">휴대폰 대리점·기타</option>
+        </select>
+
+        <label>패키지 수량 (VAT 포함)</label>
+        <div class="pkg-list" id="pkgList">
+          <div class="pkg-opt" data-qty="300" data-price="45000">300장 스타터<br>45,000원</div>
+          <div class="pkg-opt active" data-qty="500" data-price="65000">500장 기본<br>65,000원</div>
+          <div class="pkg-opt" data-qty="1000" data-price="110000">1,000장 대량<br>110,000원</div>
+        </div>
+
+        <label>상호명 (매장·쇼핑몰 이름)</label>
+        <input type="text" id="orderStoreName" placeholder="예: 우리동네 베이커리 / 럭키폰케이스">
+
+        <label>사장님 연락처</label>
+        <input type="tel" id="orderPhone" inputmode="numeric" placeholder="010-0000-0000">
+
+        <label>택배 받으실 주소</label>
+        <input type="text" id="orderAddress" placeholder="도로명 주소 및 상세주소">
+
+        <label>매장 로고 / 참고 파일 업로드 (선택)</label>
+        <div class="file-box">
+          <input type="file" id="orderFileInput" accept="image/*,.pdf">
+          <img id="orderFilePreview" class="preview-img" alt="주문 첨부 이미지 미리보기">
+        </div>
+
+        <div class="cost-box" id="orderSummary">선택 패키지: 500장 기본 · 65,000원 (VAT 포함)</div>
+        <button type="button" class="btn-main" id="orderSubmitBtn">선결제 발주 신청하기</button>
+        <div id="orderStatus" class="status-msg"></div>
+      </section>
+
+      <!-- 2. 사장님 전용 20원 웹푸시 발송기 -->
+      <section class="card">
+        <h2>2. 매장 전용 20원 웹푸시 발송기</h2>
+        <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
+          단골 DB 고객에게 문자와 전단 이미지를 즉시 보냅니다. (기존 문자·MMS 대신 <b>건당 20원 VAT 포함</b>)
+        </p>
+
+        <div class="cost-box" style="background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a;">
+          현재 등록 단골: <b id="dbCount">320</b>명 &nbsp;|&nbsp; 충전 잔액: <b id="creditWon">50,000</b>원
+        </div>
+
+        <label>발송할 매장 코드 / ID</label>
+        <input type="text" id="pushStoreId" value="STORE-001" placeholder="매장 코드 입력">
+
+        <label>푸시 제목</label>
+        <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
+
+        <label>문자(내용) 입력</label>
+        <textarea id="pushBody" placeholder="고객 휴대폰 상단 알림과 화면에 표시될 안내 문구를 입력하세요."></textarea>
+
+        <label>전단 · 쿠폰 이미지 파일 업로드 (선택)</label>
+        <div class="file-box">
+          <input type="file" id="pushFileInput" accept="image/*">
+          <div id="pushFileName" style="margin-top:6px; font-size:12px; color:#475569;"></div>
+          <img id="pushFilePreview" class="preview-img" alt="웹푸시 전단 이미지 미리보기">
+        </div>
+
+        <label>연결 링크 또는 매장 전화번호 (선택)</label>
+        <input type="text" id="pushLink" placeholder="예: 062-000-0000 또는 https://...">
+
+        <div class="cost-box" id="pushCostBox">
+          예상 발송 비용: 320명 × 20원 = <b>6,400원</b> (VAT 포함)
+        </div>
+        <button type="button" class="btn-main green" id="pushSendBtn">🔔 20원 웹푸시 즉시 발송하기</button>
+        <div id="pushStatus" class="status-msg"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    "use strict";
+    const UNIT_PRICE = 20; // VAT 포함 건당 20원
+    let selectedPkg = { qty: 500, price: 65000 };
+
+    function bindImagePreview(inputEl, imgEl, nameEl) {
+      if (!inputEl) return;
+      inputEl.addEventListener("change", () => {
+        const f = inputEl.files && inputEl.files[0];
+        if (!f) {
+          if (imgEl) imgEl.style.display = "none";
+          if (nameEl) nameEl.textContent = "";
+          return;
+        }
+        if (nameEl) nameEl.textContent = "선택된 파일: " + f.name + " (" + Math.round(f.size / 1024) + "KB)";
+        if (imgEl && f.type.startsWith("image/")) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            imgEl.src = e.target.result;
+            imgEl.style.display = "block";
+          };
+          reader.readAsDataURL(f);
+        } else if (imgEl) {
+          imgEl.style.display = "none";
+        }
+      });
+    }
+
+    bindImagePreview(document.getElementById("orderFileInput"), document.getElementById("orderFilePreview"));
+    bindImagePreview(document.getElementById("pushFileInput"), document.getElementById("pushFilePreview"), document.getElementById("pushFileName"));
+
+    document.querySelectorAll("#pkgList .pkg-opt").forEach((el) => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll("#pkgList .pkg-opt").forEach((x) => x.classList.remove("active"));
+        el.classList.add("active");
+        selectedPkg = { qty: Number(el.dataset.qty), price: Number(el.dataset.price) };
+        document.getElementById("orderSummary").textContent =
+          "선택 패키지: " + selectedPkg.qty.toLocaleString() + "장 · " + selectedPkg.price.toLocaleString() + "원 (VAT 포함)";
+      });
+    });
+
+    document.getElementById("orderSubmitBtn").addEventListener("click", () => {
+      const store = document.getElementById("orderStoreName").value.trim();
+      const phone = document.getElementById("orderPhone").value.trim();
+      const addr = document.getElementById("orderAddress").value.trim();
+      const st = document.getElementById("orderStatus");
+      if (!store || !phone || !addr) {
+        st.className = "status-msg err";
+        st.textContent = "상호명, 연락처, 배송 주소를 모두 입력해 주세요.";
+        return;
+      }
+      st.className = "status-msg ok";
+      st.textContent = "✅ [" + store + "] " + selectedPkg.qty.toLocaleString() + "장 (" + selectedPkg.price.toLocaleString() + "원, VAT 포함) 발주 접수가 준비되었습니다. 결제 연동 시 즉시 자동 생성·출고됩니다.";
+    });
+
+    document.getElementById("pushSendBtn").addEventListener("click", () => {
+      const title = document.getElementById("pushTitle").value.trim();
+      const body = document.getElementById("pushBody").value.trim();
+      const st = document.getElementById("pushStatus");
+      const count = Number(document.getElementById("dbCount").textContent || 0);
+      const totalWon = count * UNIT_PRICE;
+      if (!title || !body) {
+        st.className = "status-msg err";
+        st.textContent = "푸시 제목과 문자 내용을 입력해 주세요.";
+        return;
+      }
+      const hasFile = document.getElementById("pushFileInput").files.length > 0;
+      st.className = "status-msg ok";
+      st.textContent = "✅ 발송 준비 완료: [" + title + "] / 대상 " + count + "명 (" + totalWon.toLocaleString() + "원, VAT 포함)" + (hasFile ? " · 전단 이미지 첨부됨" : "");
+    });
+  </script>
+</body>
+</html>
