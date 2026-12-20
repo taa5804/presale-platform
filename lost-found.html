@@ -92,19 +92,12 @@
     <nav class="nav">
       <a href="/" class="brand">🔍 안심찾기 · 분실물 찾아주기 QR</a>
       <div class="nav-actions">
-        <button type="button" class="btn-sm" style="border-color:#0052A4; color:#0052A4;" onclick="openQrSampleModal()">🃏 QR 샘플보기</button>
+        <button type="button" class="btn-sm primary" onclick="openQrSampleModal()">🃏 QR 샘플보기</button>
         <a href="/lost-qr?qr=DEMO-0001&amp;store=안심찾기샘플" class="btn-sm">📱 등록 체험</a>
         <a href="/lost-qr?qr=DEMO-0001&amp;view=finder" class="btn-sm">🔎 습득자 화면</a>
         <a href="/lost-qr?qr=DEMO-0001&amp;view=owner" class="btn-sm">🔔 분실자 결제 화면</a>
-        <a href="/" class="btn-sm primary">안심보험 홈</a>
       </div>
     </nav>
-
-    <div id="roomSwitcherBar" style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;max-width:620px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:5px;margin:14px auto 0;">
-      <a href="/" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;white-space:nowrap;">🛡️ 안심보험 방</a>
-      <a href="/hospital" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;white-space:nowrap;">🏥 병원 방</a>
-      <a href="/lost-found" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#0052A4;color:#fff;border:1.5px solid #0052A4;white-space:nowrap;">🔍 분실물 찾아주기</a>
-    </div>
 
     <section class="hero">
       <span class="pill">VAT 포함 건당 20원 웹푸시 · 선결제 셀프 발주 · 전국 비대면</span>
@@ -125,9 +118,6 @@
         <p style="margin:0 0 10px; font-size:13.5px; color:#475569;">
           25×32mm 방수 가변 QR 스티커(명함 크기 반칼 낱장 + 옆면 설명서)와 매장 연결 마스터 QR을 택배로 보내드립니다.
         </p>
-        <button type="button" class="btn-sm" style="width:100%; margin-bottom:10px; padding:10px; border-color:#0052A4; color:#0052A4; background:#eff6ff;" onclick="openQrSampleModal()">
-          🃏 명함형 반칼 QR 스티커 실물 샘플 보기 (90×50mm · 25×32mm)
-        </button>
 
         <label>업종 선택</label>
         <select id="orderBizType">
