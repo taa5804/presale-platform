@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>분실물 찾아주기 QR · 안심찾기</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 18px; background: #f1f5f9; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Segoe UI", Roboto, sans-serif;
+    }
+    .card {
+      display: none; width: 100%; max-width: 420px; background: #fff; border-radius: 20px;
+      padding: 26px 20px; box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    }
+    .card.active { display: block; }
+    .badge {
+      display: inline-block; background: #eff6ff; color: #0052A4; font-size: 12px;
+      font-weight: 800; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 8px; font-size: 22px; font-weight: 900; line-height: 1.35; }
+    p.sub { margin: 0 0 16px; font-size: 14px; color: #475569; line-height: 1.6; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .seg-btn {
+      padding: 12px 8px; border: 1.5px solid #cbd5e1; border-radius: 11px; background: #fff;
+      font-size: 14px; font-weight: 800; color: #334155; cursor: pointer;
+    }
+    .seg-btn.active { border-color: #0052A4; background: #eff6ff; color: #0052A4; }
+    .warn-box {
+      display: none; margin-bottom: 12px; padding: 10px 12px; border-radius: 10px;
+      background: #fef3c7; border: 1px solid #fde68a; color: #92400e; font-size: 13px; font-weight: 700; line-height: 1.5;
+    }
+    .warn-box.show { display: block; }
+    .phone-box {
+      display: flex; align-items: center; gap: 8px; background: #f8fafc;
+      border: 1.5px solid #cbd5e1; border-radius: 11px; padding: 6px 12px; margin-bottom: 12px;
+    }
+    .phone-prefix { font-size: 18px; font-weight: 800; color: #0f172a; }
+    .phone-input {
+      flex: 1; min-width: 0; border: 0; background: transparent; font-size: 18px;
+      font-weight: 700; outline: none; padding: 8px 0;
+    }
+    .chk {
+      display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; color: #334155;
+      margin: 8px 0; line-height: 1.45; cursor: pointer;
+    }
+    .chk input { width: 18px; height: 18px; margin-top: 2px; accent-color: #0052A4; }
+    .btn {
+      width: 100%; min-height: 52px; border: 0; border-radius: 12px; margin-top: 14px;
+      background: #0052A4; color: #fff; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .btn.green { background: #059669; }
+    .btn.pay { background: #facc15; color: #0f172a; }
+    .btn:disabled { background: #cbd5e1; color: #64748b; cursor: not-allowed; }
+    textarea {
+      width: 100%; min-height: 76px; padding: 10px 12px; border: 1.5px solid #cbd5e1;
+      border-radius: 10px; font-size: 14px; font-family: inherit; margin-top: 8px;
+    }
+    .info-box {
+      padding: 12px 14px; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0;
+      font-size: 14px; color: #1e293b; line-height: 1.6; margin: 12px 0;
+    }
+    .status { margin-top: 12px; font-size: 13.5px; font-weight: 800; line-height: 1.5; }
+    .status.ok { color: #059669; }
+    .status.err { color: #dc2626; }
+    .tiny { margin-top: 12px; font-size: 12px; color: #64748b; line-height: 1.5; text-align: center; }
+    .viral {
+      margin-top: 18px; padding-top: 14px; border-top: 1px dashed #cbd5e1; text-align: center;
+      font-size: 13px; color: #475569;
+    }
+    .viral a { color: #0052A4; font-weight: 800; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <!-- 1. 최초 등록 화면 -->
+  <section id="regView" class="card">
+    <span class="badge" id="storeBadge">무료 분실방지 QR 등록</span>
+    <h1>분실 시 바로 알림 받기</h1>
+    <p class="sub">어디에 붙이실지 선택하고 알림 받을 번호를 등록해 주세요.</p>
+
+    <div class="seg">
+      <button type="button" class="seg-btn active" data-type="phone">📱 휴대폰</button>
+      <button type="button" class="seg-btn" data-type="item">👜 지갑 · 가방</button>
+    </div>
+
+    <div id="phoneWarnBox" class="warn-box show">
+      ⚠️ <b>휴대폰을 잃어버리면 본인 폰으로는 알림을 못 받습니다.</b><br>
+      가족(엄마·아들·배우자) 번호를 입력해 주세요.
+    </div>
+
+    <div class="phone-box">
+      <span class="phone-prefix">010 -</span>
+      <input id="regPhoneTail" class="phone-input" type="tel" inputmode="numeric" maxlength="9" placeholder="뒤 8자리 입력">
+    </div>
+
+    <label class="chk" id="familyChkRow">
+      <input type="checkbox" id="chkFamilyConfirm">
+      <span>본인 폰이 아닌 가족·지인 번호가 맞습니다.</span>
+    </label>
+    <label class="chk">
+      <input type="checkbox" id="chkLostAlert" checked>
+      <span>(필수) 분실 시 스캔 알림 받기 (알림 허용)</span>
+    </label>
+    <label class="chk">
+      <input type="checkbox" id="chkStorePromo" checked>
+      <span id="storePromoText">(선택) 제휴 매장 할인·이벤트 소식 받기</span>
+    </label>
+
+    <button type="button" class="btn" id="regSubmitBtn">등록하기 (알림 허용)</button>
+    <div id="regStatus" class="status"></div>
+    <p class="tiny">실제 분실 후 습득자의 연락처·대략 위치를 확인할 때만 소액 이용료(300원)가 발생합니다.</p>
+  </section>
+
+  <!-- 2. 습득자 스캔 화면 -->
+  <section id="finderView" class="card">
+    <span class="badge" style="background:#ecfdf5; color:#059669;">분실물 스캔 완료</span>
+    <h1>주인에게 즉시 알림이 전송되었습니다</h1>
+    <p class="sub">소중한 물건을 주워 주셔서 감사합니다.<br>주인이 바로 연락드릴 수 있도록 아래 정보만 남겨 주시면 큰 도움이 됩니다. (선택)</p>
+
+    <div class="phone-box">
+      <span class="phone-prefix">010 -</span>
+      <input id="finderPhoneTail" class="phone-input" type="tel" inputmode="numeric" maxlength="9" placeholder="연락받으실 번호 (선택)">
+    </div>
+    <textarea id="finderMemo" placeholder="예: OO식당 카운터에 맡겨 두었습니다 / 저녁 7시까지 있습니다"></textarea>
+
+    <button type="button" class="btn green" id="finderSubmitBtn">주인에게 전달하기</button>
+    <div id="finderStatus" class="status"></div>
+
+    <div class="viral">
+      내 소지품도 보호하고 싶다면? <a href="/lost-found">분실물 찾아주기 QR 보기 →</a>
+    </div>
+  </section>
+
+  <!-- 3. 분실자(가족) 결제 & 확인 화면 -->
+  <section id="ownerView" class="card">
+    <span class="badge" style="background:#fef3c7; color:#92400e;">분실물 스캔 알림 도착</span>
+    <h1>누군가 분실물 QR을 스캔했습니다</h1>
+    <div class="info-box">
+      • <b>스캔 시각:</b> <span id="scanTimeText">방금 전</span><br>
+      • <b>습득자 메모:</b> <span id="finderStateText">연락처 및 보관 위치 남김</span>
+    </div>
+
+    <button type="button" class="btn pay" id="ownerPayBtn">💳 습득자 연락처 · 대략 위치 확인하기 (300원)</button>
+    <div id="ownerResultBox" class="info-box" style="display:none; background:#ecfdf5; border-color:#a7f3d0;">
+      • <b>대략 위치:</b> 광주광역시 서구 치평동 부근 (IP 기반)<br>
+      • <b>습득자 연락처:</b> 010-****-****<br>
+      • <b>남긴 메시지:</b> 카운터에 보관 중입니다.<br>
+      <span style="font-size:12.5px; color:#065f46;">※ 감사의 사례 여부는 통화로 직접 협의해 주세요.</span>
+    </div>
+    <div id="ownerPayStatus" class="status"></div>
+  </section>
+
+  <script>
+    "use strict";
+    const params = new URLSearchParams(location.search);
+    const view = String(params.get("view") || "reg").toLowerCase();
+    const storeName = String(params.get("store") || "제휴 매장").trim();
+    let itemType = "phone";
+
+    function showCard(id) {
+      ["regView", "finderView", "ownerView"].forEach((x) => {
+        document.getElementById(x).classList.remove("active");
+      });
+      document.getElementById(id).classList.add("active");
+    }
+
+    function formatTailInput(el) {
+      if (!el) return;
+      el.addEventListener("input", () => {
+        const d = el.value.replace(/[^0-9]/g, "").slice(0, 8);
+        el.value = d.length <= 4 ? d : d.slice(0, 4) + "-" + d.slice(4, 8);
+      });
+    }
+    formatTailInput(document.getElementById("regPhoneTail"));
+    formatTailInput(document.getElementById("finderPhoneTail"));
+
+    document.getElementById("storeBadge").textContent = storeName + " 무료 분실방지 QR";
+    document.getElementById("storePromoText").textContent = "(선택) " + storeName + " 할인·이벤트 소식 받기";
+
+    document.querySelectorAll(".seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".seg-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        itemType = btn.dataset.type;
+        const isPhone = itemType === "phone";
+        document.getElementById("phoneWarnBox").classList.toggle("show", isPhone);
+        document.getElementById("familyChkRow").style.display = isPhone ? "flex" : "none";
+      });
+    });
+
+    document.getElementById("regSubmitBtn").addEventListener("click", async () => {
+      const digits = document.getElementById("regPhoneTail").value.replace(/[^0-9]/g, "");
+      const st = document.getElementById("regStatus");
+      if (digits.length !== 8) {
+        st.className = "status err";
+        st.textContent = "010을 제외한 뒤 8자리 번호를 입력해 주세요.";
+        return;
+      }
+      if (itemType === "phone" && !document.getElementById("chkFamilyConfirm").checked) {
+        st.className = "status err";
+        st.textContent = "휴대폰 분실 대비를 위해 가족·지인 번호인지 확인 체크를 해 주세요.";
+        return;
+      }
+      if (!document.getElementById("chkLostAlert").checked) {
+        st.className = "status err";
+        st.textContent = "분실 시 스캔 알림 받기에 동의해 주세요.";
+        return;
+      }
+      if ("Notification" in window && Notification.permission === "default") {
+        await Notification.requestPermission().catch(() => {});
+      }
+      st.className = "status ok";
+      st.textContent = "✅ 등록 완료! (010-" + digits.slice(0, 4) + "-" + digits.slice(4, 8) + ") 이제 스티커를 소지품에 붙여 주세요.";
+    });
+
+    document.getElementById("finderSubmitBtn").addEventListener("click", () => {
+      const st = document.getElementById("finderStatus");
+      st.className = "status ok";
+      st.textContent = "✅ 주인에게 전달되었습니다. 감사합니다!";
+    });
+
+    document.getElementById("ownerPayBtn").addEventListener("click", () => {
+      document.getElementById("ownerPayBtn").disabled = true;
+      document.getElementById("ownerPayBtn").textContent = "결제 확인 완료 (300원)";
+      document.getElementById("ownerResultBox").style.display = "block";
+      const st = document.getElementById("ownerPayStatus");
+      st.className = "status ok";
+      st.textContent = "✅ 토스페이·카카오페이 결제 연동 시 실제 습득자 번호와 위치가 열립니다.";
+    });
+
+    document.getElementById("scanTimeText").textContent = new Date().toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit" });
+    if (view === "finder") showCard("finderView");
+    else if (view === "owner") showCard("ownerView");
+    else showCard("regView");
+  </script>
+</body>
+</html>
