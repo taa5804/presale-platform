@@ -549,6 +549,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
 
 
+  <div id="ownerCallerInfo" style="display:none;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px;font-weight:800;"></div>
   <button id="ownerAckBtn" type="button" style="background:#16a34a;padding:16px;font-size:17px;font-weight:900;">
 
 
@@ -593,9 +594,9 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
 
-        <b style="color:#16a34a;">① [차량이동요청] 버튼 터치</b><br>
+        <b style="color:#16a34a;">① 호출자 번호 입력 후 [차량이동요청] 버튼 터치</b><br>
 
-        차주 전화번호가 노출되지 않고 즉시 차주 휴대폰 상단으로 이동 요청 알림이 발송됩니다.
+        허위·장난 호출 방지를 위해 호출자 휴대폰번호를 입력하면, 차주 번호 노출 없이 즉시 차주 휴대폰으로 이동 요청 알림이 발송됩니다.
 
       </div>
 
@@ -681,13 +682,13 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
     <div class="qrs-gbox">
       <b>📋 차주 등록 방법 (최초 1회)</b>
       1. 폰 카메라로 카드 앞면 QR 스캔<br>
-      2. 차량번호 · 휴대폰번호 입력 후 [등록]<br>
+      2. 휴대폰번호 입력 후 [등록]<br>
       3. 화면의 <b>[알림 허용]</b> 누르면 완료 (010 비노출)
     </div>
     <div class="qrs-gbox">
       <b>🚗 차량이동 호출 사용 방법</b>
       1. 주차 차량의 QR을 카메라로 스캔<br>
-      2. <b>[차량이동요청]</b> 터치 → 차주 폰 즉시 알림<br>
+      2. 호출자 번호 입력 후 <b>[차량이동요청]</b> 터치 → 차주 폰 즉시 알림<br>
       3. 3분 미응답 시 <b>[긴급통화]</b> 자동 활성화
     </div>
   </div>
@@ -700,6 +701,14 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
   <p>차주에게 차량이동 요청을 전달합니다.</p>
 
 
+
+  <div style="margin:12px 0 10px; text-align:left;">
+    <label for="callerPhoneInput" style="display:block; font-size:12.5px; font-weight:800; color:#334155; margin-bottom:6px;">
+      호출자 휴대폰번호 <span style="color:#16a34a;">(허위 호출 방지 · 필수)</span>
+    </label>
+    <input type="tel" id="callerPhoneInput" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" autocomplete="tel"
+      style="width:100%; height:46px; padding:0 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:16px; font-weight:700; box-sizing:border-box; background:#fff; color:#0f172a;">
+  </div>
 
   <button id="moveBtn">📢 차량이동요청</button>
 
@@ -729,7 +738,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
 
 
-    <a id="reregisterLink" href="#">차량번호 / 알림 재등록하기</a>
+    <a id="reregisterLink" href="#">휴대폰번호 / 알림 재등록하기</a>
 
 
 
@@ -757,9 +766,9 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed}
 
       <div style="background:#fff; border:1px solid #e2e8f0; border-radius:9px; padding:9px 11px;">
 
-        <b style="color:#16a34a;">① [차량이동요청] 버튼 터치</b><br>
+        <b style="color:#16a34a;">① 호출자 번호 입력 후 [차량이동요청] 버튼 터치</b><br>
 
-        차주 전화번호가 노출되지 않고 즉시 차주 휴대폰 상단으로 이동 요청 알림이 발송됩니다.
+        허위·장난 호출 방지를 위해 호출자 휴대폰번호를 입력하면, 차주 번호 노출 없이 즉시 차주 휴대폰으로 이동 요청 알림이 발송됩니다.
 
       </div>
 
@@ -1318,6 +1327,12 @@ async function start(){
 
 
   if(view === "owner"){
+    const callerParam = String(params.get("caller") || "").trim();
+    const ownerCallerInfo = document.getElementById("ownerCallerInfo");
+    if (callerParam && ownerCallerInfo) {
+      ownerCallerInfo.style.display = "block";
+      ownerCallerInfo.textContent = "호출자 번호: " + callerParam;
+    }
 
 
 
@@ -1441,7 +1456,58 @@ async function start(){
 
 
 
+const callerPhoneInput = document.getElementById("callerPhoneInput");
+
+if (callerPhoneInput) {
+  const savedCallerPhone = localStorage.getItem("wooriapt_caller_phone") || "";
+  if (savedCallerPhone) {
+    callerPhoneInput.value = savedCallerPhone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
+  }
+  callerPhoneInput.addEventListener("input", () => {
+    const digits = callerPhoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+    if (digits.length <= 3) callerPhoneInput.value = digits;
+    else if (digits.length <= 7) callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3);
+    else callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3, digits.length - 4) + "-" + digits.slice(digits.length - 4);
+  });
+}
+
+const callerPhoneInput = document.getElementById("callerPhoneInput");
+if (callerPhoneInput) {
+  const savedCallerPhone = localStorage.getItem("wooriapt_caller_phone") || "";
+  if (savedCallerPhone) {
+    callerPhoneInput.value = savedCallerPhone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
+  }
+  callerPhoneInput.addEventListener("input", () => {
+    const digits = callerPhoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
+    if (digits.length <= 3) callerPhoneInput.value = digits;
+    else if (digits.length <= 7) callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3);
+    else callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3, digits.length - 4) + "-" + digits.slice(digits.length - 4);
+  });
+}
+function getValidCallerPhone() {
+  const raw = callerPhoneInput ? callerPhoneInput.value.replace(/[^0-9]/g, "") : "";
+  if (!/^01[016789]\d{7,8}$/.test(raw)) return "";
+  return raw;
+}
+
 moveBtn.onclick = async () => {
+  const callerPhoneRaw = getValidCallerPhone();
+  if (!callerPhoneRaw) {
+    status.textContent = "호출자 휴대폰번호(010-0000-0000)를 정확히 입력해 주세요.";
+    status.className = "status error";
+    if (callerPhoneInput) callerPhoneInput.focus();
+    return;
+  }
+  localStorage.setItem("wooriapt_caller_phone", callerPhoneRaw);
+
+  const callerPhoneRaw = callerPhoneInput ? callerPhoneInput.value.replace(/[^0-9]/g, "") : "";
+  if (!/^01[016789]\d{7,8}$/.test(callerPhoneRaw)) {
+    status.textContent = "호출자 휴대폰번호(010-0000-0000)를 정확히 입력해 주세요.";
+    status.className = "status error";
+    if (callerPhoneInput) callerPhoneInput.focus();
+    return;
+  }
+  localStorage.setItem("wooriapt_caller_phone", callerPhoneRaw);
 
   hasRequestedInThisScan = true;
 
@@ -1463,7 +1529,7 @@ moveBtn.onclick = async () => {
 
 
 
-    const d = await api({ action: "request", qr_code: qr, caller_session_id: callerSession() });
+    const d = await api({ action: "request", qr_code: qr, caller_session_id: callerSession(), caller_phone: callerPhoneRaw });
 
 
 

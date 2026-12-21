@@ -358,7 +358,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 
-<!-- 1단계: 차량번호 & 휴대전화 입력 + 푸시알림 동의 -->
+<!-- 1단계: 휴대전화 입력 + 푸시알림 동의 -->
 
 
 
@@ -387,45 +387,11 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 
-    차량번호와 휴대전화번호를 입력해 주세요.
+    휴대전화번호를 입력해 주세요.
 
 
 
   </p>
-
-
-
-
-
-
-
-  <input
-
-
-
-    id="carPlate"
-
-
-
-    type="text"
-
-
-
-    placeholder="차량번호 입력 (예: 12가 3456)"
-
-
-
-    style="text-transform:uppercase;font-weight:700;"
-
-
-
-  >
-
-
-
-
-
-
 
   <input
 
@@ -830,17 +796,6 @@ const completeCard = document.getElementById("completeCard");
 
 
 const errorCard = document.getElementById("errorCard");
-
-
-
-
-
-
-
-const carPlateInput = document.getElementById("carPlate");
-
-
-
 const phoneInput = document.getElementById("phone");
 
 
@@ -903,13 +858,6 @@ const cards = [registerCard, pushCard, completeCard, errorCard];
 
 
 let ownerPhone = "";
-
-
-
-let ownerPlate = "";
-
-
-
 let processing = false;
 
 
@@ -1111,14 +1059,7 @@ async function registerVehicle(token){
 
 
       qr_code: qrCode,
-
-
-
-      car_number: ownerPlate,
-
-
-
-      owner_phone: ownerPhone,
+owner_phone: ownerPhone,
 
 
 
@@ -1195,37 +1136,7 @@ phoneInput.addEventListener("input", event => {
 
 registerBtn.addEventListener("click", () => {
 
-
-
-  ownerPlate = (carPlateInput ? carPlateInput.value.trim() : "");
-
-
-
-  if(!ownerPlate || ownerPlate.length < 4){
-
-
-
-    setStatus(registerStatus, "차량번호를 올바르게 입력해 주세요. (예: 12가 3456)", "error");
-
-
-
-    carPlateInput.focus();
-
-
-
-    return;
-
-
-
-  }
-
-
-
-
-
-
-
-  ownerPhone = normalizePhone(phoneInput.value);
+ownerPhone = normalizePhone(phoneInput.value);
 
 
 
@@ -1266,18 +1177,7 @@ registerBtn.addEventListener("click", () => {
 
 
   }
-
-
-
-
-
-
-
-  localStorage.setItem("wooriapt_my_plate", ownerPlate);
-
-
-
-  localStorage.setItem("wooriapt_my_phone", ownerPhone);
+localStorage.setItem("wooriapt_my_phone", ownerPhone);
 
 
 
@@ -1550,19 +1450,11 @@ pushBtn.addEventListener("click", async () => {
 
 
 
-  const savedPlate = localStorage.getItem("wooriapt_my_plate");
+const savedPhone = localStorage.getItem("wooriapt_my_phone");
 
 
 
-  const savedPhone = localStorage.getItem("wooriapt_my_phone");
-
-
-
-  if(savedPlate && carPlateInput) carPlateInput.value = savedPlate;
-
-
-
-  if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
+if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
 
 
 

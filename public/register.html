@@ -156,7 +156,7 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
 
 
-<!-- 1단계: 차량번호 & 휴대전화 입력 + 푸시알림 동의 -->
+<!-- 1단계: 휴대전화 입력 + 푸시알림 동의 -->
 
 <section id="registerCard" class="card active">
 <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:16px; background:#f1f5f9; padding:5px; border-radius:11px;">
@@ -173,25 +173,9 @@ button:disabled{background:#cbd5e1;color:#64748b;cursor:not-allowed;}
 
     차량이동 요청을 받을<br>
 
-    차량번호와 휴대전화번호를 입력해 주세요.
+    휴대전화번호를 입력해 주세요.
 
   </p>
-
-
-
-  <input
-
-    id="carPlate"
-
-    type="text"
-
-    placeholder="차량번호 입력 (예: 12가 3456)"
-
-    style="text-transform:uppercase;font-weight:700;"
-
-  >
-
-
 
   <input
 
@@ -396,11 +380,6 @@ const pushCard = document.getElementById("pushCard");
 const completeCard = document.getElementById("completeCard");
 
 const errorCard = document.getElementById("errorCard");
-
-
-
-const carPlateInput = document.getElementById("carPlate");
-
 const phoneInput = document.getElementById("phone");
 
 const agreePrivacy = document.getElementById("agreePrivacy");
@@ -439,9 +418,6 @@ const cards = [registerCard, pushCard, completeCard, errorCard];
 
 
 let ownerPhone = "";
-
-let ownerPlate = "";
-
 let processing = false;
 
 let serviceWorkerRegistration = null;
@@ -543,10 +519,7 @@ async function registerVehicle(token){
       registration_type: "vehicle",
 
       qr_code: qrCode,
-
-      car_number: ownerPlate,
-
-      owner_phone: ownerPhone,
+owner_phone: ownerPhone,
 
       push_token: token,
 
@@ -589,21 +562,7 @@ phoneInput.addEventListener("input", event => {
 
 registerBtn.addEventListener("click", () => {
 
-  ownerPlate = (carPlateInput ? carPlateInput.value.trim() : "");
-
-  if(!ownerPlate || ownerPlate.length < 4){
-
-    setStatus(registerStatus, "차량번호를 올바르게 입력해 주세요. (예: 12가 3456)", "error");
-
-    carPlateInput.focus();
-
-    return;
-
-  }
-
-
-
-  ownerPhone = normalizePhone(phoneInput.value);
+ownerPhone = normalizePhone(phoneInput.value);
 
   if (!validPhone(ownerPhone)) {
 
@@ -624,12 +583,7 @@ registerBtn.addEventListener("click", () => {
     return;
 
   }
-
-
-
-  localStorage.setItem("wooriapt_my_plate", ownerPlate);
-
-  localStorage.setItem("wooriapt_my_phone", ownerPhone);
+localStorage.setItem("wooriapt_my_phone", ownerPhone);
 
   localStorage.setItem("wooriapt_my_qr", qrCode);
   localStorage.setItem("wooriapt_marketing_consent", (agreeMarketing && agreeMarketing.checked) ? "Y" : "N");
@@ -770,13 +724,9 @@ pushBtn.addEventListener("click", async () => {
 
 
 
-  const savedPlate = localStorage.getItem("wooriapt_my_plate");
+const savedPhone = localStorage.getItem("wooriapt_my_phone");
 
-  const savedPhone = localStorage.getItem("wooriapt_my_phone");
-
-  if(savedPlate && carPlateInput) carPlateInput.value = savedPlate;
-
-  if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
+if(savedPhone && phoneInput) phoneInput.value = formatPhone(savedPhone);
 
 
 
