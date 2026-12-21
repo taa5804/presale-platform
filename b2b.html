@@ -212,14 +212,6 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.wooriaptcd.com/og-thumbnail.png">
-<!-- UNIFORM_NAV_STYLE_START -->
-<style>
-@media (min-width: 769px) {
-  .nav-links { display: grid !important; grid-template-columns: repeat(4, 144px) !important; gap: 8px !important; }
-  .nav-links .nav-btn { width: 100% !important; height: 38px !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; padding: 0 8px !important; box-sizing: border-box !important; text-align: center !important; font-size: 13px !important; }
-}
-</style>
-<!-- UNIFORM_NAV_STYLE_END -->
 </head>
 <body>
   <div class="wrap">
@@ -233,20 +225,14 @@
       </div>
       </div>
       <div class="nav-links" style="display:flex; gap:8px; flex-wrap:nowrap; align-items:center;">
-        <a href="/72?view=caller" rel="nofollow" class="nav-btn" style="white-space:nowrap;">🚗 자동차QR샘플</a>
+        <a href="/72?view=caller" rel="nofollow" class="nav-btn" style="white-space:nowrap;">🚗 안심주차 체험</a>
         <button onclick="openLoginModal()" class="nav-btn nav-btn-primary" style="white-space:nowrap;">👥 지점 ERP 로그인</button>
         <a href="/admin" class="nav-btn" style="white-space:nowrap; background:linear-gradient(135deg, #f59e0b 0%, #d97706 100%); color:#000; border:none; font-weight:900; box-shadow:0 3px 8px rgba(245,158,11,0.4);">🏢 본사 관리자</a>
         <button type="button" onclick="triggerPwaInstall()" class="nav-btn" style="white-space:nowrap; background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; font-weight:900;">📲 앱 설치</button>
       </div>
     </nav>
-<!-- ROOM_SWITCHER_START -->
-    <div id="roomSwitcherBar" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:440px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:5px;margin:0 auto 12px;">
-      <a href="/" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#0052A4;color:#fff;border:1.5px solid #0052A4;">🛡️ 안심보험 방</a>
-      <a href="/hospital" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;">🏥 병원 방</a>
-    </div>
-    <!-- ROOM_SWITCHER_END -->
 
-<!-- Hero -->
+    <!-- Hero -->
     <section class="hero">
       <span class="hero-tag">보험 설계사·지점 안심주차 솔루션 | 200 · 500 · 1,000장 수량별 정찰제</span>
       <h1 class="hero-h1">
@@ -415,7 +401,6 @@
                 </label>
               </div>
               <div style="font-size:12.5px; color:#334155; background:#ffffff; border:1px solid #bbf7d0; padding:12px 14px; border-radius:10px; line-height:1.6;">
-                • <b>입금 계좌번호:</b> <b style="color:#0052A4;">농협은행 199-02-289684 (예금주: 송해석)</b><br>
                 • <b>입금 확인 및 충전 운영시간:</b> 평일 오전 09:00 ~ 오후 18:00 (운영시간 내 입금 시 즉시 확인·개통)<br>
                 • <b>세금계산서 발행:</b> 지점 ERP 관리실(/manager) 입장 후 상단 [사업자등록증 등록]에 사진만 올리시면 본사에서 100% 발행해 드립니다.
               </div>
@@ -665,14 +650,14 @@
 
       // 2) 대표님(010-2286-4150) 실시간 LMS 알림 + 신청자 접수 확인 LMS 발송
       try {
-        const ceoMsg = `[안심보험 신규 발주 접수]\n■ 소속: ${comp} ${branch} ${team}\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel} / ${walletAmt.toLocaleString()}원\n■ 결제: ${payMethod === 'bank' ? '무통장입금' : '카드결제'}\n■ 배송지: ${addr}\n▶ 본사관리자: https://wooriaptcd.com/admin\n※ 무료수신거부 080-952-4150`;
+        const ceoMsg = `[안심보험 신규 발주 접수]\n■ 소속: ${comp} ${branch} ${team}\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel} / ${walletAmt.toLocaleString()}원\n■ 결제: ${payMethod === 'bank' ? '무통장입금' : '카드결제'}\n■ 배송지: ${addr}\n▶ 본사관리자: https://wooriaptcd.com/admin\n※ 무료수신거부 080-156-4359`;
         await fetch('https://www.wooriapt.app/api/send-sms', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone: '01022864150', type: 'LMS', subject: '[안심보험 신규 발주]', content: ceoMsg })
         });
         if (/^010\d{8}$/.test(rawPhone)) {
-          const userMsg = `[우리아파트 안심보험 발주 접수]\n${name}님, ${qtyLabel} 발주 및 전용 ERP 개설이 접수되었습니다.\n■ 입금/문의: 062-952-4150\n▶ ERP 바로가기: https://wooriaptcd.com/manager\n※ 무료수신거부 080-952-4150`;
+          const userMsg = `[우리아파트 안심보험 발주 접수]\n${name}님, ${qtyLabel} 발주 및 전용 ERP 개설이 접수되었습니다.\n■ 입금/문의: 062-952-4150\n▶ ERP 바로가기: https://wooriaptcd.com/manager\n※ 무료수신거부 080-156-4359`;
           await fetch('https://www.wooriapt.app/api/send-sms', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

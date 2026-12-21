@@ -648,14 +648,14 @@
 
       // 2) 대표님(010-2286-4150) 실시간 LMS 알림 + 신청자 접수 확인 LMS 발송
       try {
-        const ceoMsg = `[안심보험 신규 발주 접수]\n■ 소속: ${comp} ${branch} ${team}\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel} / ${walletAmt.toLocaleString()}원\n■ 결제: ${payMethod === 'bank' ? '무통장입금' : '카드결제'}\n■ 배송지: ${addr}\n▶ 본사관리자: https://wooriaptcd.com/admin\n※ 무료수신거부 080-952-4150`;
+        const ceoMsg = `[안심보험 신규 발주 접수]\n■ 소속: ${comp} ${branch} ${team}\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel} / ${walletAmt.toLocaleString()}원\n■ 결제: ${payMethod === 'bank' ? '무통장입금' : '카드결제'}\n■ 배송지: ${addr}\n▶ 본사관리자: https://wooriaptcd.com/admin\n※ 무료수신거부 080-156-4359`;
         await fetch('https://www.wooriapt.app/api/send-sms', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone: '01022864150', type: 'LMS', subject: '[안심보험 신규 발주]', content: ceoMsg })
         });
         if (/^010\d{8}$/.test(rawPhone)) {
-          const userMsg = `[우리아파트 안심보험 발주 접수]\n${name}님, ${qtyLabel} 발주 및 전용 ERP 개설이 접수되었습니다.\n■ 입금/문의: 062-952-4150\n▶ ERP 바로가기: https://wooriaptcd.com/manager\n※ 무료수신거부 080-952-4150`;
+          const userMsg = `[우리아파트 안심보험 발주 접수]\n${name}님, ${qtyLabel} 발주 및 전용 ERP 개설이 접수되었습니다.\n■ 입금/문의: 062-952-4150\n▶ ERP 바로가기: https://wooriaptcd.com/manager\n※ 무료수신거부 080-156-4359`;
           await fetch('https://www.wooriapt.app/api/send-sms', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -1080,7 +1080,7 @@ async function handleHospitalOrder(e) {
   } catch (err) {}
 
   try {
-    const ceoMsg = `[안심병원 신규 발주 접수]\n■ 분류: ${comp} / ${branch} (${team})\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel}\n■ 배송지: ${addr}\n▶ 병원 ERP: https://www.wooriaptcd.com/hospital-manager\n※ 무료수신거부 080-952-4150`;
+    const ceoMsg = `[안심병원 신규 발주 접수]\n■ 분류: ${comp} / ${branch} (${team})\n■ 신청자: ${name} (${phone})\n■ 상품: ${qtyLabel}\n■ 배송지: ${addr}\n▶ 병원 ERP: https://www.wooriaptcd.com/hospital-manager\n※ 무료수신거부 080-156-4359`;
     await fetch('https://www.wooriapt.app/api/send-sms', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

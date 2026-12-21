@@ -107,7 +107,7 @@ module.exports = async function handler(req, res) {
             "• 신청 수량: " + order.qty,
             "• 입금계좌: 농협은행 199-02-289684 (예금주: 송해석)",
             "▶ 매장코드 입력 및 웹푸시 발송: https://www.wooriaptcd.com/lost-found",
-            "※ 무료수신거부 080-952-4150"
+            "※ 무료수신거부 080-156-4359"
           ].join("\n");
           const cRes = await fetch("https://www.wooriapt.app/api/send-sms", {
             method: "POST",

@@ -405,7 +405,7 @@
             글자 수 압박 없이 자연스러운 문장으로 발송! (<b>건당 20원 VAT 포함</b>)
           </p>
           <div style="margin-bottom:12px; padding:9px 12px; background:#f0f9ff; border:1px solid #bae6fd; border-radius:10px; font-size:12px; color:#0369a1; font-weight:700; line-height:1.5;">
-            🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 소식 수신 동의 고객에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 자동 고정됩니다. (최대 500자)
+            🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 소식 수신 동의 고객에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-156-4359</b>이 자동 고정됩니다. (최대 500자)
           </div>
 
           <div class="cost-box" style="background:#eff6ff; border-color:#bfdbfe; color:#1e3a8a; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
@@ -453,7 +453,7 @@
             </div>
             <div>
               <label style="margin-top:0;">🚫 매장 무료수신거부 번호</label>
-              <input type="tel" id="optOutPhoneInput" value="080-952-4150" placeholder="080-000-0000" oninput="syncOptOutFooter()">
+              <input type="tel" id="optOutPhoneInput" value="080-156-4359" placeholder="080-000-0000" oninput="syncOptOutFooter()" readonly style="background:#f1f5f9; color:#334155; font-weight:800; cursor:not-allowed;">
             </div>
           </div>
 
@@ -811,7 +811,7 @@
 
     function syncOptOutFooter() {
       const inp = document.getElementById("optOutPhoneInput");
-      const val = (inp ? inp.value.trim() : "") || "080-952-4150";
+      const val = (inp ? inp.value.trim() : "") || "080-156-4359";
       const footer = document.getElementById("optOutFooterText");
       if (footer) footer.textContent = "무료수신거부 " + val;
     }
@@ -849,7 +849,7 @@
       const body = document.getElementById("pushBody").value.trim();
       const detail = (document.getElementById("pushDetailBody") ? document.getElementById("pushDetailBody").value.trim() : "");
       const confirmPhone = (document.getElementById("confirmPhoneInput") ? document.getElementById("confirmPhoneInput").value.trim() : "");
-      const optOutPhone = (document.getElementById("optOutPhoneInput") ? document.getElementById("optOutPhoneInput").value.trim() : "") || "080-952-4150";
+      const optOutPhone = (document.getElementById("optOutPhoneInput") ? document.getElementById("optOutPhoneInput").value.trim() : "") || "080-156-4359";
       const st = document.getElementById("pushStatus");
       const maxDb = Number(document.getElementById("dbCount").textContent || 0);
       const count = Number(document.getElementById("pushTargetInput").value || 0);

@@ -1,9 +1,3 @@
-<!-- ROOM_SWITCHER_START -->
-    <div id="roomSwitcherBar" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:440px;background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:12px;padding:5px;margin:0 auto 12px;">
-      <a href="/manager" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#0052A4;color:#fff;border:1.5px solid #0052A4;">🛡️ 안심보험 방 (ERP)</a>
-      <a href="/hospital-manager" style="display:flex;align-items:center;justify-content:center;padding:7px 10px;border-radius:9px;font-size:13px;font-weight:900;text-decoration:none;background:#fff;color:#334155;border:1.5px solid #cbd5e1;">🏥 병원 방 (ERP)</a>
-    </div>
-    <!-- ROOM_SWITCHER_END -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -187,7 +181,7 @@
         <span>📢</span> 지점 전체 모바일 웹푸시 발송 센터 (터치 시 팀원 견적요청 연결)
       </div>
       <div class="panel-desc">
-        글자 수 압박 없이 자연스러운 문장으로 발송! 차주 휴대폰 상단 웹푸시로 즉시 띄우고, 알림을 터치하면 팀원 전용 10초 견적요청 화면으로 바로 연결됩니다. (일반 <b>건당 20원</b> · <b>동영상 1건당 500원</b>)<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-952-4150</b>이 시스템에서 자동 고정됩니다. (웹푸시 최대 500자 지원)</div>
+        글자 수 압박 없이 자연스러운 문장으로 발송! 차주 휴대폰 상단 웹푸시로 즉시 띄우고, 알림을 터치하면 팀원 전용 10초 견적요청 화면으로 바로 연결됩니다. (일반 <b>건당 20원</b> · <b>동영상 1건당 500원</b>)<div style="margin-top:10px;padding:9px 12px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;font-size:12px;color:#0369a1;font-weight:700;line-height:1.5;">🛡️ <b>정보통신망법·개인정보보호법 자동 보호 ON:</b> [선택] 마케팅·제3자 제공 동의 차주에게만 발송되며, <b>(광고)</b> 표기와 <b>무료수신거부 080-156-4359</b>이 시스템에서 자동 고정됩니다. (웹푸시 최대 500자 지원)</div>
       </div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
@@ -215,7 +209,7 @@
 
       <div class="tpl-row" id="topTplRow"></div>
 
-      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">34 / 500자 (웹푸시)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="500" oninput="updatePushCharCount()" style="height:135px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-952-4150</b></span><span style="font-size:11px;color:#94a3b8;">터치 시 팀원 견적요청 연결</span></div>
+      <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:12px 12px 0 0;padding:8px 14px;font-size:12px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 머리말 (삭제 불가): <b id="topLockedPrefix">(광고) [안심보험 전담안내]</b></span><span id="pushMsgCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:900;">34 / 500자 (웹푸시)</span></div><textarea class="push-textarea" id="pushMsg" maxlength="500" oninput="updatePushCharCount()" style="height:135px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">자동차보험 만기 안내! 1분 만에 전 보험사 최저가 비교견적을 확인해 보세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 12px 12px;padding:8px 14px;margin-bottom:12px;font-size:12px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 자동 고정 꼬리말 (삭제 불가): <b>무료수신거부 080-156-4359</b></span><span style="font-size:11px;color:#94a3b8;">터치 시 팀원 견적요청 연결</span></div>
 
       <div class="push-bottom-bar">
         <div class="cost-info">
@@ -375,7 +369,7 @@
       
             <div id="roomTplRow" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
       <div style="background:#fefce8;border:1px solid #fef08a;border-bottom:none;border-radius:10px 10px 0 0;padding:7px 12px;font-size:11.5px;color:#854d0e;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 머리말: <b id="roomLockedPrefix">(광고) [담당 설계사]</b></span><span id="roomPushCharCount" style="background:#dcfce7;color:#166534;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;">26 / 500자 (웹푸시)</span></div><div id="roomPushLinkPreview" style="margin-bottom:10px; padding:9px 12px; background:#eff6ff; border:1.5px solid #93c5fd; border-radius:9px; font-size:12.5px; font-weight:800; color:#1e3a8a; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;"><span>🔗 알림 터치 시 고객 연결 화면:</span><a id="roomPushPreviewUrl" href="/m/1" target="_blank" style="text-decoration:underline; color:#0052A4; font-weight:900;">wooriaptcd.com/m/1 (미리보기 ↗)</a></div>
-      <textarea class="push-textarea" id="roomPushMsg" maxlength="500" oninput="updateRoomCharCount()" style="height:145px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span><span style="color:#0369a1;">최대 500자 (웹푸시)</span></div>
+      <textarea class="push-textarea" id="roomPushMsg" maxlength="500" oninput="updateRoomCharCount()" style="height:145px;line-height:1.6;border-radius:0;margin-bottom:0;border-top:1px dashed #334155;border-bottom:1px dashed #334155;">안심주차 이용 감사합니다! 접촉사고·문콕 보상 상담 언제든 연락주세요.</textarea><div style="background:#f0fdf4;border:1px solid #bbf7d0;border-top:none;border-radius:0 0 10px 10px;padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:#166534;font-weight:800;display:flex;justify-content:space-between;align-items:center;"><span>🔒 고정 꼬리말: <b>무료수신거부 080-156-4359</b></span><span style="color:#0369a1;">최대 500자 (웹푸시)</span></div>
       
       <div style="font-size:13px; color:#cbd5e1; margin-bottom:12px;">
         차감 예정: <b id="roomPushCost" style="color:#38bdf8;">0원</b> (내 잔액: <span id="myRoomBalance">0원</span>)
@@ -1214,8 +1208,8 @@
       alert(`✅ [25개 방 일괄 충전 승인 요청 완료]\n\n• 입금자명: ${depositor.trim()}\n• 총 금액: ${totalPayWon.toLocaleString()}원 (방당 ${cnt.toLocaleString()}건 × 25명)\n\n본사(010-2286-4150) 입금 확인 및 승인 후 25개 방에 일괄 반영됩니다.`);
     }
 
-    // 정보통신망법 준수: (광고) + 발신자 + 무료수신거부 080-952-4150 강제 자동 조합
-    const LEGAL_OPT_OUT = '무료수신거부 080-952-4150';
+    // 정보통신망법 준수: (광고) + 발신자 + 무료수신거부 080-156-4359 강제 자동 조합
+    const LEGAL_OPT_OUT = '무료수신거부 080-156-4359';
     function buildLegalRcsMessage(rawBody, senderLabel) {
       let body = String(rawBody || '').trim();
       body = body.replace(/^\(광고\)\s*/i, '').trim();
@@ -1332,7 +1326,7 @@
       alert(`[실제 웹푸시 발송 완료 — NCP SENS 정상 접수]
 • 발송 대상: 방 ${activePushRoom}번 (${r.name}) [선택] 동의 차주 ${r.dbCount}명
 • 수신 확인 번호: ${recvPhone}
-• 법적 보호: (광고) 및 무료수신거부 080-952-4150 자동 삽입 완료
+• 법적 보호: (광고) 및 무료수신거부 080-156-4359 자동 삽입 완료
 • 차감 금액: ${cost.toLocaleString()}원
 • 남은 팀원 잔액: ${r.balance.toLocaleString()}원`);
     }
