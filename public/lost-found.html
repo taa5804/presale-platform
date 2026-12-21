@@ -430,15 +430,52 @@
           <label>푸시 제목</label>
           <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
 
-          <label>문자(내용) 입력 (최대 500자)</label>
+          <label>[1] 웹푸시 알림창 문구 (자동 머리말: (광고) [<span id="lockedStoreLabel">LF-DEMO</span>])</label>
           <div style="background:#fefce8; border:1px solid #fef08a; border-bottom:none; border-radius:10px 10px 0 0; padding:7px 12px; font-size:11.5px; color:#854d0e; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-            <span>🔒 자동 고정 머리말: <b>(광고) [<span id="lockedStoreLabel">LF-DEMO</span>]</b></span>
+            <span>🔔 [1] 웹푸시 알림창 문구 (자동 머리말: (광고) [<span id="lockedStoreLabel2">LF-DEMO</span>])</span>
             <span id="pushCharCount" style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:900;">0 / 500자</span>
           </div>
-          <textarea id="pushBody" maxlength="500" oninput="updatePushCharCount()" style="border-radius:0; margin:0; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8;" placeholder="고객 휴대폰 상단 알림과 화면에 표시될 안내 문구를 입력하세요."></textarea>
+          <textarea id="pushBody" maxlength="500" oninput="updatePushCharCount()" style="border-radius:0; margin:0; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8;" placeholder="고객 휴대폰 상단 알림창에 표시될 안내 문구를 입력하세요."></textarea>
           <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-top:none; border-radius:0 0 10px 10px; padding:7px 12px; font-size:11.5px; color:#166534; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-            <span>🔒 자동 고정 꼬리말: <b>무료수신거부 080-952-4150</b></span>
-            <span style="color:#0369a1;">웹푸시 20원</span>
+            <span>🔒 꼬리말: <b id="optOutFooterText">무료수신거부 080-952-4150</b></span>
+            <span style="color:#0369a1;">알림 터치 시 아래 수신함으로 이동</span>
+          </div>
+
+          <div style="margin-top:12px;">
+            <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-bottom:none; border-radius:10px 10px 0 0; padding:7px 12px; font-size:11.5px; color:#166534; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
+              <span>📄 [2] 수신함 상세 페이지 글 작성 공간 (터치 시 열리는 본문)</span>
+              <span id="detailCharCount" style="font-weight:900;">0 / 2,000자</span>
+            </div>
+            <textarea id="pushDetailBody" maxlength="2000" oninput="updateDetailCharCount()" style="border-radius:0 0 10px 10px; margin:0; min-height:110px; border:1px solid #bbf7d0;" placeholder="고객이 상단 알림을 터치했을 때 열리는 상세 안내 · 쿠폰 · 이벤트 본문을 작성하세요."></textarea>
+          </div>
+
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px;">
+            <div>
+              <label style="margin-top:0;">📱 발송 확인용 수신 번호(010)</label>
+              <input type="tel" id="confirmPhoneInput" value="010-2286-4150" placeholder="010-0000-0000">
+            </div>
+            <div>
+              <label style="margin-top:0;">🚫 매장 무료수신거부 번호</label>
+              <input type="tel" id="optOutPhoneInput" value="080-952-4150" placeholder="080-000-0000" oninput="syncOptOutFooter()">
+            </div>
+          </div>
+
+          <div style="margin-top:12px; padding:10px 12px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:10px;">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-size:12.5px; font-weight:800; color:#0f172a;">
+              <span>🎯 발송 대상 구간 (최근순 · 전체 등록 <b id="rangeTotalDb" style="color:#16a34a;">320</b>명):</span>
+              <label style="display:inline-flex; align-items:center; gap:4px; margin:0; cursor:pointer; font-weight:800;">
+                <input type="radio" name="pushRangeMode" value="all" checked onchange="togglePushRangeMode()" style="width:auto; margin:0;"> 전체 발송
+              </label>
+              <label style="display:inline-flex; align-items:center; gap:4px; margin:0; cursor:pointer; font-weight:800;">
+                <input type="radio" name="pushRangeMode" value="range" onchange="togglePushRangeMode()" style="width:auto; margin:0;"> 구간 선택
+              </label>
+              <span style="display:inline-flex; align-items:center; gap:4px;">
+                <input type="number" id="rangeStartInput" value="1" min="1" oninput="updatePushRangeCount()" style="width:68px; padding:5px 8px; text-align:center;">
+                <span>~</span>
+                <input type="number" id="rangeEndInput" value="320" min="1" oninput="updatePushRangeCount()" style="width:68px; padding:5px 8px; text-align:center;">
+                <span>번</span>
+              </span>
+            </div>
           </div>
 
           <label>전단 · 쿠폰 이미지 파일 업로드 (선택)</label>
@@ -450,6 +487,27 @@
 
           <label>알림 터치 시 연결 링크 또는 전화번호 (선택)</label>
           <input type="text" id="pushLink" placeholder="예: 062-000-0000 또는 https://...">
+
+          <div style="margin-top:16px; border:1px solid #e2e8f0; border-radius:12px; padding:12px; background:#f8fafc;">
+            <div style="font-size:13.5px; font-weight:900; color:#0f172a; margin-bottom:4px;">📋 매장 등록 단골 DB 및 수신동의 내역 (<span id="dbTableCount" style="color:#16a34a;">전체 320명</span>)</div>
+            <div style="font-size:11.5px; color:#64748b; margin-bottom:8px;">분실물 QR로 등록된 단골 고객 및 [선택] 소식 수신동의 명단입니다. (080 무료수신거부 요청 시 자동 제외)</div>
+            <div style="overflow-x:auto;">
+              <table style="width:100%; border-collapse:collapse; font-size:12px; text-align:left; background:#fff; border-radius:8px; overflow:hidden;">
+                <thead>
+                  <tr style="background:#f1f5f9; color:#334155;">
+                    <th style="padding:7px 8px;">순번</th>
+                    <th style="padding:7px 8px;">등록일시</th>
+                    <th style="padding:7px 8px;">구분</th>
+                    <th style="padding:7px 8px;">고객 연락처</th>
+                    <th style="padding:7px 8px;">수신상태</th>
+                  </tr>
+                </thead>
+                <tbody id="lostDbTableBody">
+                  <tr><td colspan="5" style="padding:12px; text-align:center; color:#64748b;">매장 코드 조회 시 실제 등록된 단골 DB 내역이 표시됩니다.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
           </div>
 
           <div class="card-footer">
@@ -754,9 +812,47 @@
       }
     });
 
+    function syncOptOutFooter() {
+      const inp = document.getElementById("optOutPhoneInput");
+      const val = (inp ? inp.value.trim() : "") || "080-952-4150";
+      const footer = document.getElementById("optOutFooterText");
+      if (footer) footer.textContent = "무료수신거부 " + val;
+    }
+
+    function updateDetailCharCount() {
+      const el = document.getElementById("pushDetailBody");
+      const cnt = document.getElementById("detailCharCount");
+      if (el && cnt) cnt.textContent = (el.value.length).toLocaleString() + " / 2,000자";
+    }
+
+    function togglePushRangeMode() {
+      const modeEl = document.querySelector('input[name="pushRangeMode"]:checked');
+      const mode = modeEl ? modeEl.value : "all";
+      const maxDb = Number(document.getElementById("dbCount").textContent || 0);
+      if (mode === "all") {
+        document.getElementById("rangeStartInput").value = 1;
+        document.getElementById("rangeEndInput").value = maxDb || 1;
+        setPushTargetCount(maxDb);
+      } else {
+        updatePushRangeCount();
+      }
+    }
+
+    function updatePushRangeCount() {
+      const maxDb = Number(document.getElementById("dbCount").textContent || 0);
+      const s = Math.max(1, Number(document.getElementById("rangeStartInput").value || 1));
+      const e = Math.min(maxDb || 1, Math.max(s, Number(document.getElementById("rangeEndInput").value || s)));
+      const cnt = maxDb > 0 ? (e - s + 1) : 0;
+      document.getElementById("pushTargetInput").value = cnt;
+      updatePushCostBox();
+    }
+
     document.getElementById("pushSendBtn").addEventListener("click", () => {
       const title = document.getElementById("pushTitle").value.trim();
       const body = document.getElementById("pushBody").value.trim();
+      const detail = (document.getElementById("pushDetailBody") ? document.getElementById("pushDetailBody").value.trim() : "");
+      const confirmPhone = (document.getElementById("confirmPhoneInput") ? document.getElementById("confirmPhoneInput").value.trim() : "");
+      const optOutPhone = (document.getElementById("optOutPhoneInput") ? document.getElementById("optOutPhoneInput").value.trim() : "") || "080-952-4150";
       const st = document.getElementById("pushStatus");
       const maxDb = Number(document.getElementById("dbCount").textContent || 0);
       const count = Number(document.getElementById("pushTargetInput").value || 0);
@@ -768,12 +864,12 @@
       }
       if (!title || !body) {
         st.className = "status-msg err";
-        st.textContent = "푸시 제목과 문자 내용을 입력해 주세요.";
+        st.textContent = "푸시 제목과 [1] 웹푸시 알림창 문구를 입력해 주세요.";
         return;
       }
       const hasFile = document.getElementById("pushFileInput").files.length > 0;
       st.className = "status-msg ok";
-      st.textContent = "✅ 발송 준비 완료: [" + title + "] / 대상 " + count.toLocaleString() + "명 (" + totalWon.toLocaleString() + "원, VAT 포함)" + (hasFile ? " · 전단 이미지 첨부됨" : "");
+      st.textContent = "✅ 발송 준비 완료: [" + title + "] / 대상 " + count.toLocaleString() + "명 (" + totalWon.toLocaleString() + "원, VAT 포함) · 무료수신거부 " + optOutPhone + (confirmPhone ? " · 확인수신 " + confirmPhone : "") + (detail ? " · 상세본문 포함" : "") + (hasFile ? " · 전단 이미지 첨부됨" : "");
     });
   </script>
 </body>
