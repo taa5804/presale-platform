@@ -1457,21 +1457,6 @@ async function start(){
 
 
 const callerPhoneInput = document.getElementById("callerPhoneInput");
-
-if (callerPhoneInput) {
-  const savedCallerPhone = localStorage.getItem("wooriapt_caller_phone") || "";
-  if (savedCallerPhone) {
-    callerPhoneInput.value = savedCallerPhone.replace(/^(\d{3})(\d{3,4})(\d{4})$/, "$1-$2-$3");
-  }
-  callerPhoneInput.addEventListener("input", () => {
-    const digits = callerPhoneInput.value.replace(/[^0-9]/g, "").slice(0, 11);
-    if (digits.length <= 3) callerPhoneInput.value = digits;
-    else if (digits.length <= 7) callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3);
-    else callerPhoneInput.value = digits.slice(0, 3) + "-" + digits.slice(3, digits.length - 4) + "-" + digits.slice(digits.length - 4);
-  });
-}
-
-const callerPhoneInput = document.getElementById("callerPhoneInput");
 if (callerPhoneInput) {
   const savedCallerPhone = localStorage.getItem("wooriapt_caller_phone") || "";
   if (savedCallerPhone) {
@@ -1493,15 +1478,6 @@ function getValidCallerPhone() {
 moveBtn.onclick = async () => {
   const callerPhoneRaw = getValidCallerPhone();
   if (!callerPhoneRaw) {
-    status.textContent = "호출자 휴대폰번호(010-0000-0000)를 정확히 입력해 주세요.";
-    status.className = "status error";
-    if (callerPhoneInput) callerPhoneInput.focus();
-    return;
-  }
-  localStorage.setItem("wooriapt_caller_phone", callerPhoneRaw);
-
-  const callerPhoneRaw = callerPhoneInput ? callerPhoneInput.value.replace(/[^0-9]/g, "") : "";
-  if (!/^01[016789]\d{7,8}$/.test(callerPhoneRaw)) {
     status.textContent = "호출자 휴대폰번호(010-0000-0000)를 정확히 입력해 주세요.";
     status.className = "status error";
     if (callerPhoneInput) callerPhoneInput.focus();
