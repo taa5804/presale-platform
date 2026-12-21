@@ -430,15 +430,12 @@
           <label>푸시 제목</label>
           <input type="text" id="pushTitle" placeholder="예: [OO매장] 오늘만 포장 3,000원 할인!">
 
-          <label>[1] 웹푸시 알림창 문구 (자동 머리말: (광고) [<span id="lockedStoreLabel">LF-DEMO</span>])</label>
-          <div style="background:#fefce8; border:1px solid #fef08a; border-bottom:none; border-radius:10px 10px 0 0; padding:7px 12px; font-size:11.5px; color:#854d0e; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-            <span>🔔 [1] 웹푸시 알림창 문구 (자동 머리말: (광고) [<span id="lockedStoreLabel2">LF-DEMO</span>])</span>
-            <span id="pushCharCount" style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:900;">0 / 500자</span>
-          </div>
-          <textarea id="pushBody" maxlength="500" oninput="updatePushCharCount()" style="border-radius:0; margin:0; border-top:1px dashed #94a3b8; border-bottom:1px dashed #94a3b8;" placeholder="고객 휴대폰 상단 알림창에 표시될 안내 문구를 입력하세요."></textarea>
-          <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-top:none; border-radius:0 0 10px 10px; padding:7px 12px; font-size:11.5px; color:#166534; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
-            <span>🔒 꼬리말: <b id="optOutFooterText">무료수신거부 080-952-4150</b></span>
-            <span style="color:#0369a1;">알림 터치 시 아래 수신함으로 이동</span>
+          <div style="margin-top:12px;">
+            <div style="background:#fefce8; border:1px solid #fef08a; border-bottom:none; border-radius:10px 10px 0 0; padding:7px 12px; font-size:11.5px; color:#854d0e; font-weight:800; display:flex; justify-content:space-between; align-items:center;">
+              <span>🔔 [1] 웹푸시 알림창 문구 (자동 머리말: (광고) [<span id="lockedStoreLabel">LF-DEMO</span>])</span>
+              <span id="pushCharCount" style="background:#dcfce7; color:#166534; padding:2px 8px; border-radius:999px; font-size:11px; font-weight:900;">0 / 500자</span>
+            </div>
+            <textarea id="pushBody" maxlength="500" oninput="updatePushCharCount()" style="border-radius:0 0 10px 10px; margin:0; border:1px solid #fef08a; border-top:1px dashed #94a3b8;" placeholder="고객 휴대폰 상단 알림창에 표시될 안내 문구를 입력하세요."></textarea>
           </div>
 
           <div style="margin-top:12px;">
