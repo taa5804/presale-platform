@@ -124,11 +124,11 @@
     <div class="top-back"><button type="button" class="back-btn" onclick="goBack()">← 뒤로</button></div>
     <span class="badge" style="background:#ecfdf5; color:#059669;">분실물 스캔 완료</span>
     <h1>주인에게 즉시 알림이 전송되었습니다</h1>
-    <p class="sub">소중한 물건을 주워 주셔서 감사합니다.<br>주인이 바로 연락드릴 수 있도록 아래 정보만 남겨 주시면 큰 도움이 됩니다. (선택)</p>
+    <p class="sub">소중한 물건을 주워 주셔서 감사합니다.<br>주인이 바로 연락드릴 수 있도록 아래 연락처를 입력해 주세요. <b style="color:#16a34a;">(필수)</b></p>
 
     <div class="phone-box">
       <span class="phone-prefix">010 -</span>
-      <input id="finderPhoneTail" class="phone-input" type="tel" inputmode="numeric" maxlength="9" placeholder="연락받으실 번호 (선택)">
+      <input id="finderPhoneTail" class="phone-input" type="tel" inputmode="numeric" maxlength="9" placeholder="연락받으실 번호 (필수 · 8자리)">
     </div>
     <textarea id="finderMemo" placeholder="예: OO식당 카운터에 맡겨 두었습니다 / 저녁 7시까지 있습니다"></textarea>
 
@@ -228,9 +228,17 @@
     });
 
     document.getElementById("finderSubmitBtn").addEventListener("click", () => {
+      const inp = document.getElementById("finderPhoneTail");
+      const digits = (inp ? inp.value : "").replace(/[^0-9]/g, "");
       const st = document.getElementById("finderStatus");
+      if (digits.length !== 8) {
+        st.className = "status err";
+        st.textContent = "연락받으실 번호 8자리를 정확히 입력해 주세요.";
+        if (inp) inp.focus();
+        return;
+      }
       st.className = "status ok";
-      st.textContent = "✅ 주인에게 전달되었습니다. 감사합니다!";
+      st.textContent = "✅ 주인에게 전달되었습니다. (010-" + digits.slice(0, 4) + "-" + digits.slice(4, 8) + ") 감사합니다!";
     });
 
     document.getElementById("ownerPayBtn").addEventListener("click", () => {
