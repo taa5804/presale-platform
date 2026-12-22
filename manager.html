@@ -1780,7 +1780,9 @@ ${finalLegalMsg}
 
         let changed = false;
         list.forEach(req => {
-          if (req.status === '충전승인완료' && applied.indexOf(req.id) === -1) {
+          const sameBranch = (!req.branch || !settings.branch || req.branch === settings.branch);
+          const sameComp = (!req.company || !settings.company || req.company === settings.company);
+          if (sameBranch && sameComp && req.status === '충전승인완료' && applied.indexOf(req.id) === -1) {
             if (req.roomNo === 0) {
               const perRoom = Math.round((req.amount || 0) / 25);
               rooms.forEach(rm => { rm.balance = (rm.balance || 0) + perRoom; });
@@ -1804,6 +1806,7 @@ ${finalLegalMsg}
       } catch (e) {}
     }
     syncApprovedCharges();
+    setInterval(function() { if (!document.hidden) syncApprovedCharges(); }, 20000);
     syncAllRoomQrCounts();
 
 </script>
