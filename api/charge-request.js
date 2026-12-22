@@ -1,4 +1,4 @@
-// 팀원 SMS 충전 입금확인 요청 -> 대표님(010-2286-4150) 실시간 LMS 알림 -> 본사 승인 API
+// 팀원 웹푸시 충전 입금확인 요청 -> 본사 관리자 화면(/admin) 승인 API
 const SUPABASE_URL = process.env.SUPABASE_URL || "https://dcysjuxyjqtvkihdsjvv.supabase.co";
 const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "";
 
@@ -152,37 +152,7 @@ module.exports = async function handler(req, res) {
         } catch (e) {}
       }
 
-      // 대표님(010-2286-4150) 실시간 LMS 알림 (표준 특수문자만 사용)
-      let smsOk = false;
-      try {
-        const targetLabel = roomNo > 0 ? `방 ${roomNo}번 (${agentName})` : `지점 전체 25개방 일괄`;
-        const msg = [
-          "[안심주차 SMS 충전 입금확인 요청]",
-          "■ 지점: " + (company || "-") + " " + (branch || "") + (team ? " (" + team + ")" : ""),
-          "• 대상: " + targetLabel,
-          "• 입금자명: " + depositor,
-          "• 신청금액: " + amount.toLocaleString() + "원 (" + count.toLocaleString() + "건)",
-          "• 요청시각: " + nowStr,
-          "▶ 입금확인 및 승인: https://wooriaptcd.com/admin"
-        ].join("\n");
-
-        const smsRes = await fetch("https://www.wooriapt.app/api/send-sms", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            to: "01022864150",
-            phone: "01022864150",
-            from: "0629524150",
-            subject: "[안심주차 SMS 충전 승인요청]",
-            content: msg,
-            message: msg,
-            type: "LMS"
-          })
-        });
-        smsOk = smsRes.ok;
-      } catch (e) {}
-
-      return res.status(200).json({ ok: true, dbSaved, smsOk, request: chargeItem });
+      return res.status(200).json({ ok: true, dbSaved, request: chargeItem });
     } catch (err) {
       return res.status(500).json({ ok: false, error: String(err.message || err) });
     }

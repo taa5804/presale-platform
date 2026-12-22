@@ -1156,7 +1156,7 @@
       closeChargeModal();
       renderRooms();
 
-      alert(`✅ [충전 승인 요청 접수 완료]\n\n• 대상: 방 ${reqPayload.roomNo}번 (${reqPayload.agentName})\n• 입금자명: ${depositor}\n• 신청 금액: ${amt.toLocaleString()}원 (${addedCount.toLocaleString()}건)\n\n본사(010-2286-4150)로 입금 확인 알림이 발송되었습니다.\n본사 입금 확인 및 승인 완료 시 해당 방 잔액이 자동 충전됩니다.`);
+      alert(`✅ [충전 승인 요청 접수 완료]\n\n• 대상: 방 ${reqPayload.roomNo}번 (${reqPayload.agentName})\n• 입금자명: ${depositor}\n• 신청 금액: ${amt.toLocaleString()}원 (${addedCount.toLocaleString()}건)\n\n본사 관리자 화면(/admin)에서 입금 확인 및 승인 완료 시 해당 방 잔액이 자동 충전됩니다.`);
     }
 
     // Global Recharge (팀 전체 일괄 충전 - 본사 입금 확인 후 승인)
@@ -1205,7 +1205,7 @@
         localStorage.setItem('wooriaptcd_sms_charge_requests', JSON.stringify(list.slice(0, 100)));
       } catch (e) {}
 
-      alert(`✅ [25개 방 일괄 충전 승인 요청 완료]\n\n• 입금자명: ${depositor.trim()}\n• 총 금액: ${totalPayWon.toLocaleString()}원 (방당 ${cnt.toLocaleString()}건 × 25명)\n\n본사(010-2286-4150) 입금 확인 및 승인 후 25개 방에 일괄 반영됩니다.`);
+      alert(`✅ [25개 방 일괄 충전 승인 요청 완료]\n\n• 입금자명: ${depositor.trim()}\n• 총 금액: ${totalPayWon.toLocaleString()}원 (방당 ${cnt.toLocaleString()}건 × 25명)\n\n본사 관리자 화면(/admin)에서 입금 확인 및 승인 후 25개 방에 일괄 반영됩니다.`);
     }
 
     // 정보통신망법 준수: (광고) + 발신자 + 무료수신거부 080-156-4359 강제 자동 조합
