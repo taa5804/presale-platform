@@ -1,7 +1,7 @@
 // 농협 입금 알림(푸시/SMS) 자동 매칭 -> 웹푸시 충전 자동 승인 API
-const SUPABASE_URL = process.env.SUPABASE_URL || "https://dcysjuxyjqtvkihdsjvv.supabase.co";
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "";
-const WEBHOOK_SECRET = process.env.BANK_WEBHOOK_SECRET || "wooriapt_nh_2026";
+const SUPABASE_URL = (process.env.SUPABASE_URL || "https://dcysjuxyjqtvkihdsjvv.supabase.co").trim();
+const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
+const WEBHOOK_SECRET = (process.env.BANK_WEBHOOK_SECRET || "wooriapt_nh_2026").trim();
 
 function extractAmount(rawText) {
   // Remove "잔액 1,234,567원" so we don't confuse balance with deposit amount
@@ -126,6 +126,6 @@ module.exports = async function handler(req, res) {
       amount
     });
   } catch (err) {
-    return res.status(500).json({ ok: false, error: String(err.message || err) });
+    return res.status(500).json({ ok: false, error: String(err.message || err), cause: String(err.cause?.message || err.cause || "") });
   }
 };
