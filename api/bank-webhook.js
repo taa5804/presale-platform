@@ -1,6 +1,10 @@
 // 농협 입금 알림(푸시/SMS) 자동 매칭 -> 웹푸시 충전 자동 승인 API
-const SUPABASE_URL = (process.env.SUPABASE_URL || "https://dcysjuxyjqtvkihdsjvv.supabase.co").trim();
-const SUPABASE_KEY = (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
+const RAW_ENV_URL = (process.env.SUPABASE_URL || "").trim();
+const USE_MAIN_FALLBACK = !RAW_ENV_URL || RAW_ENV_URL.includes("wpshlmijsscmlasqtapa");
+const SUPABASE_URL = USE_MAIN_FALLBACK ? "https://dcysjuxyjqtvkihdsjvv.supabase.co" : RAW_ENV_URL;
+const SUPABASE_KEY = USE_MAIN_FALLBACK
+  ? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjeXNqdXh5anF0dmtpaGRzanZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5NzY0ODQsImV4cCI6MjA5ODU1MjQ4NH0.zWBUFjbMFsW5VFBJHZ4EWj44WurJ9286vU7wFgiaqWs"
+  : (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
 const WEBHOOK_SECRET = (process.env.BANK_WEBHOOK_SECRET || "wooriapt_nh_2026").trim();
 
 function extractAmount(rawText) {

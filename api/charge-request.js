@@ -1,6 +1,10 @@
 // 팀원 웹푸시 충전 입금확인 요청 -> 본사 관리자 화면(/admin) 승인 API
-const SUPABASE_URL = process.env.SUPABASE_URL || "https://dcysjuxyjqtvkihdsjvv.supabase.co";
-const SUPABASE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "";
+const RAW_ENV_URL = (process.env.SUPABASE_URL || "").trim();
+const USE_MAIN_FALLBACK = !RAW_ENV_URL || RAW_ENV_URL.includes("wpshlmijsscmlasqtapa");
+const SUPABASE_URL = USE_MAIN_FALLBACK ? "https://dcysjuxyjqtvkihdsjvv.supabase.co" : RAW_ENV_URL;
+const SUPABASE_KEY = USE_MAIN_FALLBACK
+  ? "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRjeXNqdXh5anF0dmtpaGRzanZ2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5NzY0ODQsImV4cCI6MjA5ODU1MjQ4NH0.zWBUFjbMFsW5VFBJHZ4EWj44WurJ9286vU7wFgiaqWs"
+  : (process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY || "").trim();
 
 let memoryCharges = [];
 
