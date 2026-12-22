@@ -76,13 +76,13 @@ function getCoreUrls() {
 function buildRssXml() {
   const rssItems = [
     { path: "/lost-found", title: "안심찾기 · 분실물 찾아주기 QR & 20원 단골 웹푸시", desc: "기존 내 폰 찾기는 위치만 나오고 전원이 꺼지면 끝! 전원이 꺼져도, 지갑·가방도 스캔 1초면 습득자 연락처+위치 확인 및 매장 건당 20원 웹푸시 단골 DB 구축." },
-    { path: "/", title: "우리아파트 안심보험 · 안심주차 QR & 보험 차주 DB", desc: "010 노출 없는 안심주차 QR 판촉물. 보험사·GA 200·500·1,000장 정찰제, 차주 DB ERP, 20원 모바일 웹푸시." },
+    { path: "/", title: "우리아파트 안심보험 · 안심주차 QR & 보험 차주 DB", desc: "010 노출 없는 안심주차 QR 판촉물. 보험사·GA 300·600·1,100장 정찰제, 차주 DB ERP, 20원 모바일 웹푸시." },
     { path: "/directory", title: "우리아파트 안심보험 · 전국 지역·보험사 디렉토리", desc: "전국 16개 시·도 250개 시군구, 2,940개 동과 30대 보험사·GA 안심주차 QR 전체 안내." },
     { path: "/qr-parking-plate", title: "안심주차번호판 QR 제작 가이드 | 우리아파트 안심보험", desc: "일반 주차번호판 vs 050 안심번호 vs QR 안심주차번호판 비교 및 10초 등록 안내." },
     { path: "/insurance-promotional-gifts", title: "보험사 판촉물 추천 · 단가·ROI 비교 | 우리아파트 안심보험", desc: "물티슈·각티슈 대비 차주 010 합법 DB를 자동 수집하는 안심주차 QR 판촉물 ROI 분석." },
     { path: "/mart-qr-parking", title: "마트 안심주차 QR 판촉물 · 단골 확보 | 우리아파트 안심보험", desc: "동네마트 고객 차량 안심주차 QR 배포로 단골 DB 구축 및 20원 모바일 웹푸시 발송." },
     { path: "/auto-insurance-db", title: "자동차보험 만기 DB 확보 전략 | 우리아파트 안심보험", desc: "외부 유료 DB 대신 장당 800~1,000원 안심주차 QR로 단독 자차 보유 가망고객 DB 수집." },
-    { path: "/ga-branch-erp", title: "GA 지점장·팀장 25명 통합 ERP | 우리아파트 안심보험", desc: "지점 1,000장 발주 시 25명 팀원 전용 통합 ERP 무료 제공 및 DB 자산 승계." },
+    { path: "/ga-branch-erp", title: "GA 지점장·팀장 25명 통합 ERP | 우리아파트 안심보험", desc: "지점 1,100장 발주 시 25명 팀원 전용 통합 ERP 무료 제공 및 DB 자산 승계." },
     { path: "/car-privacy-guide", title: "차량 전화번호 노출·스미싱 예방 | 우리아파트 안심보험", desc: "차량 앞유리 010 번호 노출로 인한 스미싱·개인정보 침해 예방을 위한 QR 안심주차 가이드." },
     { path: "/webpush-vs-lms", title: "대량문자(35원) vs 20원 웹푸시 비교 | 우리아파트 안심보험", desc: "건당 20원(VAT포함) 모바일 웹푸시로 마케팅 비용을 절감하는 비교 계산기." },
     { path: "/search", title: "전국 30대 보험사·GA 솔루션 허브 | 우리아파트 안심보험", desc: "삼성화재, DB손해보험, 현대해상, KB손해보험, 메리츠화재, 프라임에셋 등 30대 보험사·GA 맞춤 허브." },

@@ -124,7 +124,7 @@
         <button onclick="exportDbExcel()" style="background:#0284c7; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📥 고객 모집 DB 엑셀 다운로드</button>
         <button id="btnPwModal" onclick="openPwModal()" style="background:#ffffff; color:#334155; border:1.5px solid #cbd5e1; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">🔒 비밀번호 변경</button>
         <button id="btnGlobalRecharge" onclick="openGlobalRechargeModal()" style="background:#059669; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">⚡ 팀원 웹푸시 충전</button>
-        <button id="btnBatchOrder" onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,000장 추가 발급</button>
+        <button id="btnBatchOrder" onclick="openBatchOrderModal()" style="background:#2563eb; color:#fff; border:none; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:800; cursor:pointer;">📦 2회차 1,100장 추가 발급</button>
         <button type="button" onclick="triggerPwaInstall()" style="background:linear-gradient(135deg,#0052A4,#0284c7); color:#fff; border:1px solid #38bdf8; padding:10px 14px; border-radius:10px; font-size:13px; font-weight:900; cursor:pointer;">📲 앱 설치</button>
         <button onclick="doLogout()" style="background:#f1f5f9; color:#475569; border:1.5px solid #cbd5e1; padding:10px 12px; border-radius:10px; font-size:13px; font-weight:700; cursor:pointer;">🚪 로그아웃</button>
       </div>
@@ -261,11 +261,11 @@
     </div>
   </div>
 
-  <!-- Modal 4: 2회차 1,000장 추가 발급 모달 -->
+  <!-- Modal 4: 2회차 1,100장 추가 발급 모달 -->
   <div class="modal-wrap" id="batchOrderModal">
     <div class="modal-content" style="max-width:500px;">
       <h3 style="color:#38bdf8; display:flex; align-items:center; gap:8px;">
-        📦 2회차 QR 카드 1,000장 추가 발급 & 번호 지정
+        📦 2회차 QR 카드 1,100장 추가 발급 & 번호 지정
       </h3>
       <p style="font-size:12.5px; color:#94a3b8; margin-bottom:16px; line-height:1.6;">
         기존 1회차 소진 후, <b>2회차(1001번~)</b> 카드를 추가 발급하여 팀원 25개 방에 누적 배정합니다.
@@ -273,10 +273,10 @@
 
       <div style="background:#f8fafc; padding:14px; border-radius:12px; border:1px solid #cbd5e1; margin-bottom:14px;">
         <div style="font-size:13px; color:#cbd5e1; margin-bottom:6px;">
-          <b>1회차 기존 보유:</b> CAR-0001 ~ CAR-1000 (1,000장 완판/배정 완료)
+          <b>1회차 기존 보유:</b> CAR-0001 ~ CAR-1100 (1,100장 완판/배정 완료)
         </div>
         <div style="font-size:14px; font-weight:800; color:#38bdf8; margin-bottom:10px;">
-          <b>2회차 신규 발급:</b> CAR-1001 ~ CAR-2000 (1,000장 추가)
+          <b>2회차 신규 발급:</b> CAR-1101 ~ CAR-2200 (1,100장 추가)
         </div>
         <div style="font-size:12.5px; color:#94a3b8; line-height:1.6;">
           • 지점장이 각 방에서 번호를 직접 입력하거나, 2회차 번호를 일괄 추가할 수 있습니다.
@@ -284,11 +284,11 @@
       </div>
 
       <div style="font-size:14px; font-weight:800; color:#0f172a; margin-bottom:14px; background:#f1f5f9; border:1px solid #e2e8f0; padding:12px; border-radius:10px;">
-        결제 금액: <span style="color:#38bdf8; font-size:18px;">800,000원</span> <small style="color:#94a3b8;">(1,000장 지점 패키지 정찰가 · 장당 800원 / 세금계산서 발행)</small>
+        결제 금액: <span style="color:#38bdf8; font-size:18px;">880,000원</span> <small style="color:#94a3b8;">(1,100장 지점 패키지 정찰가 · 장당 800원 / 세금계산서 발행)</small>
       </div>
 
       <div class="modal-btn-row">
-        <button class="btn-m-save" onclick="confirmBatchOrder()">2회차 1,000장 추가 발급 승인 및 ERP 연동</button>
+        <button class="btn-m-save" onclick="confirmBatchOrder()">2회차 1,100장 추가 발급 승인 및 ERP 연동</button>
         <button class="btn-m-cancel" onclick="closeBatchOrderModal()">취소</button>
       </div>
     </div>
@@ -1013,8 +1013,8 @@
       renderRooms();
       closeBatchOrderModal();
 
-      alert(`[2회차 1,000장 추가 발급 승인 완료]
-• 발급 일련번호: CAR-1001 ~ CAR-2000 (1,000장 추가)
+      alert(`[2회차 1,100장 추가 발급 승인 완료]
+• 발급 일련번호: CAR-1101 ~ CAR-2200 (1,100장 추가)
 • 팀원 25개 방에 각각 2차 40장씩 누적 배정되었습니다.`);
     }
 

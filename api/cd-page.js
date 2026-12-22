@@ -82,7 +82,7 @@ function renderShell({ titleMain, desc, keywords, canonical, accent, badge, pill
         "@type": "Offer",
         url: `${SITE_ORIGIN}/b2b`,
         priceCurrency: "KRW",
-        price: "800000",
+        price: "880000",
         availability: "https://schema.org/InStock",
       },
     },
@@ -218,7 +218,7 @@ function renderShell({ titleMain, desc, keywords, canonical, accent, badge, pill
       <h1>${h1}</h1>
       <p class="lead">${escHtml(lead)}</p>
       <div class="btn-row">
-        <a href="/" class="btn-big btn-gold">🏠 ${BRAND_NAME} 200·500·1,000장 정찰제 확인 →</a>
+        <a href="/" class="btn-big btn-gold">🏠 ${BRAND_NAME} 300·600·1,100장 정찰제 확인 →</a>
         <a href="tel:010-2286-4150" class="btn-big btn-outline">📞 도입 직통 상담 010-2286-4150</a>
       </div>
     </div>
@@ -252,7 +252,7 @@ ${linksHtml}
       데이터 기준일: ${LASTMOD} · © 2026 wooriaptcd.com All rights reserved.
     </div>
   </footer>
-<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,0.96);padding:10px 14px;border-top:2px solid #0052A4;display:flex;justify-content:center;"><a href="/" style="display:block;width:100%;max-width:540px;text-align:center;background:#0052A4;color:#fff;font-weight:900;font-size:15px;padding:12px 16px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(0,82,164,0.35);">🏠 ${BRAND_NAME} 메인 바로가기 (200·500·1,000장 정찰제) ▶</a></div></body>
+<div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;background:rgba(15,23,42,0.96);padding:10px 14px;border-top:2px solid #0052A4;display:flex;justify-content:center;"><a href="/" style="display:block;width:100%;max-width:540px;text-align:center;background:#0052A4;color:#fff;font-weight:900;font-size:15px;padding:12px 16px;border-radius:10px;text-decoration:none;box-shadow:0 4px 12px rgba(0,82,164,0.35);">🏠 ${BRAND_NAME} 메인 바로가기 (300·600·1,100장 정찰제) ▶</a></div></body>
 </html>`;
 }
 
@@ -268,7 +268,7 @@ function handleCityInsurer(region, city, insurerSlug) {
   const avgAptHh = Math.max(1, Math.round(hh / Math.max(1, aptCnt)));
   const carPerHh = (park / Math.max(1, hh)).toFixed(2);
   const estDb = Math.round(1000 * 0.35);
-  const estCpa = Math.round(800000 / estDb);
+  const estCpa = Math.round(880000 / estDb);
   const aptChips = (topApts || []).map(a => `<span class="apt-tag">🏢 ${escHtml(a)}</span>`).join("");
   const firstApt = (topApts && topApts[0]) || `${cty} 주요 단지`;
   const localDongs = CITY_DONGS.get(`${reg}|${cty}`) || [];
@@ -283,7 +283,7 @@ function handleCityInsurer(region, city, insurerSlug) {
       <div class="stat-card"><div class="stat-label">${escHtml(cty)} 아파트 단지</div><div class="stat-val">${numFmt(aptCnt)}개</div><div class="stat-sub">단지당 평균 ${numFmt(avgAptHh)}세대</div></div>
       <div class="stat-card"><div class="stat-label">${escHtml(cty)} 총 아파트 세대</div><div class="stat-val">${numFmt(hh)}세대</div><div class="stat-sub">세대당 추정 ${carPerHh}대</div></div>
       <div class="stat-card"><div class="stat-label">추정 등록 차량</div><div class="stat-val">${numFmt(park)}대</div><div class="stat-sub">안심주차 QR 배포 타깃</div></div>
-      <div class="stat-card"><div class="stat-label">1,000장 지점 정찰가</div><div class="stat-val" style="color:#0284c7;">80만 원</div><div class="stat-sub">장당 800원 · 25명 ERP 무료</div></div>
+      <div class="stat-card"><div class="stat-label">1,100장 지점 정찰가</div><div class="stat-val" style="color:#0284c7;">88만 원</div><div class="stat-sub">장당 800원 · 25명 ERP 무료</div></div>
     </section>
 
     <article class="card">
@@ -292,7 +292,7 @@ function handleCityInsurer(region, city, insurerSlug) {
       <div class="apt-tags">${aptChips || `<span class="apt-tag">${escHtml(loc)} 주요 대단지</span>`}</div>
       <div class="grid3" style="margin-top:18px;">
         <div class="box"><h3>① ${escHtml(ins.name)} 연계 상품</h3><p><strong>${escHtml(ins.flagship)}</strong> 상담으로 직결되는 자차 보유 실거주 세대주를 정확하게 확보합니다.</p></div>
-        <div class="box"><h3>② ${escHtml(cty)} 25명 팀원 방 배정</h3><p>1,000장(CAR-0001~1000)을 팀원 25명(40장씩) 또는 10명(100장씩)에게 배정해 ${escHtml(cty)} 단지를 분담 개척합니다.</p></div>
+        <div class="box"><h3>② ${escHtml(cty)} 25명 팀원 방 배정</h3><p>1,100장(CAR-0001~1100)을 팀원 25명(40장씩) 또는 10명(100장씩)에게 배정해 ${escHtml(cty)} 단지를 분담 개척합니다.</p></div>
         <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>③ 20원 모바일 웹푸시 클로징</h3><p>등록 차주에게 스팸 차단 없는 20원(VAT포함) 웹푸시로 만기 비교·사고 자문 견적요청을 연결합니다.</p></div>
       </div>
     </article>
@@ -305,19 +305,19 @@ function handleCityInsurer(region, city, insurerSlug) {
           <tbody>
             <tr><td><strong>외부 유료 DB 구매</strong></td><td class="bad">10건 약 70~100만 원</td><td class="bad">중복 판매·거부감 높음</td><td class="bad">통화 거절 시 폐기</td></tr>
             <tr><td><strong>물티슈·각티슈 판촉물</strong></td><td>1,000개 약 40~100만 원</td><td class="bad">0명 (연락처 수집 불가)</td><td class="bad">연락 수단 없음</td></tr>
-            <tr><td><strong>${BRAND_NAME} QR 1,000장</strong></td><td class="good">200장 20만 · 500장 45만 · 1,000장 80만</td><td class="good">지점 단독 소유 · 엑셀 100% 제공</td><td class="good">터치 직통 20원 모바일 웹푸시</td></tr>
+            <tr><td><strong>${BRAND_NAME} QR 1,000장</strong></td><td class="good">300장 30만 · 600장 54만 · 1,100장 88만</td><td class="good">지점 단독 소유 · 엑셀 100% 제공</td><td class="good">터치 직통 20원 모바일 웹푸시</td></tr>
           </tbody>
         </table>
       </div>
       <div class="cta-banner">
-        <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(ins.name)} 지점 1,000장 패키지 · 오늘 즉시 ERP 개설</div>
+        <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(ins.name)} 지점 1,100장 패키지 · 오늘 즉시 ERP 개설</div>
         <div style="font-size:14px; color:#cbd5e1; margin-bottom:16px;">45×60mm 방수 UV 카드 + 25명 팀원 ERP 평생 무료 + 전자세금계산서 100% 발행</div>
         <a href="/" class="btn-big btn-gold">📦 ${escHtml(loc)} ${escHtml(ins.name)} 지점 도입 신청 →</a>
       </div>
     </article>`;
 
   const faqs = [
-    [`${loc} ${ins.name} 지점에서 200·500·1,000장 도입 시 몇 명이 쓸 수 있나요?`, `200장은 개인 1인, 500장은 팀 5인, 1,000장은 최대 25명 팀원 방 ERP가 무료 개설되며 ${cty} 지점 인원에 맞게 일련번호 구간을 배정할 수 있습니다.`],
+    [`${loc} ${ins.name} 지점에서 300·600·1,100장 도입 시 몇 명이 쓸 수 있나요?`, `300장은 개인 1인, 600장은 팀 5인, 1,100장은 최대 25명 팀원 방 ERP가 무료 개설되며 ${cty} 지점 인원에 맞게 일련번호 구간을 배정할 수 있습니다.`],
     [`${firstApt} 등 ${cty} 차주가 등록한 010 DB는 엑셀로 내려받을 수 있나요?`, `네. ${ins.name} 지점 ERP에서 100% 엑셀 다운로드 및 퇴사 팀원 DB 1초 승계를 지원합니다.`],
     [`지점 판촉비 정산용 세금계산서 발행이 가능한가요?`, `네. 지점 ERP 관리실(/manager)에 사업자등록증 사진만 업로드하시면 본사에서 전자세금계산서를 100% 발행해 드립니다.`],
   ];
@@ -338,8 +338,8 @@ function handleCityInsurer(region, city, insurerSlug) {
     accent: ins.accent,
     badge: `${cty} ${ins.name}`,
     pill: `🎯 ${loc} 아파트 ${numFmt(aptCnt)}개 단지(${numFmt(hh)}세대) · ${ins.name} 지점 전용`,
-    h1: `${escHtml(loc)} ${escHtml(ins.name)} 지점 판촉물:<br>차주 DB가 쌓이는 안심주차 QR 1,000장`,
-    lead: `${ins.hook} ${loc} ${numFmt(park)}대 아파트 차량을 대상으로 200·500·1,000장 수량별 정찰제 패키지를 즉시 가동해 보세요.`,
+    h1: `${escHtml(loc)} ${escHtml(ins.name)} 지점 판촉물:<br>차주 DB가 쌓이는 안심주차 QR 1,100장`,
+    lead: `${ins.hook} ${loc} ${numFmt(park)}대 아파트 차량을 대상으로 300·600·1,100장 수량별 정찰제 패키지를 즉시 가동해 보세요.`,
     breadcrumbs: [
       { name: "홈", url: `${SITE_ORIGIN}/` },
       { name: sReg, url: `${SITE_ORIGIN}/region/${enc(reg)}` },
@@ -367,7 +367,7 @@ function handleCityKind(region, city, kindSlug) {
   const estRev = estDeals * kind.avgFee;
 
   const titleMain = `${loc} ${kind.name} DB · 안심주차 QR`;
-  const desc = `${loc} ${numFmt(aptCnt)}개 단지 ${kind.name} 가망고객 DB 확보. 200·500·1,000장 정찰제 안심주차 QR 판촉물.`;
+  const desc = `${loc} ${numFmt(aptCnt)}개 단지 ${kind.name} 가망고객 DB 확보. 300·600·1,100장 정찰제 안심주차 QR 판촉물.`;
   const keywords = `${BRAND_NAME}, ${loc} ${kind.name}, ${cty} ${kind.name} DB, ${cty} 보험 개척영업, ${kind.keywords}`;
 
   const bodyHtml = `
@@ -375,7 +375,7 @@ function handleCityKind(region, city, kindSlug) {
       <div class="stat-card"><div class="stat-label">${escHtml(cty)} 아파트 단지</div><div class="stat-val">${numFmt(aptCnt)}개</div><div class="stat-sub">단지당 평균 ${numFmt(avgAptHh)}세대</div></div>
       <div class="stat-card"><div class="stat-label">${escHtml(cty)} 총 세대수</div><div class="stat-val">${numFmt(hh)}세대</div><div class="stat-sub">${escHtml(kind.name)} 잠재 가구</div></div>
       <div class="stat-card"><div class="stat-label">추정 보유 차량</div><div class="stat-val">${numFmt(park)}대</div><div class="stat-sub">안심주차 QR 부착 대상</div></div>
-      <div class="stat-card"><div class="stat-label">1,000장 투자 시 예상</div><div class="stat-val" style="color:#059669;">${numFmt(estRev)}만 원+</div><div class="stat-sub">평균 ${kind.avgFee}만 원×${estDeals}건 기준</div></div>
+      <div class="stat-card"><div class="stat-label">1,100장 투자 시 예상</div><div class="stat-val" style="color:#059669;">${numFmt(estRev)}만 원+</div><div class="stat-sub">평균 ${kind.avgFee}만 원×${estDeals}건 기준</div></div>
     </section>
 
     <article class="card">
@@ -388,19 +388,19 @@ function handleCityKind(region, city, kindSlug) {
     <article class="card">
       <h2>2. ${escHtml(loc)} ${escHtml(kind.name)} 3단계 영업 전환 퍼널</h2>
       <div class="grid3">
-        <div class="box"><h3>STEP 1. ${escHtml(cty)} 단지 QR 배포</h3><p>지점 1,000장 패키지(80만 원, 장당 800원 · 200장 20만 원부터)를 배정해 ${escHtml(cty)} 주요 아파트에 배포합니다.</p></div>
+        <div class="box"><h3>STEP 1. ${escHtml(cty)} 단지 QR 배포</h3><p>지점 1,100장 패키지(88만 원 · VAT 별도, 장당 800원 · 300장 30만 원부터)를 배정해 ${escHtml(cty)} 주요 아파트에 배포합니다.</p></div>
         <div class="box"><h3>STEP 2. 차주 10초 자발 등록</h3><p>앱 설치 없이 QR 스캔만으로 등록 완료 → 지점 전속 010 차주 DB 엑셀 100% 소유.</p></div>
         <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>STEP 3. 20원 웹푸시로 ${escHtml(kind.name)} 클로징</h3><p>스팸 차단 없는 20원(VAT포함) 모바일 웹푸시로 ${escHtml(kind.name)} 비교견적·보장점검 상담을 연결합니다.</p></div>
       </div>
       <div class="cta-banner">
-        <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(kind.name)} 자체 DB 공장 — 200·500·1,000장 정찰제</div>
+        <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(loc)} ${escHtml(kind.name)} 자체 DB 공장 — 300·600·1,100장 정찰제</div>
         <div style="font-size:14px; color:#cbd5e1; margin-bottom:16px;">실물 방수 카드 + 25명 팀원 ERP 평생 무료 + 세금계산서 100%</div>
         <a href="/" class="btn-big btn-gold">📦 ${escHtml(cty)} 지점 도입 신청 →</a>
       </div>
     </article>`;
 
   const faqs = [
-    [`${loc} ${kind.name} 외부 DB 구매와 ${BRAND_NAME} QR은 얼마나 차이나나요?`, `외부 유료 DB는 1건당 5~12만 원이며 중복 판매가 잦습니다. 안심주차 QR은 1,000장(80만 원, 200장 20만 원부터) 배포 시 평균 300~400명의 단독 차주 DB를 확보합니다.`],
+    [`${loc} ${kind.name} 외부 DB 구매와 ${BRAND_NAME} QR은 얼마나 차이나나요?`, `외부 유료 DB는 1건당 5~12만 원이며 중복 판매가 잦습니다. 안심주차 QR은 1,100장(88만 원, 300장 30만 원부터) 배포 시 평균 300~400명의 단독 차주 DB를 확보합니다.`],
     [`${kind.name} 안내 메시지를 보낼 때 스팸 문자로 차단되지 않나요?`, `차주가 직접 알림 허용한 OS 모바일 웹푸시(FCM/APNs)라 스팸함 차단 없이 건당 20원(VAT포함)에 즉시 도달하며 터치 시 견적요청으로 직통 연결됩니다.`],
     [`${cty} 지역 원수사 지점과 GA 대리점 모두 도입할 수 있나요?`, `네. 삼성화재·DB손보·현대해상 등 원수사 지점과 프라임에셋·인카금융 등 모든 GA 지사에서 동일 정찰제로 도입하실 수 있습니다.`],
   ];
@@ -527,7 +527,7 @@ function handleDong(region, city, place) {
       <div class="stat-card"><div class="stat-label">${escHtml(plc)} 아파트 단지</div><div class="stat-val">${numFmt(aptCnt)}개</div><div class="stat-sub">단지당 평균 ${numFmt(avgAptHh)}세대</div></div>
       <div class="stat-card"><div class="stat-label">${escHtml(plc)} 아파트 세대</div><div class="stat-val">${numFmt(hh)}세대</div><div class="stat-sub">지역 실거주 가구</div></div>
       <div class="stat-card"><div class="stat-label">추정 등록 차량</div><div class="stat-val">${numFmt(park)}대</div><div class="stat-sub">앞유리 안심주차 수요</div></div>
-      <div class="stat-card"><div class="stat-label">수량별 정찰제</div><div class="stat-val" style="color:#026430;">장당 800~1,000원</div><div class="stat-sub">200장 20만 · 500장 45만 · 1,000장 80만</div></div>
+      <div class="stat-card"><div class="stat-label">수량별 정찰제</div><div class="stat-val" style="color:#026430;">장당 800~1,000원</div><div class="stat-sub">300장 30만 · 600장 54만 · 1,100장 88만</div></div>
     </section>
 
     <article class="card">
@@ -544,7 +544,7 @@ function handleDong(region, city, place) {
   const faqs = [
     [`${plc} 지역 마트나 보험 지점 상호를 넣어 맞춤 제작할 수 있나요?`, `네. 마트용 정품 초록색(#026430) "OO마트 안심주차" 양식과 보험사용 정품 청색(#0052A4) "OO화재 안심주차" 양식 모두 45×60mm UV 방수 카드로 제작해 드립니다.`],
     [`${firstApt} 등 ${plc} 아파트 차주가 등록하려면 앱을 설치해야 하나요?`, `앱 설치가 전혀 필요 없습니다. 스마트폰 기본 카메라로 QR 스캔 → 차량번호·휴대폰번호 입력 → [알림 허용] 3단계로 10초 만에 끝납니다.`],
-    [`20원 모바일 웹푸시 발송 단가와 정찰제는 어떻게 되나요?`, `카드 제작은 200장 20만 / 500장 45만 / 1,000장 80만 원(VAT 별도)이며, 등록 차주 알림은 건당 20원(VAT포함) 단일가로 이용할 수 있습니다.`],
+    [`20원 모바일 웹푸시 발송 단가와 정찰제는 어떻게 되나요?`, `카드 제작은 300장 30만 / 600장 54만 / 1,100장 88만 원(VAT 별도)이며, 등록 차주 알림은 건당 20원(VAT포함) 단일가로 이용할 수 있습니다.`],
   ];
 
   const links = [
@@ -582,7 +582,7 @@ function handleTeam(insurerSlug, kindSlug, roleSlug) {
   const canonical = `${SITE_ORIGIN}/team/${ins.slug}/${kind.slug}/${role.slug}`;
   const topCities = seoData.cities.slice(0, 8);
   const titleMain = `${ins.name} ${role.name} ${kind.name} QR DB`;
-  const desc = `${ins.name} ${role.name} 전용 ${kind.name} 차주 DB 확보. 200·500·1,000장 정찰제 및 25명 팀 ERP 무료 제공.`;
+  const desc = `${ins.name} ${role.name} 전용 ${kind.name} 차주 DB 확보. 300·600·1,100장 정찰제 및 25명 팀 ERP 무료 제공.`;
   const keywords = `${BRAND_NAME}, ${ins.name} ${role.name}, ${ins.name} ${kind.name}, ${role.name} 판촉물, ${kind.keywords}`;
 
   const bodyHtml = `
@@ -592,18 +592,18 @@ function handleTeam(insurerSlug, kindSlug, roleSlug) {
       <p style="margin-top:10px;">${escHtml(kind.angle)}</p>
       <div class="grid3">
         <div class="box"><h3>🎯 ${escHtml(role.name)} 맞춤 ERP 기능</h3><p>${escHtml(role.focus)}</p></div>
-        <div class="box"><h3>💳 투명한 수량별 정찰제</h3><p>200장 20만 / 500장 45만 / 1,000장 80만 정찰제(장당 800~1,000원) · 25명 팀원 방 평생 무료 · 전자세금계산서 100% 발행.</p></div>
+        <div class="box"><h3>💳 투명한 수량별 정찰제</h3><p>300장 30만 / 600장 54만 / 1,100장 88만 정찰제(장당 800~1,000원) · 25명 팀원 방 평생 무료 · 전자세금계산서 100% 발행.</p></div>
         <div class="box" style="background:#f0fdf4; border-color:#22c55e;"><h3>📢 20원 모바일 웹푸시(VAT포함)</h3><p>스팸 차단 없이 ${escHtml(kind.name)} 비교견적·상담 링크를 건당 20원(VAT포함)에 즉시 발송합니다.</p></div>
       </div>
       <div class="cta-banner">
         <div style="font-size:19px; font-weight:900; margin-bottom:8px;">${escHtml(ins.name)} ${escHtml(role.name)} 전용 25개 방 ERP 즉시 개설</div>
         <div style="font-size:14px; color:#cbd5e1; margin-bottom:16px;">${escHtml(kind.name)} 자체 차주 DB 확보 · 오늘 신청하면 즉시 ERP 입장 가능</div>
-        <a href="/" class="btn-big btn-gold">📦 200·500·1,000장 도입 신청 및 ERP 발급 →</a>
+        <a href="/" class="btn-big btn-gold">📦 300·600·1,100장 도입 신청 및 ERP 발급 →</a>
       </div>
     </article>`;
 
   const faqs = [
-    [`${ins.name} ${role.name}이 1,000장 도입 시 ${kind.name} 계약 몇 건이면 본전을 뽑나요?`, `${kind.name} 평균 건당 수수료(약 ${kind.avgFee}만 원) 기준으로 단 2~3건만 성사되어도 1,000장 도입비(80만 원)를 회수하며, 남은 수백 명의 차주 DB는 영구 자산이 됩니다.`],
+    [`${ins.name} ${role.name}이 1,100장 도입 시 ${kind.name} 계약 몇 건이면 본전을 뽑나요?`, `${kind.name} 평균 건당 수수료(약 ${kind.avgFee}만 원) 기준으로 단 2~3건만 성사되어도 1,100장 도입비(88만 원 · VAT 별도)를 회수하며, 남은 수백 명의 차주 DB는 영구 자산이 됩니다.`],
     [`팀원이 중도에 퇴사하면 그동안 확보한 ${kind.name} 가망고객 DB는 어떻게 되나요?`, `모든 DB는 지점장/팀장 ERP에 영구 보존되며 [담당자 변경] 클릭 한 번으로 신규 팀원에게 1초 만에 승계됩니다.`],
     [`${ins.name} ${role.name}이 직접 ERP 화면을 먼저 체험해 볼 수 있나요?`, `네. 상단 또는 /manager 체험 페이지에서 25개 팀원 방 관리 화면을 바로 확인하실 수 있습니다.`],
   ];
@@ -622,7 +622,7 @@ function handleTeam(insurerSlug, kindSlug, roleSlug) {
     badge: `${ins.name} ${role.badge}`,
     pill: `🎯 ${ins.name} ${role.name} 전용 · ${kind.short} 솔루션`,
     h1: `${escHtml(ins.name)} ${escHtml(role.name)}을 위한<br>${escHtml(kind.name)} 안심주차 QR DB 전략`,
-    lead: `${ins.hook} ${kind.name} 특화 개척과 25명 팀원 ERP 관리를 200·500·1,000장 정찰제로 지금 바로 시작하세요.`,
+    lead: `${ins.hook} ${kind.name} 특화 개척과 25명 팀원 ERP 관리를 300·600·1,100장 정찰제로 지금 바로 시작하세요.`,
     breadcrumbs: [
       { name: "홈", url: `${SITE_ORIGIN}/` },
       { name: "전국 디렉토리", url: `${SITE_ORIGIN}/directory` },

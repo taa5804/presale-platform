@@ -41,7 +41,7 @@ module.exports = (req, res) => {
         {
           "@type": "Question",
           "name": "자동차 QR과 웹푸시 발송 단가는 얼마인가요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "자동차 QR은 일반형 400원 / 고급형 800원(최소 1,000장, VAT 별도)이며, 웹푸시+수신함 방식은 건당 30원, 웹푸시 동영상 방식은 건당 100원(VAT 별도)입니다." }
+          "acceptedAnswer": { "@type": "Answer", "text": "자동차 QR은 일반형 400원(최소 1,000장) / 고급형 300장 30만·600장 54만·1,100장 88만(VAT 별도)이며, 웹푸시+수신함 방식은 건당 30원, 웹푸시 동영상 방식은 건당 100원(VAT 별도)입니다." }
         }
       ]
     };
@@ -112,7 +112,7 @@ module.exports = (req, res) => {
   const regCars = cityRow ? numFmt(cityRow[2]) : "다수";
   const canonical = `${SITE_ORIGIN}/hospital-seo/${enc(region)}/${enc(city)}/${kindObj.slug}`;
   const title = `${sr} ${city} ${kindObj.name} 재방문·신환 예약 솔루션 | 우리아파트 안심병원`;
-  const desc = `${region} ${city} ${kindObj.name} 전용 안심주차 QR(일반형 400원·고급형 800원) 및 웹푸시(수신함 30원·동영상 100원) 매출 상승 가이드.`;
+  const desc = `${region} ${city} ${kindObj.name} 전용 안심주차 QR(일반형 400원 / 고급형 300장 30만·600장 54만·1,100장 88만(VAT 별도)) 및 웹푸시(수신함 30원·동영상 100원) 매출 상승 가이드.`;
 
   const otherKinds = HOSPITAL_KINDS.map((k) =>
     `<a class="chip" href="/hospital-seo/${enc(region)}/${enc(city)}/${k.slug}">${escHtml(city)} ${escHtml(k.name)}</a>`
@@ -162,7 +162,7 @@ module.exports = (req, res) => {
       <div class="grid">
         <div class="box"><b>🔄 재방문(리콜) 매출 상승</b><div style="font-size:13px;color:#475569;margin-top:4px;">정기검진·시술 주기마다 차주 잠금화면으로 리콜 알림(건당 30원) 발송</div></div>
         <div class="box"><b>🎬 30초 시설·장비 영상</b><div style="font-size:13px;color:#475569;margin-top:4px;">원장님 인사·최신 장비 30초 영상(건당 100원)으로 초진 예약 직통 연결</div></div>
-        <div class="box"><b>🚗 안심주차 QR DB 수집</b><div style="font-size:13px;color:#475569;margin-top:4px;">일반형 400원 / 고급형 800원 (최소 1,000장 · 개인번호 비노출)</div></div>
+        <div class="box"><b>🚗 안심주차 QR DB 수집</b><div style="font-size:13px;color:#475569;margin-top:4px;">일반형 400원(1,000장~) / 고급형 300장 30만·600장 54만·1,100장 88만 (VAT 별도 · 개인번호 비노출)</div></div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
         <a href="/hospital#orderSection" class="btn">🏥 ${escHtml(city)} ${escHtml(kindObj.name)} 도입 신청</a>

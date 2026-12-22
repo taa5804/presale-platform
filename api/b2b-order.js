@@ -38,7 +38,7 @@ module.exports = async function handler(req, res) {
         team: String(body.team || "").trim(),
         managerName: String(body.managerName || "").trim(),
         managerPhone: String(body.managerPhone || "").trim(),
-        qty: String(body.qty || "1,000장 (초도 50만)").trim(),
+        qty: String(body.qty || "1,100장 (88만 · VAT 별도)").trim(),
         qrRange: String(body.qrRange || "").trim(),
         address: String(body.address || "").trim(),
         orderDate: body.orderDate || new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 16).replace("T", " "),

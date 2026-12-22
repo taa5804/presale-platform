@@ -22,7 +22,7 @@
 
   <meta property="og:title" content="우리아파트 안심보험 · 안심주차 QR &amp; 보험 차주 DB">
 
-  <meta property="og:description" content="010 노출 없는 안심주차 QR 판촉물. 보험사·GA 200·500·1,000장 정찰제 및 차주 DB ERP를 지금 도입하세요.">
+  <meta property="og:description" content="010 노출 없는 안심주차 QR 판촉물. 보험사·GA 300·600·1,100장 정찰제 및 차주 DB ERP를 지금 도입하세요.">
 
   <meta property="og:url" content="https://www.wooriaptcd.com/">
 
@@ -517,7 +517,7 @@
 
     <section class="hero">
 
-      <span class="hero-tag">보험 설계사·지점 안심주차 솔루션 | 200 · 500 · 1,000장 수량별 정찰제</span>
+      <span class="hero-tag">보험 설계사·지점 안심주차 솔루션 | 300 · 600 · 1,100장 수량별 정찰제</span>
 
       <h1 class="hero-h1">
 
@@ -607,7 +607,7 @@
 
     <section class="order-box" id="orderSection">
 
-      <h2 class="sec-h2">안심주차 QR 패키지 간편 도입 신청 (200 · 500 · 1,000장)</h2>
+      <h2 class="sec-h2">안심주차 QR 패키지 간편 도입 신청 (300 · 600 · 1,100장)</h2>
 
       <p class="sec-desc">① 소속사를 먼저 선택하시면 ② 지점명 → ③ 팀명 순서로 바로 신청하실 수 있습니다.</p>
 
@@ -801,11 +801,11 @@
 
               <select class="form-select" id="oQty" onchange="handleBatchChange(this.value)" required>
 
-                <option value="200">200장 스타터 패키지 — 200,000원 (장당 1,000원 / 개인 ERP)</option>
+                <option value="300">300장 스타터 패키지 — 300,000원 (장당 1,000원 / 개인 ERP · VAT 별도)</option>
 
-                <option value="500">500장 팀 패키지 — 450,000원 (장당 900원 / 팀 5인 ERP)</option>
+                <option value="600">600장 팀 패키지 — 540,000원 (장당 900원 / 팀 5인 ERP · VAT 별도)</option>
 
-                <option value="1000" selected>1,000장 지점 패키지 — 800,000원 (장당 800원 / 25인 ERP + 맞춤 인쇄 무료)</option>
+                <option value="1100" selected>1,100장 지점 패키지 — 880,000원 (장당 800원 / 25인 ERP + 맞춤 인쇄 무료 · VAT 별도)</option>
 
                 <option value="2000">2,000장 본부 패키지 — 1,600,000원 (장당 800원)</option>
 
@@ -895,7 +895,7 @@
 
       <div class="price-main" style="font-size:22px; margin:10px 0 8px;">
 
-        200장 20만 · 500장 45만 · 1,000장 80만 <span>(VAT 별도)</span>
+        300장 30만 · 600장 54만 · 1,100장 88만 <span>(VAT 별도)</span>
 
       </div>
 
@@ -1221,9 +1221,9 @@
 
       // 본사 총괄 관리자(admin.html) 실시간 DB(Supabase) 저장 + 대표님 실시간 LMS 알림 발송!
 
-      const qtyLabel = qty === '200' ? '200장 (20만)' : (qty === '500' ? '500장 (45만)' : (qty === '2000' ? '2,000장 (160만)' : (qty === '3000' ? '3,000장 (240만)' : '1,000장 (80만)')));
+      const qtyLabel = qty === '300' ? '300장 (30만·VAT별도)' : (qty === '600' ? '600장 (54만·VAT별도)' : (qty === '2000' ? '2,000장 (160만·VAT별도)' : (qty === '3000' ? '3,000장 (240만·VAT별도)' : '1,100장 (88만·VAT별도)')));
 
-      const walletAmt = qty === '200' ? 200000 : (qty === '500' ? 450000 : (qty === '2000' ? 1600000 : (qty === '3000' ? 2400000 : 800000)));
+      const walletAmt = qty === '300' ? 300000 : (qty === '600' ? 540000 : (qty === '2000' ? 1600000 : (qty === '3000' ? 2400000 : 880000)));
 
       const cpaMap = {'삼성화재':18000, '현대해상':16000, 'DB손해보험':15000, 'KB손해보험':17000, '메리츠화재':16000};
 
